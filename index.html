@@ -134,7 +134,18 @@ details.fold[open] > summary{margin-bottom:12px}
 .iwel h2{font-size:27px;line-height:1.15;margin:8px 0 8px} .iwel h2 span{color:var(--gold)} .iwel p{margin-bottom:14px;color:#c9cef0} .iwel .isk{color:#c3c9ee}
 .ichips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 16px} .ichips span{font:700 12.5px var(--f-body);color:var(--muted);background:rgba(0,0,0,.2);border-radius:99px;padding:5px 10px}
 .iwel .ign{width:100%;justify-content:center;font-size:17px} .iwel .ikw{width:100%;justify-content:center;margin-top:8px} .iwel .ign,.iwel .ikw{flex-direction:column;height:auto;min-height:52px;padding:10px 18px;gap:2px;line-height:1.25;text-align:center;border-radius:18px} .iwel .bsub{font-size:12.5px;font-weight:700;opacity:.85} .iwel .ign .bsub{color:#4a2a00;opacity:.9} .ilook{display:block;width:100%;margin:8px 0 6px;background:none;border:0;color:var(--muted);font:700 14px var(--f-body);padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} .iwel small{display:block;color:var(--muted);font-size:12px;opacity:.8}
-.calm .iev span,.calm .iev i{animation:none}
+.iev span{animation:ipop .5s var(--d) both,iswim 2.8s ease-in-out calc(var(--d) + .6s) infinite}
+.iev span:last-child{animation:ipop .5s var(--d) both,iswim 2.4s ease-in-out calc(var(--d) + .6s) infinite,iglow 2.4s ease-in-out calc(var(--d) + .6s) infinite}
+@keyframes iswim{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-4deg)}}
+@keyframes iglow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,201,77,.35))}50%{filter:drop-shadow(0 0 20px rgba(255,201,77,.75))}}
+.iwel .ign{position:relative;overflow:hidden}
+.iwel .ign::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:ishine 3.5s 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes ishine{0%{left:-50%}35%,100%{left:130%}}
+.iwel{overflow:hidden} .iwel > :not(.ibub):not(.isk){position:relative;z-index:1}
+.ibub{position:absolute;bottom:-14px;border-radius:50%;border:2px solid rgba(160,200,255,.35);background:rgba(160,200,255,.08);animation:ibub linear infinite;pointer-events:none}
+@keyframes ibub{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--x),-560px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.iev span,.iev span:last-child,.iwel .ign::after,.ibub{animation:none}.ibub{display:none}}
+.calm .iev span,.calm .iev i{animation:none} .calm .ibub{display:none}
  @media(max-width:360px){.stats{grid-template-columns:1fr 1fr} .stats > :first-child{grid-column:1/-1}}
 .film{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 30%,#1a2160,#070a1e 75%);display:grid;place-items:center;padding:56px 16px 24px;animation:fIn .4s ease;cursor:pointer}
 .film.out{animation:fOut .35s ease forwards} @keyframes fIn{from{opacity:0}} @keyframes fOut{to{opacity:0}}
@@ -374,7 +385,7 @@ html.noscroll{overflow:hidden}
     const o = document.createElement("div"); o.className = "intro" + (under ? " now" : ""); o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", L("Willkommen bei Bitcoin Voyage", "Welcome to Bitcoin Voyage")); document.body.appendChild(o);
     const first = Lern.TITLES[Lern.PATH[0][0] || Lern.PATH[0]], ev = ["plankton", "fish", "dolphin", "whale"];
     const end = go => { try { localStorage.setItem("satsland-intro", "1"); } catch(e){} o.remove(); if (go){ const pc = document.querySelector(".card.path"); if (pc){ pc.scrollIntoView({behavior: "smooth", block: "start"}); pc.classList.add("hl"); setTimeout(() => pc.classList.remove("hl"), 2600); } } };
-    o.innerHTML = `<div class="ibox iwel"><button type="button" class="isk">${L("Später", "Later")}</button>
+    o.innerHTML = `<div class="ibox iwel"><button type="button" class="isk">${L("Später", "Later")}</button>${[[3,8,7,0],[8,12,9,3],[90,7,8,1.2],[94,11,11,4.5],[5,6,10,6]].map(([x,z,d,dl]) => `<i class="ibub" aria-hidden="true" style="left:${x}%;width:${z}px;height:${z}px;--x:${x > 50 ? -6 : 6}px;animation-duration:${d}s;animation-delay:${dl}s"></i>`).join("")}
       <div class="iev">${ev.map((a, k) => `<span style="--d:${k * .18}s">${Lern.art("pk_" + a)}</span>${k < 3 ? '<i style="--d:' + (k * .18 + .09) + 's">›</i>' : ""}`).join("")}</div>
       ${L(`<h2>Bitcoin <span>spielerisch</span> verstehen.</h2>
       <p>Vom Plankton zum Wal: Mit jedem Level wächst du.</p>
