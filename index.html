@@ -132,7 +132,6 @@ details.fold[open] > summary{margin-bottom:12px}
 .iev{display:flex;align-items:center;justify-content:center;gap:2px;margin:4px 0 6px} .iev span{width:min(58px,14vw);height:min(58px,14vw);display:block;animation:ipop .5s var(--d) both} .iev span:last-child{width:min(76px,18vw);height:min(76px,18vw);filter:drop-shadow(0 0 14px rgba(255,201,77,.5))} .iev svg{width:100%;height:100%} .iev i{font-style:normal;font:900 22px var(--f-display);color:var(--gold);opacity:.7;animation:ipop .4s var(--d) both}
 @keyframes ipop{0%{transform:scale(.3) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
 .iwel h2{font-size:27px;line-height:1.15;margin:8px 0 8px} .iwel h2 span{color:var(--gold)} .iwel p{margin-bottom:14px}
-.istep{list-style:none;display:flex;gap:6px;justify-content:center;margin:0 0 12px;padding:0;counter-reset:s} .istep li{flex:1;min-width:0;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 2px;font:800 clamp(11px,3.4vw,13px) var(--f-body);color:var(--ink)} .istep b{display:block;font-size:20px;margin-bottom:2px}
 .ichips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 16px} .ichips span{font:700 12.5px var(--f-body);color:var(--muted);background:rgba(0,0,0,.2);border-radius:99px;padding:5px 10px}
 .iwel .ign{width:100%;justify-content:center;font-size:17px} .iwel .ikw{width:100%;justify-content:center;margin-top:8px} .iwel .ign,.iwel .ikw{flex-direction:column;height:auto;min-height:52px;padding:10px 18px;gap:2px;line-height:1.25;text-align:center;border-radius:18px} .iwel .bsub{font-size:12.5px;font-weight:700;opacity:.85} .iwel .ign .bsub{color:#4a2a00;opacity:.9} .ilook{display:block;width:100%;margin:8px 0 6px;background:none;border:0;color:var(--muted);font:700 14px var(--f-body);padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} .iwel small{display:block;color:var(--muted);font-size:12px;opacity:.8}
 .calm .iev span,.calm .iev i{animation:none}
@@ -377,18 +376,16 @@ html.noscroll{overflow:hidden}
     const end = go => { try { localStorage.setItem("satsland-intro", "1"); } catch(e){} o.remove(); if (go){ const pc = document.querySelector(".card.path"); if (pc){ pc.scrollIntoView({behavior: "smooth", block: "start"}); pc.classList.add("hl"); setTimeout(() => pc.classList.remove("hl"), 2600); } } };
     o.innerHTML = `<div class="ibox iwel"><button type="button" class="isk">${L("Später", "Later")}</button>
       <div class="iev">${ev.map((a, k) => `<span style="--d:${k * .18}s">${Lern.art("pk_" + a)}</span>${k < 3 ? '<i style="--d:' + (k * .18 + .09) + 's">›</i>' : ""}`).join("")}</div>
-      ${L(`<h2>Bitcoin verstehen.<br><span>Level für Level.</span></h2>
-      <p>Mit jedem Level wächst dein Rang: Du startest als <b>Plankton</b> und wirst zum <b>Buckelwal</b>. Hier wächst du durch Wissen, nicht durch Geld. ${Lern.PATH.length} kurze Level in 6 Welten, jede Welt endet mit einem Boss.</p>
-      <ol class="istep"><li><b>🎛️</b>Ausprobieren</li><li><b>💡</b>Verstehen</li><li><b>✅</b>Quizfragen</li></ol>
-      <div class="ichips"><span>⏱️ ca. 5 Min. pro Level</span><span>🎓 ohne Vorwissen</span><span>🔒 ohne Anmeldung</span></div>`,
-      `<h2>Understand Bitcoin.<br><span>Level by level.</span></h2>
-      <p>With every level your rank grows: you start as <b>plankton</b> and become a <b>humpback whale</b>. Here you grow through knowledge, not money. ${Lern.PATH.length} short levels in 6 worlds, each world ends with a boss.</p>
-      <ol class="istep"><li><b>🎛️</b>Try it</li><li><b>💡</b>Understand</li><li><b>✅</b>Quiz</li></ol>
-      <div class="ichips"><span>⏱️ about 5 min per level</span><span>🎓 no prior knowledge</span><span>🔒 no sign-up</span></div>`)}
-      <a class="btn ign" href="${first[1]}"><b>🧭 ${L("Von vorne starten", "Start from the beginning")}</b><small class="bsub">${L(`${Lern.PATH.length} Level · vom Geld zu Bitcoin`, `${Lern.PATH.length} levels · from money to bitcoin`)}</small></a>
+      ${L(`<h2>Bitcoin <span>spielerisch</span> verstehen.</h2>
+      <p>Vom Plankton zum Wal: Mit jedem Level wächst du.</p>
+      <div class="ichips"><span>⏱️ 5 Min./Level</span><span>🎓 ohne Vorwissen</span><span>🔒 ohne Anmeldung</span></div>`,
+      `<h2>Learn Bitcoin <span>the fun way</span>.</h2>
+      <p>From plankton to whale: you grow with every level.</p>
+      <div class="ichips"><span>⏱️ 5 min/level</span><span>🎓 no prior knowledge</span><span>🔒 no sign-up</span></div>`)}
+      <a class="btn ign" href="${first[1]}"><b>🧭 ${L("Los geht's", "Let's go")}</b><small class="bsub">${L(`${Lern.PATH.length} Level · vom Geld zu Bitcoin`, `${Lern.PATH.length} levels · from money to bitcoin`)}</small></a>
       <a class="btn ghost ikw" href="kurzweg/"><b>🛡️ ${L("Schnellstart: Bitcoin sicher kaufen", "Quick start: buy bitcoin safely")}</b><small class="bsub">${L("5 Level · ca. 30 Min. · für Eilige", "5 levels · about 30 min · for the impatient")}</small></a>
       <button type="button" class="ilook">${L("Erst mal umschauen", "Look around first")}</button>
-      <small>${L("Kostenlos, ohne Konto. Dein Fortschritt bleibt in diesem Browser.", "Free, no account. Your progress stays in this browser.")}</small></div>`;
+      </div>`;
     o.querySelector(".isk").onclick = () => end(false); o.querySelector(".ilook").onclick = () => end(true);
     o.querySelector(".ign").onclick = () => { try { localStorage.setItem("satsland-intro", "1"); } catch(e){} };
     o.querySelector(".ikw").onclick = () => { try { localStorage.setItem("satsland-intro", "1"); } catch(e){} Lern.kurzOn(); };
