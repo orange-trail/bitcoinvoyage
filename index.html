@@ -444,7 +444,7 @@ html.noscroll{overflow:hidden}
   if (n) document.getElementById("stDl").onclick = () => { const d = document.querySelector('details[data-k="daily"]'); d.open = true; d.scrollIntoView({behavior: "smooth", block: "start"}); };
   // Neue Besucher: statt drei Nullen ein Willkommens-Band mit Plankis Weg vom Plankton zum Wal
   if (!n){ const st = document.getElementById("stats"); st.className = "stats nb";
-    st.innerHTML = `<div class="nbw"><p class="nbt">${Lern.t("Bitcoin verstehen.", "Understand Bitcoin.")} <b>${Lern.t("Spielerisch.", "Playfully.")}</b></p>
+    st.innerHTML = `<div class="nbw"><p class="nbt">${Lern.t("Bitcoin <b>spielerisch</b> verstehen.", "Learn Bitcoin <b>the fun way</b>.")}</p>
       <div class="nbe" aria-hidden="true">${["plankton", "shrimp", "crab", "fish", "dolphin", "shark", "whale"].map((a, i) => `<i style="--i:${i}">${Lern.art("pk_" + a)}</i>`).join("")}</div>
       <p class="nbc"><span>${Lern.t("Kostenlos", "Free")}</span><span>${Lern.PATH.length} Level</span><span>${Lern.t("Ohne Anmeldung", "No sign-up")}</span></p></div>`; }
   Lern.renderNext("", "");
