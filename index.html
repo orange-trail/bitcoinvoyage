@@ -122,7 +122,7 @@ details.fold > summary .sm{font-size:13px;white-space:nowrap}
 details.fold > summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffc94d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .25s}
 details.fold[open] > summary::after{transform:rotate(180deg)}
 details.fold[open] > summary{margin-bottom:12px}
-.intro{position:fixed;inset:0;z-index:90;background:rgba(5,7,25,.82);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fin .3s both} .intro{overflow-y:auto;overscroll-behavior:contain} .intro>.ibox{margin:auto 0}
+.intro{position:fixed;inset:0;z-index:90;background:rgba(5,7,25,.82);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fin .3s both} .intro{overflow-y:auto;overscroll-behavior:contain} .intro.now{animation:none;background:rgba(5,7,25,.92)} .intro>.ibox{margin:auto 0}
 .ibox{position:relative;width:min(420px,100%);border-radius:24px;border:3px solid #0d1230;background:linear-gradient(#232a6a,#141a48);box-shadow:6px 6px 0 #0d1230;padding:26px 20px 20px;text-align:center;animation:fin .35s both}
 .ibox h2{margin:12px 0 6px;font:900 24px var(--f-display)} .ibox p{margin:0 0 16px;font-size:16px;line-height:1.5;color:var(--muted)} .ibox p b{color:var(--ink)}
 .ipic{display:grid;place-items:center;height:110px} .ipic img{border-radius:22%;filter:drop-shadow(0 8px 18px #0008)} .ipic .ib{width:96px;height:96px;display:block} .ipic .ib svg{width:100%;height:100%}
@@ -356,7 +356,7 @@ html.noscroll{overflow:hidden}
     document.body.appendChild(o); document.documentElement.classList.add("noscroll");
     let k = -1, tm = 0;
     const bars = [...o.querySelectorAll(".fbar b")];
-    const close = () => { clearTimeout(tm); o.classList.add("out"); document.documentElement.classList.remove("noscroll"); setTimeout(() => { o.remove(); done && done(); }, 350); };
+    const close = () => { if (o.classList.contains("out")) return; clearTimeout(tm); if (done) done(true); o.classList.add("out"); document.documentElement.classList.remove("noscroll"); setTimeout(() => o.remove(), 350); };
     const show = i => { if (i >= SH.length) return close(); k = i; clearTimeout(tm);
       bars.forEach((b, j) => { b.style.width = j <= k ? "100%" : "0"; });
       const sc = o.querySelector("#fScn"); sc.className = "scn sea " + SH[k][0]; sc.innerHTML = SH[k][2];
@@ -369,9 +369,9 @@ html.noscroll{overflow:hidden}
     o.querySelector(".fsk").focus(); show(0);
   }
   // Einführung beim allerersten Besuch (3 kurze Karten)
-  function intro(){   // Startbildschirm für neue Besucher: Versprechen, Ablauf, ein klarer Start
+  function intro(under){   // Startbildschirm für neue Besucher; under = sofort hinter dem Kurzfilm, ohne Einblenden (Startseite blitzt nicht auf)
     const L = Lern.t;
-    const o = document.createElement("div"); o.className = "intro"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", L("Willkommen bei Bitcoin Voyage", "Welcome to Bitcoin Voyage")); document.body.appendChild(o);
+    const o = document.createElement("div"); o.className = "intro" + (under ? " now" : ""); o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", L("Willkommen bei Bitcoin Voyage", "Welcome to Bitcoin Voyage")); document.body.appendChild(o);
     const first = Lern.TITLES[Lern.PATH[0][0] || Lern.PATH[0]], ev = ["plankton", "fish", "dolphin", "whale"];
     const end = go => { try { localStorage.setItem("satsland-intro", "1"); } catch(e){} o.remove(); if (go){ const pc = document.querySelector(".card.path"); if (pc){ pc.scrollIntoView({behavior: "smooth", block: "start"}); pc.classList.add("hl"); setTimeout(() => pc.classList.remove("hl"), 2600); } } };
     o.innerHTML = `<div class="ibox iwel"><button type="button" class="isk">${L("Später", "Later")}</button>
