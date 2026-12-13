@@ -909,9 +909,9 @@ const Lern = (() => {
   const count = s => PATH.filter(([id]) => done(s, id)).length;
   function level(n){ let L = LEVELS[0]; for (const l of LEVELS) if (n >= l[0]) L = l; return {n, ico: L[1], name: L[2], art: L[3]}; }
   // „Weniger Bewegung“ ist ein eigener Schalter (Fußzeile der Startseite): Firmen-PCs melden die Systemeinstellung oft, obwohl Animationen gewünscht sind
-  const CK = "satsland-calm", calm = (() => { try { return localStorage.getItem(CK) === "1"; } catch(e){ return false; } })();
+  const CK = "satsland-calm"; let calm = (() => { try { return localStorage.getItem(CK) === "1"; } catch(e){ return false; } })();
   if (calm) document.documentElement.classList.add("calm");
-  function calmToggle(){ try { localStorage.setItem(CK, calm ? "0" : "1"); } catch(e){} location.reload(); }
+  function calmToggle(){ calm = !calm; try { localStorage.setItem(CK, calm ? "1" : "0"); } catch(e){} document.documentElement.classList.toggle("calm", calm); }   // sofort, ohne Neuladen
   function confetti(){ if (window.__sweep) return;
     if (calm) return;
     const c = document.createElement("canvas"); c.className = "confetti"; document.body.appendChild(c);
@@ -975,9 +975,11 @@ const Lern = (() => {
     // Einstellungen direkt im Menü (auf allen Seiten); Kurzfilm und Zurücksetzen nur auf der Startseite
     let gOff = false; try { gOff = localStorage.getItem(GK) === "1"; } catch(e){}
     const st = document.createElement("div"); st.className = "tms"; st.innerHTML = `<small>⚙️ ${t("Einstellungen", "Settings")}</small>`;
-    const sb = (ico, label, fn) => { const x = document.createElement("button"); x.type = "button"; x.className = "back"; x.innerHTML = `${ico}<span class="tlb"> ${label}</span>`; x.onclick = fn; st.appendChild(x); };
-    sb("🐟", gOff ? t("Planki einblenden", "Show Planki") : t("Planki ausblenden", "Hide Planki"), () => { try { gOff ? localStorage.removeItem(GK) : localStorage.setItem(GK, "1"); } catch(e){} location.reload(); });
-    sb("🐢", calm ? t("Bewegung wieder an", "Motion back on") : t("Weniger Bewegung", "Less motion"), calmToggle);
+    const sb = (ico, label, fn) => { const x = document.createElement("button"); x.type = "button"; x.className = "back"; const set = l => x.innerHTML = `${ico}<span class="tlb"> ${l}</span>`; set(label); x.onclick = e => { e.stopPropagation(); const nl = fn(); if (typeof nl === "string") set(nl); }; st.appendChild(x); };   // Schalter ändern nur ihre Beschriftung, das Menü bleibt offen
+    const gLbl = () => gOff ? t("Planki einblenden", "Show Planki") : t("Planki ausblenden", "Hide Planki");
+    sb("🐟", gLbl(), () => { gOff = !gOff; try { gOff ? localStorage.setItem(GK, "1") : localStorage.removeItem(GK); } catch(e){} const g = document.querySelector(".guide"); if (gOff) g && g.remove(); else if (!g) guide(); sfx("click"); return gLbl(); });
+    const cLbl = () => calm ? t("Bewegung wieder an", "Motion back on") : t("Weniger Bewegung", "Less motion");
+    sb("🐢", cLbl(), () => { calmToggle(); sfx("click"); return cLbl(); });
     const fo = document.getElementById("introOn"), ro = document.getElementById("rstOn");
     if (fo) sb("📺", t("Kurzfilm ansehen", "Watch the short film"), () => { open(false); fo.click(); });
     if (ro) sb("🔄", t("Fortschritt zurücksetzen", "Reset progress"), () => { open(false); ro.click(); });
@@ -985,7 +987,7 @@ const Lern = (() => {
     r.remove(); top.appendChild(mb); top.appendChild(mp);
     const open = v => { mp.hidden = !v; mb.setAttribute("aria-expanded", v); mb.classList.toggle("on", v); if (v) (mp.querySelector("a,button") || mb).focus({preventScroll: true}); };
     mb.onclick = e => { e.stopPropagation(); open(mp.hidden); sfx("click"); };
-    document.addEventListener("click", e => { if (!mp.hidden && !mp.contains(e.target)) open(false); });
+    document.addEventListener("click", e => { if (!mp.hidden && e.target.isConnected && !mp.contains(e.target)) open(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !mp.hidden){ open(false); mb.focus(); } });
   }
   document.addEventListener("click", e => { if (e.target.closest(".btn:not(.q .btn)")) sfx("click"); });
