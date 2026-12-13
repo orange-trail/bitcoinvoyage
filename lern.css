@@ -634,8 +634,9 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 @keyframes fomoP{50%{transform:scale(1.06)}}
 @keyframes fomoIn{from{transform:scale(.5);opacity:0}}
 #bq .opts{position:relative}
-#bq .ink{position:absolute;inset:-6px;width:auto!important;height:auto!important;margin:0!important;display:block!important;z-index:5;border-radius:16px;pointer-events:none;background:radial-gradient(circle at 22% 30%,#0d1230 0 18%,transparent 19%),radial-gradient(circle at 70% 55%,#0d1230 0 22%,transparent 23%),radial-gradient(circle at 45% 80%,#0d1230 0 16%,transparent 17%),rgba(13,18,48,.82);animation:inkF 2.2s ease-in forwards}
-@keyframes inkF{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1)}55%{opacity:.95}100%{opacity:0}}
+#bq .ink{position:absolute;inset:-14px -10px;width:auto!important;height:auto!important;margin:0!important;display:block!important;z-index:5;pointer-events:none;transform-origin:50% 30%;animation:inkF 4.2s cubic-bezier(.2,.8,.2,1) forwards}
+#bq .ink .inks{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+@keyframes inkF{0%{opacity:0;transform:scale(.15) rotate(-8deg)}9%{opacity:1;transform:scale(1.06) rotate(1deg)}14%{transform:scale(1) rotate(0)}62%{opacity:1;transform:translateY(0);filter:blur(0)}100%{opacity:0;transform:translateY(26px) scaleY(1.08);filter:blur(3px)}}
 .opts button.ghost{opacity:.55;border-style:dashed;animation:ghW 2.4s ease-in-out infinite}
 .opts button.ghost .gst{font-style:normal;margin-right:6px}
 @keyframes ghW{50%{transform:translateX(3px);opacity:.4}}
