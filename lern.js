@@ -628,15 +628,23 @@ const Lern = (() => {
       const bar = box.querySelector(".tm");
       timer = setInterval(() => { tl -= .1; bar.firstChild.style.width = Math.max(0, tl/TIME*100) + "%"; bar.classList.toggle("low", tl < TIME*.3); if (tl <= 0) answer(-1); }, 100);
       box.querySelector(".opts").onclick = e => { const b = e.target.closest("button"); if (b) answer(+b.dataset.n); };
-      // Phil, der Anglerfisch: eine FALSCHE Antwort leuchtet verlockend (Lektion: was glänzt, ist oft der Köder)
-      if (img === "angler" && !fin){ const w = [...box.querySelectorAll(".opts button")].filter(b => +b.dataset.n !== 0); const l = w[Math.floor(Math.random()*w.length)]; if (l){ l.classList.add("lure"); l.insertAdjacentHTML("afterbegin", '<i class="lur" aria-hidden="true">✨</i>'); } }
-      // FOMO-Sirene: ein blinkender „KAUF JETZT!“-Knopf lockt; wer drückt, verliert ein Herz (Lektion: nicht vom Hype treiben lassen)
+      // Boss-Specials: jeder Welt-Boss hat bei Frage 2 und 4 einen sanften Trick, der zu seinem Thema passt
       A.querySelectorAll(".fomo").forEach(x => x.remove());
-      if (img === "siren" && !fin) setTimeout(() => { if (gone || lock) return; const f = document.createElement("button"); f.type = "button"; f.className = "fomo";
-        f.style.left = (4 + Math.random()*22) + "%"; f.style.top = (14 + Math.random()*36) + "%"; f.textContent = t("🛒 KAUF JETZT!", "🛒 BUY NOW!");
-        f.onclick = () => { if (lock || gone) return; f.remove(); sfx("no"); lives--; combo = 0; re(B, "hit"); re(A, "dmg"); re(im, "laugh"); float(t("FOMO! −1 ❤️", "FOMO! −1 ❤️"), "miss");
-          say2(t("Hihi, die Gier hat dich erwischt!", "Hehe, greed got you!")); hud(); if (lives <= 0){ lock = true; clearInterval(timer); setTimeout(end, 900); } };
-        A.appendChild(f); }, 1200 + Math.random()*1500);
+      if (!fin && (i === 1 || i === 3)){
+        const ops = box.querySelector(".opts"), bs = [...ops.querySelectorAll("button")], wrong = bs.filter(b => +b.dataset.n !== 0), pick = a => a[Math.floor(Math.random()*a.length)];
+        if (img === "squid"){ float(t("Tinten-Attacke!", "Ink attack!"), "cmb"); ops.insertAdjacentHTML("beforeend", '<i class="ink" aria-hidden="true"></i>'); setTimeout(() => ops.querySelector(".ink")?.remove(), 2200); }
+        if (img === "shipg"){ const c = ops.querySelector('button[data-n="0"]'), g = c.cloneNode(true); g.dataset.n = "9"; g.classList.add("ghost"); g.insertAdjacentHTML("afterbegin", '<i class="gst" aria-hidden="true">👻</i>');
+          const ref = pick(bs); Math.random() < .5 ? ref.before(g) : ref.after(g); float(t("Geister-Kopie!", "Ghost copy!"), "cmb"); }
+        if (img === "kraken"){ const l = pick(bs); l.insertAdjacentHTML("beforeend", `<span class="tent">${t("Tentakel! Tippen zum Wegschieben", "Tentacle! Tap to push away")}</span>`); float(t("Tentakel!", "Tentacle!"), "cmb");
+          ops.addEventListener("click", e => { const x = e.target.closest(".tent"); if (x){ e.stopPropagation(); x.remove(); sfx("click"); } }, true); }
+        if (img === "angler"){ const l = pick(wrong); if (l){ l.classList.add("lure"); l.insertAdjacentHTML("afterbegin", '<i class="lur" aria-hidden="true">✨</i>'); } }
+        if (img === "zollhai"){ tl = TIME - 4; float(t("🦈 Gebühr: −4 s", "🦈 Fee: −4 s"), "miss"); }
+        if (img === "siren") setTimeout(() => { if (gone || lock) return; const f = document.createElement("button"); f.type = "button"; f.className = "fomo";
+          f.style.left = (4 + Math.random()*22) + "%"; f.style.top = (14 + Math.random()*36) + "%"; f.textContent = t("🛒 Kauf jetzt?", "🛒 Buy now?");
+          f.onclick = () => { if (lock || gone) return; f.remove(); sfx("no"); lives--; combo = 0; re(B, "hit"); re(A, "dmg"); re(im, "laugh"); float("FOMO! −1 ❤️", "miss");
+            say2(t("Hihi, die Gier hat dich erwischt!", "Hehe, greed got you!")); hud(); if (lives <= 0){ lock = true; clearInterval(timer); setTimeout(end, 900); } };
+          A.appendChild(f); }, 2500 + Math.random()*1500);
+      }
     }
     function answer(n){
       if (lock || gone) return; lock = true; clearInterval(timer);
@@ -644,6 +652,7 @@ const Lern = (() => {
       box.querySelectorAll(".opts button").forEach(b => { b.disabled = true; if (+b.dataset.n === 0) b.classList.add("ok"); else if (+b.dataset.n === n) b.classList.add("no"); });
       const w = box.querySelector(".why"); w.hidden = false; w.innerHTML = `<b>${n < 0 ? "⏰ Zeit um!" : ok ? "✅ Treffer!" : "💥 Autsch."}</b> ${why}`;
       A.querySelectorAll(".fomo").forEach(x => x.remove());
+      if (n === 9){ w.insertAdjacentHTML("afterbegin", `<b>👻 ${t("Geister-Kopie!", "Ghost copy!")}</b> ${t("Dieselbe Antwort zweimal, nur eine ist echt. Genau das verhindert Bitcoin: dieselbe Münze zweimal ausgeben. ", "The same answer twice, only one is real. That's exactly what Bitcoin prevents: spending the same coin twice. ")}`); }
       if (!ok && n >= 0 && box.querySelector(`.opts button[data-n="${n}"]`)?.classList.contains("lure")){ w.insertAdjacentHTML("afterbegin", `<b>🎣 ${t("Köder geschluckt!", "You took the bait!")}</b> ${t("Was verlockend leuchtet, ist oft die Falle, genau wie bei Phishing. ", "What glows temptingly is often the trap, just like phishing. ")}`); setTimeout(() => float(t("🎣 KÖDER!", "🎣 BAIT!"), "miss"), 300); }
       if (ok && img === "siren"){ const h = Math.min(1, (HP - hp + 1)/HP); setTimeout(() => { im.style.setProperty("--hk", h); if (h <= 1/HP + .01) float("🎣 Da ist ein Haken!", "cmb"); }, 420); }
       if (!ok && img === "siren") setTimeout(() => sfx("sour"), 200);
