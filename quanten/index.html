@@ -56,7 +56,7 @@
 .coins > div{border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:14.5px;line-height:1.45;color:var(--muted)} .coins > div > b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px} .coins span b{color:var(--ink)}
 .cbtn{display:block;margin:6px auto 10px;padding:4px;border:0;background:none;cursor:pointer;border-radius:50%} .cbtn:focus-visible{outline:2px solid #ffe3a6}
 .coin{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;font:800 30px var(--f-num);color:#2a1a00;background:radial-gradient(circle at 35% 30%,#ffe3a6,#f7931a 60%,#b86a0c);box-shadow:0 4px 14px rgba(247,147,26,.35)}
-.coin.q{background:radial-gradient(circle at 35% 30%,#d6ecff,#7cc4ff 60%,#3b6fd1);box-shadow:0 4px 14px rgba(124,196,255,.4)} .coin.spin{animation:qspin .5s linear infinite} .coin.flip{animation:qflip .35s ease}
+.coin.qb{background:radial-gradient(circle at 35% 30%,#d6ecff,#7cc4ff 60%,#3b6fd1);box-shadow:0 4px 14px rgba(124,196,255,.4)} .coin.spin{animation:qspin .5s linear infinite} .coin.flip{animation:qflip .35s ease}
 @keyframes qspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.08)}} @keyframes qflip{50%{transform:scaleX(.08)}}
 .qn{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line)} .qn input{width:100%;accent-color:#7cc4ff;margin:8px 0 4px}
 .qn output{display:block;font:700 18px var(--f-num);color:#7cc4ff;overflow-wrap:anywhere;text-align:left!important} .qn output span{white-space:nowrap} .qn small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
@@ -77,7 +77,7 @@ html.calm .coin.spin{animation:none}
     <p data-i="k71">Ein normaler Computer rechnet mit <b>Bits</b>: Jedes ist 0 oder 1, wie eine Münze, die flach auf dem Tisch liegt. Ein Quantencomputer rechnet mit <b>Qubits</b>. Tipp die Münzen an:</p>
     <div class="coins">
       <div><b data-i="k72">💻 Bit</b><button type="button" class="cbtn" id="cB" aria-label="Bit umdrehen"><span class="coin">0</span></button><span data-i="k73">Liegt immer klar auf 0 oder 1.</span></div>
-      <div><b data-i="k74">⚛️ Qubit</b><button type="button" class="cbtn" id="cQ" aria-label="Qubit messen"><span class="coin q spin">?</span></button><span id="cQt" data-i="k75">Dreht sich: 0 <b>und</b> 1 zugleich. Antippen heißt messen.</span></div>
+      <div><b data-i="k74">⚛️ Qubit</b><button type="button" class="cbtn" id="cQ" aria-label="Qubit messen"><span class="coin qb spin">?</span></button><span id="cQt" data-i="k75">Dreht sich: 0 <b>und</b> 1 zugleich. Antippen heißt messen.</span></div>
     </div>
     <div class="plan">
       <div data-i="k76"><b>🪙 Überlagerung</b>Solange niemand hinschaut, ist ein Qubit 0 und 1 zugleich, jeweils mit einer bestimmten Chance. Erst beim Messen entscheidet es sich.</div>
