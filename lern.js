@@ -968,16 +968,17 @@ const Lern = (() => {
     mb.setAttribute("aria-label", t("Menü", "Menu")); mb.innerHTML = "<i></i><i></i><i></i>";
     const mp = document.createElement("div"); mp.className = "tmenu"; mp.hidden = true;
     top.querySelectorAll(":scope > a.back").forEach(a => { if (!/^(\.\.\/)+(index\.html)?$/.test(a.getAttribute("href"))) mp.appendChild(a); });
+    if (!mp.querySelector('a[href*="ausruestung"]') && !/\/ausruestung\//.test(location.pathname)){ const ar = document.createElement("a"); ar.className = "back"; ar.href = base + "ausruestung/"; ar.textContent = "🛠️ " + t("Ausrüstung", "Equipment"); mp.appendChild(ar); }   // überall gleiches Menü
     mp.appendChild(r.querySelector(".don")); mp.appendChild(b);
-    const lr = document.createElement("div"); lr.className = "tml"; lr.innerHTML = `<span>🌐 ${t("Sprache", "Language")}</span>`; lr.appendChild(r.querySelector(".lng")); mp.appendChild(lr);
+    const lr = document.createElement("div"); lr.className = "tml"; lr.innerHTML = `<span>🌍 ${t("Sprache", "Language")}</span>`; lr.appendChild(r.querySelector(".lng")); mp.appendChild(lr);
     // Einstellungen direkt im Menü (auf allen Seiten); Kurzfilm und Zurücksetzen nur auf der Startseite
     let gOff = false; try { gOff = localStorage.getItem(GK) === "1"; } catch(e){}
     const st = document.createElement("div"); st.className = "tms"; st.innerHTML = `<small>⚙️ ${t("Einstellungen", "Settings")}</small>`;
     const sb = (ico, label, fn) => { const x = document.createElement("button"); x.type = "button"; x.className = "back"; x.innerHTML = `${ico}<span class="tlb"> ${label}</span>`; x.onclick = fn; st.appendChild(x); };
     sb("🐟", gOff ? t("Planki einblenden", "Show Planki") : t("Planki ausblenden", "Hide Planki"), () => { try { gOff ? localStorage.removeItem(GK) : localStorage.setItem(GK, "1"); } catch(e){} location.reload(); });
-    sb("🌀", calm ? t("Bewegung wieder an", "Motion back on") : t("Weniger Bewegung", "Less motion"), calmToggle);
+    sb("🐢", calm ? t("Bewegung wieder an", "Motion back on") : t("Weniger Bewegung", "Less motion"), calmToggle);
     const fo = document.getElementById("introOn"), ro = document.getElementById("rstOn");
-    if (fo) sb("🎬", t("Kurzfilm ansehen", "Watch the short film"), () => { open(false); fo.click(); });
+    if (fo) sb("📺", t("Kurzfilm ansehen", "Watch the short film"), () => { open(false); fo.click(); });
     if (ro) sb("🔄", t("Fortschritt zurücksetzen", "Reset progress"), () => { open(false); ro.click(); });
     mp.appendChild(st);
     r.remove(); top.appendChild(mb); top.appendChild(mp);
