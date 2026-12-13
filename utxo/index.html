@@ -48,7 +48,7 @@
 @keyframes p-pop{from{transform:scale(.3);opacity:0}} .otag{display:block;margin:1px 0 0 26px;font:600 13px var(--f-body);color:var(--muted)} @keyframes p-swap{from{opacity:0;transform:translateY(6px)}}
 @media (max-width:620px){ .tx,.real{grid-template-columns:1fr} .tx .arr,.real .arr{justify-self:center;transform:rotate(90deg)} .coin{width:80px;height:80px;font-size:14px} }
 </style>
-<style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{var bl=localStorage.getItem("bv-lang");if(!bl){bl=/^de/i.test(navigator.language||"")?"de":"en";localStorage.setItem("bv-lang",bl)}if(bl==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=16"><\/script>')}}catch(e){}</script>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{var bl=localStorage.getItem("bv-lang");if(!bl){bl=/^de/i.test(navigator.language||"")?"de":"en";localStorage.setItem("bv-lang",bl)}if(bl==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=17"><\/script>')}}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -114,7 +114,7 @@ const TASKS = [["Anna", 1500000], [Lern.t("den Bäcker", "the baker"), 250000], 
 let rate = 5, live = false, coins = [], sel = new Set(), t = 0, uid = 0;
 
 const vbytes = (nIn, nOut) => 11 + 68*nIn + 31*nOut;
-function reset(){ coins = START.map(v => ({id: ++uid, v, tag: "erhalten"})); sel.clear(); t = 0; draw(); }
+function reset(){ coins = START.map(v => ({id: ++uid, v, tag: Lern.t("erhalten", "received")})); sel.clear(); t = 0; draw(); }
 
 function draw(){
   const [who, amt] = TASKS[t % TASKS.length];

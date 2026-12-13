@@ -547,6 +547,7 @@ window.BV_EN = {
 "Wer neues Geld zuerst bekommt, kauft noch zu alten Preisen. Wer es zuletzt bekommt, zahlt schon die höheren.": "Whoever gets new money first still buys at old prices. Whoever gets it last already pays the higher ones.",
 "Wie eine Kontonummer, an die man Bitcoin schicken kann. Sie wird aus deinem öffentlichen Schlüssel berechnet und beginnt heute meist mit „bc1“. Für jede Zahlung kann man eine neue nutzen.": "Like an account number you can send bitcoin to. It is calculated from your public key and today usually starts with “bc1”. You can use a new one for every payment.",
 "Wie schwer es ist, einen Block zu finden. Passt sich alle 2016 Blöcke an, damit im Schnitt alle 10 Minuten ein Block kommt.": "How hard it is to find a block. Adjusts every 2016 blocks so that a block comes every 10 minutes on average.",
+"Mehr Wörter, ein 25. Wort oder drei Schlüssel: Was bringt welcher Schutz?": "More words, a 25th word or three keys: which protection does what?",
 "Wie sicher ist ein Seed? Würfle dir einen und teste deinen Zufall.": "How secure is a seed? Roll one yourself and test your randomness.",
 "Wie tausende Zahlungen in einen einzigen Hash passen.": "How thousands of payments fit into a single hash.",
 "Wie viel Geld insgesamt im Umlauf ist, inklusive Kontoguthaben. Im Euroraum hat sie sich seit 1999 fast vervierfacht.": "How much money is in circulation in total, including account balances. In the euro area it has almost quadrupled since 1999.",

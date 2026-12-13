@@ -59,7 +59,7 @@ canvas{display:block;width:100%;height:clamp(300px,52vw,430px)} @media (max-widt
 @media (max-width:420px){ .steps{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ .mode.live::before{animation:none} }
 </style>
-<style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{var bl=localStorage.getItem("bv-lang");if(!bl){bl=/^de/i.test(navigator.language||"")?"de":"en";localStorage.setItem("bv-lang",bl)}if(bl==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=16"><\/script>')}}catch(e){}</script>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{var bl=localStorage.getItem("bv-lang");if(!bl){bl=/^de/i.test(navigator.language||"")?"de":"en";localStorage.setItem("bv-lang",bl)}if(bl==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=17"><\/script>')}}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -477,7 +477,7 @@ let cvOn = true; if ("IntersectionObserver" in window) new IntersectionObserver(
   const B = document.getElementById("cfB");
   const blocks = v => {
     const cs = B.querySelectorAll(".cfc:not(.wait)");
-    if (!v){ B.innerHTML = `<div class="cfc wait"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10l36 19v42L50 90 14 71V29z" fill="none" stroke="#7d86c4" stroke-width="4" stroke-dasharray="8 7" stroke-linejoin="round"/><text x="50" y="62" font-size="30" font-weight="900" text-anchor="middle" fill="#7d86c4" font-family="Arial">?</text></svg><small>wartet</small></div>`; return; }
+    if (!v){ B.innerHTML = `<div class="cfc wait"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10l36 19v42L50 90 14 71V29z" fill="none" stroke="#7d86c4" stroke-width="4" stroke-dasharray="8 7" stroke-linejoin="round"/><text x="50" y="62" font-size="30" font-weight="900" text-anchor="middle" fill="#7d86c4" font-family="Arial">?</text></svg><small>${Lern.t("wartet", "waiting")}</small></div>`; return; }
     if (B.querySelector(".wait")) B.innerHTML = "";
     let n = B.querySelectorAll(".cfc").length;
     while (n < v){ B.insertAdjacentHTML("beforeend", (n ? '<i class="cfl"></i>' : "") + `<div class="cfc ${n ? "" : "me"}">${n ? cube("#f7931a", "#ffb04a") : cube("#22b866", "#5ff0a0")}<small>${n ? "+" + n : "Du"}</small></div>`); n++; }
