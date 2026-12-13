@@ -623,7 +623,7 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 .tml{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 6px 0 14px;font:700 16px var(--f-body);color:var(--ink)}
 .top .lvl{flex:0 1 auto}
 /* Größere Schrift: lange Wörter in schmalen Kacheln/Knöpfen dürfen umbrechen statt überzulaufen */
-.wrap small,.wrap button,.wrap figcaption,.wrap .card b{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.wrap small,.wrap button,.wrap figcaption,.wrap .card b{overflow-wrap:break-word}
 .wrap small,.wrap button,.wrap figcaption{min-width:0}
 
 /* Boss-Spezial: Phils leuchtender Köder und der FOMO-Knopf der Sirene */
