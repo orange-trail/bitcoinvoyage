@@ -13,7 +13,7 @@
 <meta property="og:description" content="Der schrumpfende Einkaufswagen: Was 100 € von früher heute noch wert sind.">
 <meta property="og:image" content="https://bitcoinvoyage.de/og/inflation.jpg">
 <meta property="og:url" content="https://bitcoinvoyage.de/inflation/">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Geld & Inflation": gleiche Farben und Schriften wie das Spiel. Nur Systemschriften, keine Cookies. */
 
@@ -23,11 +23,11 @@
 .yearRow b{font:600 28px var(--f-num);min-width:4ch}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .big div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.big small{display:block;font-size:12px;color:var(--muted)}
+.big small{display:block;font-size:13px;color:var(--muted)}
 .big b{font:600 clamp(20px,3.6vw,28px) var(--f-num)}
 .big .bad{color:var(--bear)} .big .good{color:var(--bull)}
 .stk{display:grid} .stk > span{grid-area:1/1;visibility:hidden} .stk > span.on{visibility:visible}
-.say{margin:12px 0 0;font-size:15px}
+.say{margin:12px 0 0;font-size:16px}
 .cartBox{position:relative;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:18px 16px 14px}
 .cart{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px 12px 16px;border:4px solid #8a93c9;border-top:0;border-radius:0 0 22px 22px;background:rgba(124,196,255,.05);min-height:180px;align-content:end}
 .cart span{font-size:clamp(22px,4.5vw,32px);text-align:center;transition:transform .5s, opacity .5s}
@@ -36,14 +36,14 @@
 .wheels i{width:18px;height:18px;border-radius:50%;background:#8a93c9;border:3px solid #0b0f2a}
 .note{display:flex;align-items:center;justify-content:center;margin:0 auto 10px;height:58px}
 .bill{width:120px;height:58px;border-radius:6px;background:linear-gradient(135deg,#7fb7ff,#3b6fd8);border:2px solid #0d1230;display:flex;align-items:center;justify-content:center;font:900 22px var(--f-display);color:#fff;transition:transform .5s;transform-origin:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
-.cartCap{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+.cartCap{text-align:center;font-size:14px;color:var(--muted);margin-top:8px}
 
 /* 2 · Inflation aktuell */
 .now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .now div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px}
-.now small{display:block;font-size:12px;color:var(--muted)}
+.now small{display:block;font-size:13px;color:var(--muted)}
 .now b{font:600 26px var(--f-num)}
-.now p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.now p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 
 /* 3 · Euro vs Bitcoin */
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -53,14 +53,14 @@
 .bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin:10px 0 6px;border-bottom:1px solid var(--line)}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .bar i{display:block;width:100%;max-width:70px;border-radius:8px 8px 0 0}
-.bar span{font:600 12px var(--f-num);margin-bottom:4px}
-.bar em{font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
-.col p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.bar span{font:600 13px var(--f-num);margin-bottom:4px}
+.bar em{font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.col p{margin:6px 0 0;font-size:16px;color:var(--muted)}
 .col p b{color:var(--ink)}
 
 /* 4 · Merksätze und Quiz */
-@media (max-width:760px){ .shop,.vs{grid-template-columns:1fr} .learn{grid-template-columns:repeat(2,minmax(0,1fr))} .learn span{font-size:13px}
-  .now{gap:8px} .now div{padding:10px} .now b{font-size:20px} .now p{display:none} .now small{font-size:11px;line-height:1.3;min-height:2.6em} }
+@media (max-width:760px){ .shop,.vs{grid-template-columns:1fr} .learn{grid-template-columns:repeat(2,minmax(0,1fr))} .learn span{font-size:14px}
+  .now{gap:8px} @media (max-width:420px){.now{grid-template-columns:1fr}.now div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px}.now div p{flex-basis:100%}} .now div{padding:10px} .now b{font-size:20px} .now p{display:none} .now small{font-size:13px;line-height:1.3;min-height:2.6em} }
 @media (max-width:340px){ .learn{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ .cart span,.bill{transition:none} }
 </style>
@@ -125,8 +125,8 @@
         <p data-i="k27"><b>Nie mehr als 21 Millionen</b>, festgelegt im Code. Niemand kann mehr herstellen.</p>
       </div>
     </div>
-    <details class="more" style="margin-top:12px"><summary data-i="k82">Ist mehr Geld die einzige Ursache?</summary><div class="mi"><p data-i="k28" class="muted" style="margin:0;font-size:14px">Mehr Geld ist nur <b>eine</b> Ursache für Inflation. Auch teure Energie, knappe Waren (wie 2022), hohe Nachfrage, steigende Löhne, Erwartungen und der Wechselkurs treiben die Preise.</p></div></details>
-    <p data-i="k29" class="muted" style="margin:12px 0 0;font-size:14px"><b style="color:var(--ink)">Aber ehrlich:</b> Feste Menge heißt nicht, dass der Kurs nur steigt. Bitcoin hat schon −70 % und mehr in einem Jahr verloren, siehe Kurs-Achterbahn <span class="later">(Welt 6)</span>.</p>
+    <details class="more" style="margin-top:12px"><summary data-i="k82">Ist mehr Geld die einzige Ursache?</summary><div class="mi"><p data-i="k28" class="muted" style="margin:0;font-size:16px">Mehr Geld ist nur <b>eine</b> Ursache für Inflation. Auch teure Energie, knappe Waren (wie 2022), hohe Nachfrage, steigende Löhne, Erwartungen und der Wechselkurs treiben die Preise.</p></div></details>
+    <p data-i="k29" class="muted" style="margin:12px 0 0;font-size:16px"><b style="color:var(--ink)">Aber ehrlich:</b> Feste Menge heißt nicht, dass der Kurs nur steigt. Bitcoin hat schon −70 % und mehr in einem Jahr verloren, siehe Kurs-Achterbahn <span class="later">(Welt 6)</span>.</p>
   </section>
 
   <!-- 3b · Deflation -->
@@ -154,7 +154,7 @@
       <div><b data-i="k53">⚖️ Aber</b><span data-i="k54">Auch damals gab es Krisen, und Schuldner wie Bauern litten unter steigender Schuldenlast. Ob Deflation eher Fitnesskur oder Bremse ist, hängt davon ab, <b>warum</b> die Preise fallen.</span></div>
     </div>
     </div></details>
-    <p data-i="k55" class="muted" style="margin:12px 0 0;font-size:14px"><b style="color:var(--ink)">Und Bitcoin?</b> Weil die Menge fest ist, könnten Preise in Bitcoin langfristig sinken. Ob das gut oder schlecht wäre, ist <b style="color:var(--ink)">umstritten</b>. Beide Seiten findest du im Kritik-Check <span class="later">(Welt 6)</span>.</p>
+    <p data-i="k55" class="muted" style="margin:12px 0 0;font-size:16px"><b style="color:var(--ink)">Und Bitcoin?</b> Weil die Menge fest ist, könnten Preise in Bitcoin langfristig sinken. Ob das gut oder schlecht wäre, ist <b style="color:var(--ink)">umstritten</b>. Beide Seiten findest du im Kritik-Check <span class="later">(Welt 6)</span>.</p>
   </section>
 
   <!-- 4 · Merksätze und Quiz -->
@@ -176,7 +176,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "Money &amp; <span>inflation<\/span>", "k4": "Why your money is worth less over time, with the official figures for Germany.", "k5": "The shrinking shopping cart", "k6": "Choose a year and see how much less €100 from back then buys today.", "k7": "€100 from <span id=\"yA\">2002<\/span> buys as much today as", "k8": "Prices since <span id=\"yB\">2002<\/span>", "k9": "Latest inflation", "k10": "Inflation rate Germany", "k11": "October 2026 compared with the same month last year (Destatis, final, 11 Nov 2026)", "k12": "European Central Bank target", "k13": "per year. So the ECB wants prices to rise slowly but steadily.", "k14": "How fast your money halves", "k15": "if inflation stayed this high permanently and there were no interest", "k16": "Euro vs. Bitcoin: who can simply make more?", "k17": "€ Euro", "k18": "€4.5 trillion", "k19": "€17.3 trillion", "k20": "January 2026", "k21": "The money supply in the euro area has grown almost <b>fourfold<\/b>.", "k22": "₿ Bitcoin", "k23": "– million", "k24": "already mined", "k25": "21 million", "k26": "maximum supply, forever", "k27": "<b>Never more than 21 million<\/b>, fixed in the code. Nobody can make more.", "k28": "More money is only <b>one<\/b> cause of inflation. Expensive energy, scarce goods (as in 2022), high demand, rising wages, expectations and the exchange rate also drive prices.", "k29": "<b style=\"color:var(--ink)\">But to be honest:<\/b> a fixed supply doesn't mean the price only goes up. Bitcoin has lost −70 % and more in a year, see Price Roller Coaster <span class=\"later\">(World 6)<\/span>.", "k30": "And the opposite? Deflation", "k31": "With <b style=\"color:var(--ink)\">deflation<\/b>, prices fall on average and your money buys <b style=\"color:var(--ink)\">more<\/b> over time. Set a rate and see what happens after 10 years:", "k32": "After 10 years, €100 buys as much as today's", "k33": "A €3 loaf of bread will then cost", "k34": "<b>Deflation:<\/b> prices fall, your money becomes worth more. Sounds good, but if everyone waits for things to get cheaper, the economy can stall.", "k35": "<b>Stable prices:<\/b> in 10 years, €100 buys exactly as much as today.", "k36": "<b>Mild inflation:<\/b> this is what the ECB wants. Your savings lose purchasing power slowly but steadily.", "k37": "<b>Above target:<\/b> more than the ECB's 2 %. After 10 years a noticeable part of the purchasing power is already gone.", "k38": "<b>High inflation:<\/b> your savings melt away noticeably, as in 2022 with almost 7 %.", "k81": "Is deflation good or bad? Both sides", "k39": "Why do central banks fear deflation?", "k40": "⏳ Waiting", "k41": "If you believe everything will be cheaper tomorrow, you buy later. Companies sell less and cut costs, including jobs.", "k42": "🏋️ Debts weigh more", "k43": "The debt stays the same, but wages and prices fall. Paying it off gets <b>harder<\/b>.", "k44": "📉 Real examples", "k45": "USA from 1929: prices fell by about a quarter, in the middle of the Great Depression. Japan: many years of slightly falling prices and weak growth.", "k46": "The other side: “good” deflation", "k47": "📺 Everyday life", "k48": "TVs and phones have been getting cheaper for years because technology improves, and people still buy them. If you need something, you buy it.", "k49": "💪 Fitness programme", "k50": "When prices fall, only those who become <b>more efficient<\/b> keep up: better machines, smarter processes, new ideas. Cheap new money, on the other hand, also keeps weak companies alive.", "k51": "💡 Age of inventors 1873–1896", "k52": "Prices fell about <b>2 % per year<\/b>, yet the economy still grew by 2–3 %. This period brought the <b>telephone<\/b> (1876), the <b>light bulb<\/b> (1879), the first <b>power stations<\/b> (1882) and the <b>car<\/b> (1886).", "k53": "⚖️ But", "k54": "There were crises back then too, and debtors such as farmers suffered under a growing debt burden. Whether deflation is more of a fitness cure or a brake depends on <b>why<\/b> prices fall.", "k55": "<b style=\"color:var(--ink)\">And Bitcoin?<\/b> Because the supply is fixed, prices in bitcoin could fall in the long run. Whether that would be good or bad is <b style=\"color:var(--ink)\">disputed<\/b>. You'll find both sides in the Criticism Check <span class=\"later\">(World 6)<\/span>.", "k56": "Remember this", "k57": "What is inflation?", "k58": "Prices rise on average, so your money buys <b>less<\/b>. 2 % sounds small, but over 30 years it's almost <b>−45 % purchasing power<\/b>.", "k59": "Where does it come from?", "k60": "For example when there is <b>more money<\/b> than goods, when energy gets more expensive or when many people want to buy at the same time.", "k61": "Saving &amp; interest", "k62": "Only what's left after inflation counts: 1 % interest with 2.8 % inflation is <b>−1.8 %<\/b> per year (real interest rate).", "k63": "Bitcoin", "k64": "Fixed supply, nobody can print more. But <b>strong price swings<\/b>. That's why many people prefer small, regular amounts over one big purchase.", "k65": "Test yourself: 4 questions", "k66": "Go deeper:", "k67": "Hyperinflation File", "k68": "(when money evaporates within months: Germany 1923)", "k69": "Sources", "k70": " Consumer price index Germany, annual averages 2020 = 100 (<a href=\"https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html\">Federal Statistical Office<\/a>, table <a href=\"https://www-genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0001\">61111-0001<\/a>); inflation rate October 2026: <a href=\"https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_392_611.html\">Destatis press release<\/a>; M3 money supply: <a href=\"https://data.ecb.europa.eu/data/datasets/BSI/BSI.M.U2.Y.V.M30.X.1.U2.2300.Z01.E\">ECB Data Portal<\/a>; mined bitcoin calculated from the estimated block height.  Good and bad deflation, 1873–1896: <a href=\"https://www.nber.org/papers/w10833\">Bordo &amp; Filardo, NBER 2004<\/a>.<br><small>Price data source: © Statistisches Bundesamt (Destatis), GENESIS-Online, table 61111-0001, retrieved November 2026; <a href=\"https://www.govdata.de/dl-de/by-2-0\">Data licence Germany – attribution – version 2.0<\/a>; own calculation and presentation.<\/small>", "k71": "Entertainment and learning, not investment advice.", "k72@aria-label": "Year", "k73@aria-label": "Price change per year", "k74@aria-label": "Related", "k75@aria-label": "Next", "_title": "Money & Inflation · Bitcoin Voyage", "_desc": "Learning world: how inflation shrinks your money, with the official figures for Germany, and why Bitcoin has a fixed supply.", "k82": "Is more money the only cause?"}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    GELD & INFLATION – Lernwelt von Bitcoin Voyage

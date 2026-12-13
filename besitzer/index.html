@@ -15,31 +15,31 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Wem gehört Bitcoin?": nur seitenspezifische Teile, der Rest kommt aus lern.css */
-.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:16px;line-height:1.5}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .seg .btn[aria-pressed="true"]{outline:2px solid #ffe3a6;outline-offset:2px}
-.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:16px;line-height:1.5}
 .res strong{display:block;font-size:18px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)} .res.warn{border-color:var(--gold)} .res.warn strong{color:var(--gold)}
  .note b{color:var(--ink)} .note a{color:var(--gold)}
 @media (max-width:620px){ .kv{grid-template-columns:1fr 1fr} }
-.lbl2{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+.lbl2{display:block;font-size:14px;color:var(--muted);margin-top:12px}
 .ctl .row{display:flex;align-items:center;gap:10px;margin-top:8px} .ctl .row input{flex:1} .ctl .row b{font:900 18px var(--f-num);min-width:5ch;text-align:right}
 .chart{margin-top:12px;border-radius:14px;background:#0b0f2a;border:1px solid var(--line);overflow:hidden} .chart svg{width:100%;height:auto;display:block}
 
 .bars{display:grid;gap:8px;margin-top:12px}
-.bars div{display:grid;grid-template-columns:9.5em 1fr 5.5em;gap:8px;align-items:center;font-size:13px}
+.bars div{display:grid;grid-template-columns:9.5em 1fr 5.5em;gap:8px;align-items:center;font-size:14px}
 .bars i{display:block;height:20px;border-radius:10px;background:rgba(255,255,255,.07);overflow:hidden} .bars u{display:block;height:100%;width:0;border-radius:10px;transition:width 1s}
-.bars em{font:700 13px var(--f-num);font-style:normal;text-align:right}
+.bars em{font:700 14px var(--f-num);font-style:normal;text-align:right}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-top:12px}
-.vs button{padding:14px 8px;border-radius:14px;border:3px solid #0d1230;box-shadow:3px 3px 0 #0d1230;background:#232a62;color:var(--ink);font:800 15px var(--f-body);cursor:pointer}
+.vs button{padding:14px 8px;border-radius:14px;border:3px solid #0d1230;box-shadow:3px 3px 0 #0d1230;background:#232a62;color:var(--ink);font:800 16px var(--f-body);cursor:pointer}
 .vs button.ok{background:rgba(52,217,130,.25)} .vs button.no{background:rgba(255,92,115,.25)} .vs span{align-self:center;font:900 18px var(--f-display);color:var(--gold)}
 @media (max-width:620px){ .bars div{grid-template-columns:7em minmax(0,1fr) auto} .kv > div:nth-child(odd):last-child{grid-column:1/-1} }
 .bars em{white-space:nowrap;text-align:right}
-.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .two2 > div{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:12px;font-size:14px;color:var(--muted);line-height:1.5} .two2 > div > b:first-child{display:block;font:900 15px var(--f-display);color:var(--ink);margin-bottom:4px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .two2 > div{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:12px;font-size:16px;color:var(--muted);line-height:1.5} .two2 > div > b:first-child{display:block;font:900 16px var(--f-display);color:var(--ink);margin-bottom:4px}
 @media (max-width:620px){ .two2{grid-template-columns:1fr} }
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=14"><\/script>')}}catch(e){}</script>
@@ -93,7 +93,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "Who actually owns <span class=\"btc\">Bitcoin<\/span>?", "k4": "There are only 21 million bitcoin, and more than 20 million of them have already been mined. But who has them? Some are with big funds, companies and states, a large part is <b>lost forever<\/b>. And the rest is spread across millions of people.", "k5": "1 · The big distribution <span class=\"mode\" id=\"mode\">Connecting …<\/span>", "k6": "All numbers are rounded estimates from public data with different reference dates. Nobody can count lost coins exactly. Exchanges also hold millions of bitcoin for their customers; they're included in “Everyone else” here.", "k7": "<b>💀 Why do bitcoin get lost?<\/b>Whoever loses their seed words can <b>never again<\/b> get to their bitcoin. There's no bank and no support to get them back. Many early users threw away old hard drives when a bitcoin was worth only a few cents. The coins are still on the blockchain, but nobody can move them anymore. Everyone else's become a bit scarcer as a result.", "k8": "<b>🌍 And “everyone else”?<\/b>That's the <b>largest part<\/b>: millions of perfectly normal people all over the world. So Bitcoin is <b>distributed<\/b>. And even whoever has very many coins <b>can't change the rules<\/b>. That's decided by the nodes, i.e. everyone who takes part.", "k9": "2 · Who has more?", "k10": "3 · If every person had the same amount", "k11": "A little reminder: one bitcoin can be split into <b>100 million sats<\/b> (satoshis). Nobody has to buy a whole one.", "k12": "About <b>8.2 billion<\/b> people share at most 21 million bitcoin. Per person that's less than <b>0.003 BTC<\/b>. So whoever owns a few hundred thousand sats today already has more than their “fair share”.", "k13": "Remember this", "k14": "Almost all already here", "k15": "More than <b>20 million<\/b> have already been mined. The rest will come by about 2140.", "k16": "Lost", "k17": "An estimated <b>3 to 4 million<\/b> bitcoin are gone forever, e.g. through lost seeds.", "k18": "Big holders", "k19": "<b>ETFs, companies and states<\/b> together hold more than 3 million bitcoin.", "k20": "Satoshi", "k21": "Satoshi Nakamoto has an estimated <b>1.1 million<\/b> bitcoin that have never moved.", "k22": "Test yourself: 3 questions", "k23": "Read again:", "k24": "Scarcity Meter", "k25": "(how scarce Bitcoin really is)", "k26": "Sources", "k27": "<a href=\"https://www.bit.com/knowledge-hub/bitcoin-ownership-distribution\">bit.com: Bitcoin Ownership Map (2026)<\/a> · <a href=\"https://trinityinsights.io/en/bitcoin-treasuries\">Trinity Insights: Bitcoin Treasuries (Nov 2026)<\/a> · Block height: mempool.space", "k28": "Entertainment and learning, not investment advice.", "k29@aria-label": "Related", "k30@aria-label": "Next", "_title": "Who Owns Bitcoin? · Bitcoin Voyage", "_desc": "Learning world: who owns bitcoin? Satoshi, ETFs, companies, states and lost coins at a glance, and how much is left for each person."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    WEM GEHÖRT BITCOIN? – Lernwelt von Bitcoin Voyage

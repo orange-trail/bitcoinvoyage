@@ -15,39 +15,39 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Würfel-Seed": nur seitenspezifische Teile, der Rest kommt aus lern.css */
-.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:16px;line-height:1.5}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .seg .btn[aria-pressed="true"]{outline:2px solid #ffe3a6;outline-offset:2px}
-.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:16px;line-height:1.5}
 .res strong{display:block;font-size:18px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)} .res.warn{border-color:var(--gold)} .res.warn strong{color:var(--gold)}
  .note b{color:var(--ink)} .note a{color:var(--gold)}
 @media (max-width:620px){ .kv{grid-template-columns:1fr 1fr} .kv > :nth-child(odd):last-child:not(:first-child){grid-column:1/-1} }
 .inp{width:100%;font:600 16px var(--f-body);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0f2a;color:var(--ink);margin-top:6px}
-.lbl2{display:block;font-size:13px;color:var(--muted);margin-top:12px}
-.hx{font:600 12px/1.45 var(--f-code);word-break:break-all;color:#cfd5ff}
-.warnbox{margin-top:12px;padding:10px 12px;border-radius:12px;border:2px dashed var(--bear);font-size:14px;line-height:1.5} .warnbox b{color:var(--bear)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--muted)} .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.lbl2{display:block;font-size:14px;color:var(--muted);margin-top:12px}
+.hx{font:600 13px/1.45 var(--f-code);word-break:break-all;color:#cfd5ff}
+.warnbox{margin-top:12px;padding:10px 12px;border-radius:12px;border:2px dashed var(--bear);font-size:16px;line-height:1.5} .warnbox b{color:var(--bear)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--muted)} .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
 
 .ctl .row{display:flex;align-items:center;gap:10px;margin-top:8px} .ctl .row input{flex:1} .ctl .row b{font:900 18px var(--f-num);min-width:5ch;text-align:right}
 .cmp{display:grid;gap:6px;margin-top:12px}
-.cmp div{display:grid;grid-template-columns:10em 1fr 5em;gap:8px;align-items:center;font-size:13px}
+.cmp div{display:grid;grid-template-columns:10em 1fr 5em;gap:8px;align-items:center;font-size:14px}
 .cmp i{display:block;height:14px;border-radius:7px;background:rgba(255,255,255,.07);overflow:hidden} .cmp u{display:block;height:100%;border-radius:7px;transition:width .5s}
-.cmp em{font:700 12px var(--f-num);font-style:normal;text-align:right}
+.cmp em{font:700 13px var(--f-num);font-style:normal;text-align:right}
 .dice{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
 .dice button{aspect-ratio:1;border-radius:14px;border:3px solid #0d1230;background:#fff;padding:4px;cursor:pointer;box-shadow:0 4px 0 #0d1230;transition:transform .1s} .dice svg{width:100%;height:100%;display:block}
 .dice button:active{transform:translateY(3px);box-shadow:0 1px 0 #0d1230}
 .prog{height:16px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:12px} .prog u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--bull));transition:width .3s}
-.rolls{margin-top:8px;font:700 14px var(--f-code);letter-spacing:2px;word-break:break-all;color:var(--muted)}
+.rolls{margin-top:8px;font:700 16px var(--f-code);letter-spacing:2px;word-break:break-all;color:var(--muted)}
 .words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-.words div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px} .words div small{color:var(--muted);font:700 11px var(--f-code);display:block}
+.words div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:16px} .words div small{color:var(--muted);font:700 13px var(--f-code);display:block}
 .words div.cs{border-color:var(--gold);background:rgba(247,147,26,.1)}
 .coin{display:flex;gap:10px;margin-top:12px} .coin button{flex:1;font-size:18px}
 .bad3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.bad3 div{border:2px solid rgba(255,92,115,.45);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5} .bad3 b{display:block;font-family:var(--f-display)}
+.bad3 div{border:2px solid rgba(255,92,115,.45);border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.5} .bad3 b{display:block;font-family:var(--f-display)}
 @media (max-width:620px){ .words{grid-template-columns:repeat(3,minmax(0,1fr))} .bad3{grid-template-columns:1fr} .cmp div{grid-template-columns:7.5em 1fr 4em} .dice{gap:5px} .dice button{border-radius:10px;padding:2px} }
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=14"><\/script>')}}catch(e){}</script>
@@ -117,7 +117,7 @@
 
 <script src="../bitlib.js?v=24"></script>
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "How secure is a <span class=\"btc\">seed<\/span>?", "k4": "Your 12 words are only as strong as the <b>randomness<\/b> they were created from. This randomness is measured in <b>bits<\/b>, and it's called <b>entropy<\/b>. Here you roll yourself a practice seed and see why humans are bad random number generators.", "k5": "1 · How big is “128 bits”?", "k6": "Every bit doubles the number of possibilities. Move the slider and see how long an attacker with <b>a trillion attempts per second<\/b> would need to try them all.", "k7": "Bits of randomness", "k8": "2 · Roll yourself a practice seed", "k9": "One dice roll brings about <b>2.6 bits<\/b> of randomness. So for 128 bits you need <b>50 rolls<\/b>. Tap the number on your real die or let the computer roll.", "k10": "🎲 Roll the rest automatically", "k11": "↺ Start over", "k12": "<b>⚠️ Practice only!<\/b> Never create real seeds on a website. For real money only use a hardware wallet; it can usually take dice input itself.", "k13": "3 · Are you a good random number generator?", "k14": "Tap heads or tails <b>30 times<\/b> as randomly as possible, without tossing a coin. Then we'll test you.", "k15": "🙂 Heads", "k16": "🔢 Tails", "k17": "4 · When the randomness is bad", "k18": "<b>🧠 Made up yourself<\/b>Favourite words, song lyrics or “brain wallets” from a sentence. Attackers try billions of known sentences. Such wallets were emptied one after another.", "k19": "<b>🐛 Broken generator<\/b>In 2013 an Android bug delivered weak randomness; in 2023 a tool (“Milk Sad”) created seeds from only 32 bits. Both led to stolen bitcoin.", "k20": "<b>✅ What helps<\/b>Have seeds generated by a good hardware wallet or use real dice. And never type, photograph or enter the seed into a website.", "k21": "Remember this", "k22": "Entropy in bits", "k23": "Every bit <b>doubles<\/b> the possibilities. 12 words = 128 bits, 24 words = 256 bits.", "k24": "128 bits are enough", "k25": "Even with a trillion attempts per second, guessing takes <b>hundreds of millions of times longer than the universe has existed<\/b>.", "k26": "Last word = checksum", "k27": "Part of the last word is calculated from the others. That way <b>typos<\/b> are caught.", "k28": "Humans aren't random", "k29": "Self-invented words and sentences are <b>predictable<\/b>. Use real dice or a good hardware wallet.", "k30": "Test yourself: 3 questions", "k31": "Read again:", "k32": "Seed Trainer", "k33": "(writing down and safely storing the seed)", "k34": "Sources", "k35": "BIP39", "k36": "Milk Sad (2023)", "k37": "bitcoin.org: Android randomness bug 2013", "k38": "Entertainment and learning, not investment advice.", "k39@aria-label": "Related", "k40@aria-label": "Next", "_title": "Dice Seed · Bitcoin Voyage", "_desc": "Pro deep dive: how secure is a seed? Entropy made visual, create a practice seed with dice and test whether you are a good random generator."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    WÜRFEL-SEED – Lernwelt von Bitcoin Voyage
@@ -131,7 +131,7 @@ function ent(){
   const b = +$("eb").value, n = 2 ** b, sec = n / 2 / 1e12;
   $("ebV").textContent = b;
   const t = sec < 1 ? "sofort" : sec < 3600 ? Math.round(sec) + Lern.t(" Sekunden", " seconds") : sec < 86400 * 365 ? Math.round(sec / 86400) + Lern.t(" Tage", " days") : sec < AGE ? fmt(sec / 31557600) + Lern.t(" Jahre", " years") : fmt(sec / AGE) + Lern.t(" × Alter des Universums", " × age of the universe");
-  $("ekv").innerHTML = Lern.t(`<div>Möglichkeiten<b>${fmt(n)}</b></div><div>Würfelwürfe dafür<b>${Math.ceil(b / Math.log2(6))}</b></div><div>Raten dauert im Schnitt<b class="${sec > AGE ? "g" : ""}" style="font:800 15px var(--f-body)">${t}</b></div>`, `<div>Possibilities<b>${fmt(n)}</b></div><div>Dice rolls needed<b>${Math.ceil(b / Math.log2(6))}</b></div><div>Guessing takes on average<b class="${sec > AGE ? "g" : ""}" style="font:800 15px var(--f-body)">${t}</b></div>`);
+  $("ekv").innerHTML = Lern.t(`<div>Möglichkeiten<b>${fmt(n)}</b></div><div>Würfelwürfe dafür<b>${Math.ceil(b / Math.log2(6))}</b></div><div>Raten dauert im Schnitt<b class="${sec > AGE ? "g" : ""}" style="font:800 16px var(--f-body)">${t}</b></div>`, `<div>Possibilities<b>${fmt(n)}</b></div><div>Dice rolls needed<b>${Math.ceil(b / Math.log2(6))}</b></div><div>Guessing takes on average<b class="${sec > AGE ? "g" : ""}" style="font:800 16px var(--f-body)">${t}</b></div>`);
   $("cmp").innerHTML = [[Lern.t("4-stellige PIN", "4-digit PIN"), 13.3, "#ff5c73"], [Lern.t("Passwort, 8 Zeichen", "Password, 8 characters"), 52, "#ff9a6a"], [Lern.t("12 Wörter", "12 words"), 128, "#ffc94d"], [Lern.t("24 Wörter", "24 words"), 256, "#34d982"], [Lern.t("Dein Regler", "Your slider"), b, "#7cc4ff"]]
     .map(([n, v, c]) => Lern.t(`<div><span>${n}</span><i><u style="width:${v / 2.56}%;background:${c}"></u></i><em>${Math.round(v)} Bit</em></div>`, `<div><span>${n}</span><i><u style="width:${v / 2.56}%;background:${c}"></u></i><em>${Math.round(v)} bits</em></div>`)).join("");
 }

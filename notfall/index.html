@@ -15,13 +15,13 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Notfall-Plan": nur seitenspezifische Teile, der Rest kommt aus lern.css */
-.story{display:grid;gap:8px;margin:12px 0 0} .story p{margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:15px;line-height:1.5}
+.story{display:grid;gap:8px;margin:12px 0 0} .story p{margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:16px;line-height:1.5}
 .story p.end{border-left:4px solid var(--bear);background:rgba(255,92,115,.07)}
 .dil{margin-top:12px} .dil input[type=range]{width:100%;accent-color:#ffc94d;height:28px}
-.dil .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
+.dil .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:700}
 .dil .pos{margin:10px 0 0;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.03)} .dil .pos.ok{border-color:rgba(52,217,130,.6);background:rgba(52,217,130,.07)}
 .dil .pos b.t{display:block;font:900 17px var(--f-display);margin-bottom:4px} .dil .pos p{margin:6px 0 0;font-size:14.5px;line-height:1.5}
 .mtr{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-top:10px;font-size:13.5px;font-weight:700}
@@ -36,15 +36,15 @@
 .prt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .opt>div{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:6px}
-.opt b{font-size:15px} .opt span{font-size:13.5px;color:var(--muted);line-height:1.45} .opt .p{color:#7de8ae} .opt .c{color:#ff9aa8}
+.opt b{font-size:16px} .opt span{font-size:13.5px;color:var(--muted);line-height:1.45} .opt .p{color:#7de8ae} .opt .c{color:#ff9aa8}
 .opt>div.no{border-color:rgba(255,92,115,.5)}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px} .dots i{width:26px;height:8px;border-radius:4px;background:#323a7a} .dots i.y{background:var(--bull)} .dots i.n{background:#ffb04a} .dots i.on{background:var(--gold)}
 .tr{margin-top:10px;border-radius:16px;border:2px solid rgba(255,201,77,.5);background:rgba(255,201,77,.07);padding:14px;animation:fin .35s both}
-.tr small{display:block;font:800 12px var(--f-body);color:var(--gold);letter-spacing:.5px;text-transform:uppercase} .tr b.t{display:block;font:900 19px var(--f-display);margin:2px 0 6px}
-.tr p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.tr small{display:block;font:800 13px var(--f-body);color:var(--gold);letter-spacing:.5px;text-transform:uppercase} .tr b.t{display:block;font:900 19px var(--f-display);margin:2px 0 6px}
+.tr p{margin:0 0 10px;font-size:16px;line-height:1.5}
 .tro{display:grid;gap:8px} .tro button{text-align:left;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.4;cursor:pointer}
 .tro button:hover:not(:disabled){border-color:rgba(255,201,77,.6)} .tro button.y{border-color:var(--bull);background:rgba(52,217,130,.1)} .tro button.n{border-color:var(--bear);background:rgba(255,92,115,.08);opacity:.75} .tro button:disabled{cursor:default}
-.trx{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px;line-height:1.5} .trx.y{border-left:4px solid var(--bull)} .trx.n{border-left:4px solid var(--bear)}
+.trx{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-size:16px;line-height:1.5} .trx.y{border-left:4px solid var(--bull)} .trx.n{border-left:4px solid var(--bear)}
 .trn{margin-top:10px;display:flex;justify-content:flex-end}
 .yr{margin:10px 0 0;padding-left:20px;font-size:14.5px;line-height:1.6;color:var(--muted)} .yr b{color:var(--ink)}
 @media (max-width:620px){.opt{grid-template-columns:1fr}}
@@ -140,7 +140,7 @@
 "k57": "Pro tips: security bags and split backup", "k54": "<b>🔒 Pro tip: security bag<\/b><br>Put the <b>backup<\/b> (and the device too, if you like) into a <b>tamper-evident bag<\/b>, like the ones banks use for cash. Anyone who opens it leaves visible traces. Write the bag's <b>number<\/b> into the letter. That way you and your heirs see at once: <b>seal intact, number the same?<\/b> Then nobody has secretly looked inside.<br><span class=\"muted\">Suitable bags are listed under <a href=\"../ausruestung/\">🛠️ Equipment<\/a>. For the <b>letter<\/b> a normal envelope marked “Open in an emergency” is enough, it contains no secrets.<\/span>",
 "k55": "Is the security bag still sealed and does the number match?",
 "k49": "<p class=\"note\" style=\"margin:0\">🔬 <b>Go deeper:<\/b> <a href=\"../seed/\">Seed Trainer<\/a> <span class=\"muted\">(keeping words safe)<\/span> · <a href=\"../einrichten/\">Wallet Workshop<\/a> <span class=\"muted\">(setting up the device properly)<\/span> · <a href=\"../betrug/\">Scams<\/a> <span class=\"muted\">(the usual tricks)<\/span><\/p>", "k51": "Sources", "k52": "Opening of wills in Germany: § 348 FamFG (the court informs the people involved in writing of the content that concerns them), <a href=\"https://www.gesetze-im-internet.de/famfg/__348.html\" target=\"_blank\" rel=\"noopener\">gesetze-im-internet.de<\/a>. Digital provision and trusted person: <a href=\"https://www.verbraucherzentrale.de/digitaler-nachlass\" target=\"_blank\" rel=\"noopener\">Verbraucherzentrale, “Digital provision, digital estate”<\/a>, as of November 2025. Split backup and passphrase according to the BitBox and Trezor guides, as of December 2026. Rules on wills differ by country.", "k53": "Learning and entertainment, not legal, tax or investment advice. For a will or power of attorney, contact a notary or lawyer."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    NOTFALL-PLAN – Lernwelt von Bitcoin Voyage

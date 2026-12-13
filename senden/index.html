@@ -15,42 +15,42 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Senden & Empfangen": nur seitenspezifische Teile, der Rest kommt aus lern.css */
-.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:16px;line-height:1.5}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .seg .btn[aria-pressed="true"]{outline:2px solid #ffe3a6;outline-offset:2px}
-.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:16px;line-height:1.5}
 .res strong{display:block;font-size:18px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)} .res.warn{border-color:var(--gold)} .res.warn strong{color:var(--gold)}
  .note b{color:var(--ink)} .note a{color:var(--gold)}
 @media (max-width:620px){ .kv{grid-template-columns:1fr 1fr} .kv > :nth-child(odd):last-child:not(:first-child){grid-column:1/-1} }
 .phone{max-width:300px;margin:12px auto 0;border-radius:28px;border:4px solid #0d1230;background:linear-gradient(#232a6a,#141a48);box-shadow:5px 5px 0 #0d1230;padding:14px;text-align:center}
-.phone small{display:block;color:var(--muted);font-size:12px}
+.phone small{display:block;color:var(--muted);font-size:13px}
 .qr{position:relative;width:150px;height:150px;margin:8px auto;border-radius:12px;background:#fff;padding:8px} .qr::after{content:"ÜBUNG";position:absolute;left:-6px;right:-6px;top:50%;transform:translateY(-50%) rotate(-16deg);background:#ff5c73;color:#fff;border:3px solid #0d1230;border-radius:8px;font:900 18px var(--f-display);letter-spacing:.12em;text-align:center;padding:4px 0}   /* nicht benutzbar: Stempel + ungültige Adresse */ .qr svg{width:100%;height:100%;display:block}
-.adr{font:700 13px/1.4 var(--f-code);word-break:break-all;background:rgba(0,0,0,.3);border-radius:10px;padding:8px;margin-top:6px}
+.adr{font:700 14px/1.4 var(--f-code);word-break:break-all;background:rgba(0,0,0,.3);border-radius:10px;padding:8px;margin-top:6px}
 .adr u{text-decoration:none;color:var(--gold);font-weight:900}
-.st{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:12px} .st span{font:800 12px var(--f-body);padding:5px 10px;border-radius:999px;background:#2a316e;color:var(--muted)} .st span.on{background:var(--gold);color:#0d1230}
+.st{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:12px} .st span{font:800 13px var(--f-body);padding:5px 10px;border-radius:999px;background:#2a316e;color:var(--muted)} .st span.on{background:var(--gold);color:#0d1230}
 .sbox{margin-top:12px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.03);padding:14px;animation:fin .35s both}
 .sbox h3{margin:0 0 6px;font:900 17px var(--f-display)}
-.cmp{display:grid;gap:8px;margin-top:10px} .cmp div{border-radius:12px;padding:8px 10px;background:rgba(0,0,0,.25)} .cmp small{display:block;font-size:12px;color:var(--muted)}
+.cmp{display:grid;gap:8px;margin-top:10px} .cmp div{border-radius:12px;padding:8px 10px;background:rgba(0,0,0,.25)} .cmp small{display:block;font-size:13px;color:var(--muted)}
 .ch{display:grid;gap:8px;margin-top:10px} .ch button{text-align:left}
 .ch button.pick{border-color:var(--gold);background:rgba(255,201,77,.15)}
 .mine{margin-top:12px;display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:end}
-.mp{border:2px dashed var(--line);border-radius:12px;padding:6px;text-align:center;min-height:96px} .mp small{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.mp{border:2px dashed var(--line);border-radius:12px;padding:6px;text-align:center;min-height:96px} .mp small{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 .mq{display:flex;flex-wrap:wrap;gap:3px;justify-content:center} .mq i,.bk i{width:14px;height:14px;border-radius:4px;background:#5a63a8;display:block}
 .mq i.nw{animation:bkIn .4s both}
 .mq i.me,.bk i.me{background:var(--gold);box-shadow:0 0 0 2px #fff,0 0 10px var(--gold)}
 .bks{display:flex;gap:6px;overflow:hidden;min-height:96px;align-items:flex-end}
 .bk{flex:0 0 74px;border:3px solid #0d1230;border-radius:10px;background:linear-gradient(#7b54ff,#4b2fc2);box-shadow:3px 3px 0 #0d1230;padding:5px;text-align:center;animation:bkIn .45s cubic-bezier(.3,1.5,.5,1) both}
-.bk b{display:block;font:900 10px var(--f-num);color:#fff;margin-bottom:3px} .bk div{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;justify-items:center} .bk small{display:block;font:800 10px var(--f-body);color:#e6dcff;margin-top:3px}
-.lg{grid-column:1/-1;margin:0;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)} .lg span{display:flex;align-items:center;gap:6px} .lg i{width:12px;height:12px;border-radius:4px;background:#5a63a8;display:block} .lg i.me{background:var(--gold)}
+.bk b{display:block;font:900 13px var(--f-num);color:#fff;margin-bottom:3px} .bk div{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;justify-items:center} .bk small{display:block;font:800 13px var(--f-body);color:#e6dcff;margin-top:3px}
+.lg{grid-column:1/-1;margin:0;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)} .lg span{display:flex;align-items:center;gap:6px} .lg i{width:12px;height:12px;border-radius:4px;background:#5a63a8;display:block} .lg i.me{background:var(--gold)}
 .bk.hit{background:linear-gradient(#34d982,#139c57)} .bk.hit small{color:#04240f}
 @keyframes bkIn{from{transform:translateX(-30px) scale(.4);opacity:0}}
-.sum{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin-top:8px} .sum span{color:var(--muted)}
-.fall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .fall div{border-radius:14px;border:1px solid rgba(255,92,115,.4);background:rgba(255,92,115,.06);padding:12px;font-size:14px;line-height:1.5;color:var(--muted)}
-.fall .ft{display:block;font:900 15px var(--f-display);color:var(--ink);margin-bottom:4px}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16px;margin-top:8px} .sum span{color:var(--muted)}
+.fall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .fall div{border-radius:14px;border:1px solid rgba(255,92,115,.4);background:rgba(255,92,115,.06);padding:12px;font-size:16px;line-height:1.5;color:var(--muted)}
+.fall .ft{display:block;font:900 16px var(--f-display);color:var(--ink);margin-bottom:4px}
 @media (max-width:620px){ .fall{grid-template-columns:1fr} }
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=14"><\/script>')}}catch(e){}</script>
@@ -105,7 +105,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Sending<\/span> &amp; receiving bitcoin", "k4": "Many people are afraid of their first own transfer: what if something goes wrong? Here you practise both without risk, with <b>practice data<\/b>. Afterwards you'll know exactly what to watch out for.", "k5": "1 · Receiving", "k6": "To get bitcoin, you tap <b>“Receive”<\/b> in your wallet. Your address is shown there, also as a QR code. You send it to the sender. Why there's a new address every time is explained in the Privacy level <span class=\"later\">(later in this world)<\/span>.", "k7": "Your wallet · Receive (practice)", "k8": "When a payment comes in, the wallet shows it immediately, first as <b>unconfirmed<\/b>. Once it's in a block, it has its <b>first confirmation<\/b>. With every further block it becomes safer. A block being replaced later (reorg) is rare and almost only affects the newest blocks. You'll see exactly how it works in the Mempool Station <span class=\"later\">(later in this world)<\/span>.", "k9": "2 · Sending, step by step", "k10": "You want to send Anna bitcoin. She has sent you her address. Play through the transfer:", "k11": "3 · Typical traps", "k12": "<b class=\"ft\">🦠 Swapped address<\/b>Malware can secretly swap copied addresses. That's why you should always compare the <b>start and end<\/b> before sending.", "k13": "<b class=\"ft\">🔀 Wrong network<\/b>Exchanges sometimes offer several networks. For real bitcoin you need the <b>Bitcoin network<\/b> (or Lightning, if both sides support it). On the wrong network the money can be lost.", "k14": "<b class=\"ft\">🐌 Fee too low<\/b>Then the payment waits a long time in the waiting room. Many wallets can raise the fee afterwards. More in the Mempool Station <span class=\"later\">(later in this world)<\/span>.", "k15": "<b class=\"ft\">⌨️ Typo<\/b>Bitcoin addresses have a built-in <b>checksum<\/b>. A single typo is almost always caught, and the wallet then rejects the address. Still: copy rather than type.", "k16": "Remember this", "k17": "Check the address", "k18": "Before sending, compare the first and last characters. Nobody can undo a wrong address.", "k19": "Test first", "k20": "The first time to a new address: send a small test amount, then the rest.", "k21": "Right network", "k22": "For bitcoin, always choose the Bitcoin network (or Lightning, if both sides support it).", "k23": "No way back", "k24": "There's no bank that can reverse a bitcoin payment. Accuracy is your insurance.", "k25": "Test yourself: 3 questions", "k26": "Sources", "k27": "<a href=\"https://en.bitcoin.it/wiki/Confirmation\">Bitcoin Wiki: Confirmation<\/a>; <a href=\"https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki\">BIP 173: Bech32 addresses with checksum<\/a>; <a href=\"https://mempool.space\">mempool.space: current fees<\/a>. All addresses on this page are practice addresses.", "k28": "Entertainment and learning, not investment advice.", "k29@aria-label": "Next", "_title": "Send & Receive · Bitcoin Voyage", "_desc": "Learning world: receiving and sending bitcoin. Check the address, send a test amount, choose a fee and avoid typical traps."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    SENDEN & EMPFANGEN – Lernwelt von Bitcoin Voyage

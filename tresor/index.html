@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Der Tresor: Abschluss-Rätsel nach dem Endboss */
 .vault{position:relative;width:min(300px,82%);aspect-ratio:1;margin:8px auto 0;perspective:900px}
@@ -32,27 +32,27 @@
 .locks{display:grid;gap:14px;margin-top:4px}
 .lock{border:2px solid var(--line);border-radius:18px;padding:14px;background:rgba(255,255,255,.02);transition:border-color .4s,background .4s}
 .lock.done{border-color:var(--bull);background:rgba(52,217,130,.06)}
-.lock h3{margin:0 0 6px;font-size:18px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px} .lock h3>span:first-child{flex:1 1 220px} .lock h3 .st{margin-left:auto;white-space:nowrap;font:800 12px var(--f-body);color:var(--muted)} .lock.done h3 .st{color:var(--bull)}
+.lock h3{margin:0 0 6px;font-size:18px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px} .lock h3>span:first-child{flex:1 1 220px} .lock h3 .st{margin-left:auto;white-space:nowrap;font:800 13px var(--f-body);color:var(--muted)} .lock.done h3 .st{color:var(--bull)}
 .lock p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
-.tgt{margin-top:10px;font:700 13px var(--f-code);color:var(--gold);word-break:break-all;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.25)}
+.tgt{margin-top:10px;font:700 14px var(--f-code);color:var(--gold);word-break:break-all;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.25)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips button{font:700 14px var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer}
+.chips button{font:700 16px var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer}
 .chips button.y{background:rgba(52,217,130,.25);border-color:var(--bull)} .chips button.n{background:rgba(231,76,60,.18);border-color:#e74c3c;animation:shake .35s}
 .hres{margin-top:8px;font:600 12.5px var(--f-code);color:var(--muted);min-height:1.4em;word-break:break-all}
 .chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.chain button{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:8px;background:rgba(255,255,255,.03);font:600 11px/1.4 var(--f-code);color:var(--muted);word-break:break-all}
-.chain button b{display:block;font:800 13px var(--f-body);color:var(--ink);margin-bottom:4px}
+.chain button{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:8px;background:rgba(255,255,255,.03);font:600 13px/1.4 var(--f-code);color:var(--muted);word-break:break-all}
+.chain button b{display:block;font:800 14px var(--f-body);color:var(--ink);margin-bottom:4px}
 .chain button.y{border-color:var(--bull)} .chain button.n{border-color:#e74c3c;animation:shake .35s} .chain button:focus-visible{outline:2px solid var(--gold)}
 .chain em{font-style:normal;color:#9aa2d6} .chain i{font-style:normal;color:var(--gold)}
-.digit{display:none;margin-top:10px;font:800 14px var(--f-body);color:var(--bull)} .lock.done .digit{display:block}
+.digit{display:none;margin-top:10px;font:800 16px var(--f-body);color:var(--bull)} .lock.done .digit{display:block}
 .digit b{display:inline-grid;place-items:center;width:28px;height:32px;margin-left:6px;border-radius:7px;background:#0d1230;color:#ffc94d;font:900 18px var(--f-num)}
 .cert{display:none;margin-top:16px;text-align:center} .cert.on{display:block;animation:p-pop .6s}
-.cname{display:block;max-width:420px;margin:0 auto 12px;text-align:left;font-size:14px;color:var(--muted)} .cname small{opacity:.8} .cname input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font:inherit;font-weight:700;font-size:16px}
+.cname{display:block;max-width:420px;margin:0 auto 12px;text-align:left;font-size:16px;color:var(--muted)} .cname small{opacity:.8} .cname input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font:inherit;font-weight:700;font-size:16px}
 .cert canvas{width:min(100%,420px);height:auto;border-radius:12px;box-shadow:0 18px 40px -16px #000}
 .tin{width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:700 16px var(--f-body);box-sizing:border-box} .tin:focus{outline:none;border-color:var(--gold)} .lock.done .tin{display:none}
 .hres b.ok{color:var(--bull)} .hres b.no{color:#ff7a7a}
 .mine{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)} .mine p{margin-bottom:10px}
-.hex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .hex span{padding:6px 9px;border-radius:8px;background:#0d1230;color:var(--gold);font:800 15px var(--f-code)}
+.hex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .hex span{padding:6px 9px;border-radius:8px;background:#0d1230;color:var(--gold);font:800 16px var(--f-code)}
 .htab{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin-top:10px} .htab span{padding:4px 0;text-align:center;border-radius:6px;background:rgba(255,255,255,.04);font:600 12.5px var(--f-code);color:var(--muted)} .htab b{color:var(--ink)}
 .dstat{text-align:center;margin:14px 0 0;font-weight:800;color:var(--muted)}
 .dctl{margin-top:14px} .dnum{margin:0 auto;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:#0d1230;border:4px solid #ffc94d;color:#ffc94d;font:900 44px var(--f-num);box-shadow:0 0 18px rgba(255,201,77,.35)}
@@ -92,7 +92,7 @@
       <div class="dnum" id="dnum" aria-live="polite">0</div>
       <p class="dhint" id="dhint"></p>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button data-i="k10" class="btn ghost" id="dL" type="button" aria-label="Nach links drehen">⟲ Links</button><button data-i="k11" class="btn ghost" id="dR" type="button" aria-label="Nach rechts drehen">⟳ Rechts</button><button data-i="k12" class="btn" id="dOk" type="button">🔐 Einrasten</button></div>
-      <p data-i="k13" class="muted" style="font-size:13px;text-align:center;margin:10px 0 0">Wie bei echten Tresoren: abwechselnd drehen. Erste Ziffer <b>rechts</b>, zweite <b>links</b>, dritte <b>rechts</b>, vierte <b>links</b>. Ein Fehler, und alles springt zurück.</p>
+      <p data-i="k13" class="muted" style="font-size:14px;text-align:center;margin:10px 0 0">Wie bei echten Tresoren: abwechselnd drehen. Erste Ziffer <b>rechts</b>, zweite <b>links</b>, dritte <b>rechts</b>, vierte <b>links</b>. Ein Fehler, und alles springt zurück.</p>
     </div>
     <div class="cert" id="cert"><label class="cname"><span data-i="k41">✍️ Dein Name auf der Urkunde <small>(optional, wird nirgends gespeichert)</small></span><input data-i="k42" id="cn" maxlength="28" autocomplete="off" spellcheck="false" placeholder="z. B. Alex"></label><canvas data-i="k38" id="cv" width="1080" height="1080" aria-label="Deine Urkunde"></canvas>
       <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-i="k14" class="btn" id="dl" type="button">⬇ Urkunde speichern</button><button data-i="k15" class="btn ghost" id="sh" type="button" hidden>Teilen</button></div>
@@ -126,7 +126,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "The <span class=\"btc\">Vault<\/span>", "k4": "The finale: <b>Satoshi's vault<\/b>. Four locks test what you've learned on your voyage. Every lock you crack reveals a digit. At the end you set the code yourself on the dial, like on a real safe.", "k5": "Still locked", "k6": "The vault only opens once you've defeated the <b>final boss<\/b> on Treasure Island.", "k7": "To the map", "k8": "The code", "k9": "🔒 4 locks to go", "k10": "⟲ Left", "k10@aria-label": "Turn left", "k11": "⟳ Right", "k11@aria-label": "Turn right", "k12": "🔐 Lock in", "k13": "Like with real safes: turn alternately. First digit <b>right<\/b>, second <b>left<\/b>, third <b>right<\/b>, fourth <b>left<\/b>. One mistake and everything jumps back.", "k14": "⬇ Save certificate", "k15": "Share", "k16": "The four locks", "k17": "🔑 1 · The fingerprint", "k18": "open", "k19": "Satoshi secured the first lock with a SHA-256 fingerprint. We're looking for the <b>food<\/b> that was bought for 10,000 bitcoin in 2010. Type the word; your device really calculates along with every letter.", "k20": "Digit found:<b>7<\/b>", "k21": "⛓️ 2 · The forger", "k22": "open", "k23": "Every block stores the fingerprint of its predecessor. A forger changed an amount. Compare each block's <b>own<\/b> fingerprint with the one the <b>next<\/b> block stored. Which block is forged?", "k24": "<b>Exposed!<\/b> Now the forger wants to make his block valid. Show how much work that is: re-mine the block until its fingerprint starts with <b>000<\/b>.", "k25": "⛏ Re-mine", "k26": "Digit found:<b>6<\/b>", "k27": "✂️ 3 · The halvings", "k28": "open", "k29": "The third lock is a timeline. Tap the reward per block in the <b>right order<\/b>, from 2009 until today. One wrong tap and the lock jumps back.", "k30": "Digit found:<b>1<\/b>", "k31": "📰 4 · The secret message", "k32": "open", "k33": "The very first block contains a newspaper headline: “Chancellor on brink of second ______ for banks.” The missing word is stored in the block as <b>hex code<\/b>. Decode it with the table.", "k34": "Digit found:<b>4<\/b>", "k35": "Sources", "k36": "All fingerprints are calculated with real SHA-256 directly in your browser. Halving: Bitcoin rules (reward 3.125 BTC since April 2024). Genesis block: coinbase message of block 0. The certificate is created only on your device.", "k37": "Entertainment and learning, not investment advice.", "k38@aria-label": "Your certificate", "k39@aria-label": "Word for lock 1", "k39@placeholder": "Type the word …", "k41": "✍️ Your name on the certificate <small>(optional, never stored anywhere)<\/small>", "k42@placeholder": "e.g. Alex", "k40@aria-label": "Word for lock 4", "k40@placeholder": "Decoded word …", "_title": "The Vault · Bitcoin Voyage", "_desc": "The finale of Bitcoin Voyage: four locks from everything you have learned. Crack the vault and get your certificate."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    DER TRESOR – Abschluss-Rätsel von Bitcoin Voyage

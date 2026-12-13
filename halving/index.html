@@ -13,7 +13,7 @@
 <meta property="og:description" content="Live-Countdown zum nächsten Bitcoin-Halving und warum es nur 21 Millionen gibt.">
 <meta property="og:image" content="https://bitcoinvoyage.de/og/halving.jpg">
 <meta property="og:url" content="https://bitcoinvoyage.de/halving/">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Knappheit & Halving": gleiche Farben und Schriften wie das Spiel. Nur Systemschriften, keine Cookies. */
 
@@ -21,14 +21,14 @@
 .clock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
 .ring{position:relative;width:min(240px,52vw);aspect-ratio:1}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.cd{grid-column:1/-1;margin:14px 0 0;text-align:center} .cd span{display:block;font-size:13px;color:var(--muted)} .cd small{display:block;margin-top:6px;font-size:12px;color:var(--muted)} .cd b{font:800 clamp(20px,6.4vw,28px) var(--f-num);letter-spacing:.02em;color:var(--gold)} .cd b i{font-style:normal;font-size:.55em;color:var(--muted);margin:0 .35em 0 .1em}
+.cd{grid-column:1/-1;margin:14px 0 0;text-align:center} .cd span{display:block;font-size:14px;color:var(--muted)} .cd small{display:block;margin-top:6px;font-size:13px;color:var(--muted)} .cd b{font:800 clamp(20px,6.4vw,28px) var(--f-num);letter-spacing:.02em;color:var(--gold)} .cd b i{font-style:normal;font-size:.55em;color:var(--muted);margin:0 .35em 0 .1em}
 .pop{animation:hpop .7s cubic-bezier(.3,1.6,.5,1)} @keyframes hpop{0%{transform:scale(1.35);color:#ffc94d}100%{transform:none}}
 .ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .ring .in b{font:600 clamp(26px,6vw,36px) var(--f-num);line-height:1}
-.ring .in small{color:var(--muted);font-size:12px;margin-top:4px}
+.ring .in small{color:var(--muted);font-size:13px;margin-top:4px}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .kv div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.kv small{display:block;font-size:12px;color:var(--muted)}
+.kv small{display:block;font-size:13px;color:var(--muted)}
 .kv b{font:600 clamp(18px,3.2vw,22px) var(--f-num)}
 .kv .g{color:var(--gold)}
 
@@ -37,8 +37,8 @@
 .st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
 .st i{display:block;width:100%;border-radius:6px 6px 0 0;background:#3d4778;min-height:3px}
 .st.past i{background:#8a5a1a} .st.now i{background:var(--btc);box-shadow:0 0 0 2px var(--gold)}
-.st span{font:600 11px var(--f-num);margin-bottom:3px;white-space:nowrap}
-.st em{font-style:normal;font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.st span{font:600 13px var(--f-num);margin-bottom:3px;white-space:nowrap}
+.st em{font-style:normal;font-size:13px;color:var(--muted);margin-top:4px;white-space:nowrap}
 .st.now em{color:var(--gold);font-weight:800}
 
 .note b{color:var(--ink)}
@@ -47,25 +47,25 @@
 .yearRow{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
 .yearRow b{font:600 26px var(--f-num);min-width:4ch}
 .curve{width:100%;height:150px;display:block}
-.cwrap{position:relative} .cap{position:absolute;right:6px;top:14px;font:600 11px var(--f-num);color:var(--muted)}
-.axis{position:relative;height:16px;font:600 11px var(--f-num);color:var(--muted)}
+.cwrap{position:relative} .cap{position:absolute;right:6px;top:14px;font:600 13px var(--f-num);color:var(--muted)}
+.axis{position:relative;height:16px;font:600 13px var(--f-num);color:var(--muted)}
 .axis span{position:absolute;transform:translateX(-50%)}
 .axis span:first-child{transform:none} .axis span:last-child{transform:translateX(-100%)}
 .tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 .tm div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.tm small{display:block;font-size:12px;color:var(--muted)}
+.tm small{display:block;font-size:13px;color:var(--muted)}
 .tm b{font:600 clamp(16px,3vw,20px) var(--f-num)}
 
 /* 4 · Merksätze, Quiz, Quellen */
-@media (max-width:760px){ .clock{grid-template-columns:1fr;justify-items:center} .kv{width:100%} .learn{grid-template-columns:repeat(2,minmax(0,1fr))} .learn span{font-size:13px} .tm{grid-template-columns:1fr 1fr 1fr;gap:6px} .tm div{padding:8px} .st span{font-size:11px;letter-spacing:-.3px} .st em{font-size:11px;letter-spacing:-.3px} }
+@media (max-width:760px){ .clock{grid-template-columns:1fr;justify-items:center} .kv{width:100%} .learn{grid-template-columns:repeat(2,minmax(0,1fr))} .learn span{font-size:14px} .tm{grid-template-columns:1fr 1fr 1fr;gap:6px} .tm div{padding:8px} .st span{font-size:13px;letter-spacing:-.3px} .st em{font-size:13px;letter-spacing:-.3px} }
 @media (max-width:340px){ .learn{grid-template-columns:1fr} }
 .ssplit{display:flex;height:40px;border-radius:12px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
-.ssplit div{display:grid;place-items:center;font:700 13px var(--f-num);white-space:nowrap;overflow:hidden;min-width:0}
+.ssplit div{display:grid;place-items:center;font:700 14px var(--f-num);white-space:nowrap;overflow:hidden;min-width:0}
 .ssplit .sa{background:#f7931a;color:#1a1000} .ssplit .sb{background:#2ecc71;color:#06210f} .ssplit div{transition:flex-basis .35s}
-.sleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--muted)} .sleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-table.stab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.sleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--muted)} .sleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table.stab{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
 .stab th,.stab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right} .stab th:first-child,.stab td:first-child{text-align:left}
-.stab th{font-size:12px;color:var(--muted);font-weight:600} .stab td{font-family:var(--f-num)} .stab .lo{color:var(--bear)}
+.stab th{font-size:13px;color:var(--muted);font-weight:600} .stab td{font-family:var(--f-num)} .stab .lo{color:var(--bear)}
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=14"><\/script>')}}catch(e){}</script>
 </head>
@@ -144,7 +144,7 @@ table.stab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "Scarcity &amp; <span class=\"btc\">halving<\/span>", "k4": "There will never be more than 21 million bitcoin. Every 210,000 blocks the miners' reward is cut in half. Here you can see when it happens next.", "k5": "Halving Clock <span class=\"mode\" id=\"mode\">Connecting …<\/span>", "k6": "Blocks until the halving", "k7": "Next halving at block", "k8": "Expected", "k9": "Reward now", "k10": "After that", "k11": "Current block (approx.)", "k12": "This epoch done", "k13": "About", "k14": "Estimated: blocks arrive randomly, the real date can differ by 1 to 2 weeks.", "k15": "The reward staircase", "k16": "This many new bitcoin a miner gets per block, epoch by epoch.", "k17": "Plus the fees of the transactions in the block.", "k18": "Time machine to 2140", "k19": "Slide the year: how many of the 21 million will have been mined by then?", "k20": "21 million", "k21": "Mined", "k22": "Reward per block", "k23": "Still left", "k24": "Who pays the miners afterwards? <span class=\"mode\" id=\"sMode\">Connecting …<\/span>", "k25": "Per block, miners get <b style=\"color:#f7931a\">new bitcoin<\/b> plus the <b style=\"color:#2ecc71\">fees<\/b> of all payments in it. The first part keeps halving. The slider above also moves the pay in the year <b id=\"sYv\">2026<\/b> (assuming the same fees as today):", "k26": "<i style=\"background:#f7931a\"><\/i>New bitcoin", "k27": "<i style=\"background:#2ecc71\"><\/i>Fees (typical value)", "k28": "Without new bitcoin, <b>fees<\/b> must pay the miners in the long run. Whether that's enough is an <b>open question<\/b>: supporters count on more usage and a higher price, critics warn that an attack would otherwise get cheaper.", "k29": "Remember this", "k30": "21 million", "k31": "The maximum supply is in the code. It could only be changed if almost <b>all users worldwide<\/b> went along, and that's considered impossible.", "k32": "Halving", "k33": "Every <b>210,000 blocks<\/b>, i.e. about every 4 years, the reward is cut in half. So new bitcoin are added more and more slowly.", "k34": "Almost all mined", "k35": "Already today more than <b>95 %<\/b> are in circulation. The very last satoshi will only be mined around the year <b>2140<\/b>.", "k36": "And then?", "k37": "Without new bitcoin, miners live only on <b>fees<\/b>. Whether that's enough to keep the network secure is one of the big open questions.", "k38": "Test yourself: 3 questions", "k39": "Sources", "k40": "Block height estimated at 1 block every 10 minutes (may differ by a few blocks), fees as typical example values. Rewards and money supply are calculated exactly from the Bitcoin rules (50 BTC starting reward, halving every 210,000 blocks). Halving dates: 28 Nov 2012, 9 Jul 2016, 11 May 2020, 20 Apr 2024. Future years are estimates at 10 minutes per block.", "k41": "Entertainment and learning, not investment advice.", "k42@aria-label": "Year", "k43@aria-label": "Next", "_title": "Scarcity & Halving · Bitcoin Voyage", "_desc": "Learning world: why there are only 21 million bitcoin and the reward halves every 4 years. With a live countdown to the next halving."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    KNAPPHEIT & HALVING – Lernwelt von Bitcoin Voyage

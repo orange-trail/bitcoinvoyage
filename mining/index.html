@@ -15,39 +15,39 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Mining": nur seitenspezifische Teile, der Rest kommt aus lern.css */
 .diff{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
 .diff b{font:600 20px var(--f-num);min-width:5ch}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
 .kv div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.kv small{display:block;font-size:12px;color:var(--muted)}
+.kv small{display:block;font-size:13px;color:var(--muted)}
 .kv b{font:600 clamp(16px,3vw,21px) var(--f-num)}
 .kv .g{color:var(--gold)}
-.hx{margin-top:12px;font:600 13px var(--f-code);word-break:break-all;background:#0b0f2a;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--muted)}
+.hx{margin-top:12px;font:600 14px var(--f-code);word-break:break-all;background:#0b0f2a;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--muted)}
 .hx i{font-style:normal;color:var(--gold);font-weight:800}
 .hx.win{border-color:var(--bull)}
  .note b{color:var(--ink)}
 @media (max-width:700px){ .kv{grid-template-columns:1fr 1fr} }
 .ekv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.ekv div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px} .ekv small{display:block;font-size:12px;color:var(--muted)} .ekv b{font:600 18px var(--f-num)} .ekv .g{color:var(--gold)}
-.ebars{display:grid;gap:8px;margin-top:12px} .ebars div{display:grid;grid-template-columns:10em 1fr 5.5em;align-items:center;gap:8px;font-size:13px}
-.ebars i{height:12px;border-radius:6px;background:#3a4170;display:block} .ebars .me i{background:var(--gold)} .ebars b{font:700 13px var(--f-num);text-align:right}
-.esides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .esides div{border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5}
+.ekv div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px} .ekv small{display:block;font-size:13px;color:var(--muted)} .ekv b{font:600 18px var(--f-num)} .ekv .g{color:var(--gold)}
+.ebars{display:grid;gap:8px;margin-top:12px} .ebars div{display:grid;grid-template-columns:10em 1fr 5.5em;align-items:center;gap:8px;font-size:14px}
+.ebars i{height:12px;border-radius:6px;background:#3a4170;display:block} .ebars .me i{background:var(--gold)} .ebars b{font:700 14px var(--f-num);text-align:right}
+.esides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .esides div{border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.5}
 .esides .c{border-color:rgba(231,76,60,.6)} .esides .p{border-color:rgba(46,204,113,.6)} .esides b{display:block;margin-bottom:2px}
 @media (max-width:620px){ .ekv,.esides{grid-template-columns:1fr} .ebars div{grid-template-columns:7.5em 1fr 4.8em} }
-.vs{margin-top:14px} table.dv{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px} .dv th{font-size:12px;color:var(--muted);font-weight:600;text-align:right;padding:4px 6px} .dv td{padding:7px 6px;border-top:1px solid var(--line);text-align:right} .dv td:first-child{text-align:left;font-weight:700} .dv tr.me td{color:var(--gold)} .vsr{margin-top:12px;text-align:center}
-.vsh{margin:0;color:var(--muted);font-size:14px} .vsn{display:block;font:900 clamp(30px,9vw,46px)/1.1 var(--f-display);color:var(--gold);margin:6px 0;text-shadow:0 0 22px rgba(255,201,77,.35)}
+.vs{margin-top:14px} table.dv{width:100%;border-collapse:collapse;margin-top:6px;font-size:16px} .dv th{font-size:13px;color:var(--muted);font-weight:600;text-align:right;padding:4px 6px} .dv td{padding:7px 6px;border-top:1px solid var(--line);text-align:right} .dv td:first-child{text-align:left;font-weight:700} .dv tr.me td{color:var(--gold)} .vsr{margin-top:12px;text-align:center}
+.vsh{margin:0;color:var(--muted);font-size:16px} .vsn{display:block;font:900 clamp(30px,9vw,46px)/1.1 var(--f-display);color:var(--gold);margin:6px 0;text-shadow:0 0 22px rgba(255,201,77,.35)}
 .vsx{margin:0 0 10px;font-weight:700}
 .tl{position:relative;height:140px;margin:8px 4px 26px;border-bottom:3px solid #3a4180}
-.tl .ev{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);text-align:center;width:72px;line-height:1.2}
+.tl .ev{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--muted);text-align:center;width:72px;line-height:1.2}
 .tl .ev i{display:block;width:2px;background:#3a4180;margin-top:2px} .tl .ev.l{transform:translateX(-1px);align-items:flex-start;text-align:left} .tl .ev.r{transform:translateX(calc(-100% + 1px));align-items:flex-end;text-align:right}
 .tl .me{position:absolute;bottom:-9px;left:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#f7931a);border:3px solid #0d1230;box-shadow:0 0 16px rgba(255,201,77,.8);transition:left 2.6s cubic-bezier(.25,.8,.25,1)}
-.tl .me::after{content:"Du";position:absolute;top:20px;left:50%;transform:translateX(-50%);font:900 12px var(--f-display);color:var(--gold)}
-.vsf{font-size:12px;margin:10px 0 0}
+.tl .me::after{content:"Du";position:absolute;top:20px;left:50%;transform:translateX(-50%);font:900 13px var(--f-display);color:var(--gold)}
+.vsf{font-size:13px;margin:10px 0 0}
 @media (max-width:340px){.diff{flex-wrap:wrap;gap:8px}}
-.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}.anker{margin:12px 0}.anker > b:first-child{display:block;margin-bottom:4px}
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:16px;line-height:1.5}.anker{margin:12px 0}.anker > b:first-child{display:block;margin-bottom:4px}
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=14"><\/script>')}}catch(e){}</script>
 </head>
@@ -82,7 +82,7 @@
     </div>
     <h3 data-i="k18" class="bxh" style="margin-top:16px">Wer schafft wie viel?</h3>
     <table class="dv" id="dv"></table>
-    <p data-i="k19" class="muted" style="font-size:13px;margin:6px 0 0">Handy und PC: typische Werte, wenn sie wie hier im Browser rechnen. Ein Spezial-Miner ist ein Gerät, das nur für Bitcoin-Mining gebaut ist.</p>
+    <p data-i="k19" class="muted" style="font-size:14px;margin:6px 0 0">Handy und PC: typische Werte, wenn sie wie hier im Browser rechnen. Ein Spezial-Miner ist ein Gerät, das nur für Bitcoin-Mining gebaut ist.</p>
     <div class="vs">
       <p data-i="k20" style="margin:0 0 8px">Und dein Gerät? Wir lassen es kurz rechnen und zählen, wie viele Versuche es pro Sekunde schafft.</p>
       <button data-i="k21" class="btn" id="bench" type="button">⏱ Mein Gerät messen</button>
@@ -132,7 +132,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Mining<\/span> Workshop", "k4": "Miners race to guess: whoever first finds a hash with enough zeros may attach the next block and gets the reward. Try it with your device.", "k5": "Mine yourself", "k6": "How many zeros should the hash start with? Every extra zero makes it about <b>16 times harder<\/b>.", "k7": "⛏ Mine", "k8": "Attempts", "k9": "Your speed: attempts per second", "k10": "Expected on average", "k11": "Found after", "k12": "Press “Mine”.", "k13": "You vs. the whole network <span class=\"mode\" id=\"mode\">Connecting …<\/span>", "k14": "All miners together: attempts per second", "k15": "This many of your devices", "k16": "Your device would need for 1 block", "k17": "Zeros in real blocks", "k18": "Who manages how much?", "k19": "Phone and PC: typical values when they compute in the browser like here. A specialised miner is a device built only for Bitcoin mining.", "k20": "And your device? We let it compute briefly and count how many attempts it manages per second.", "k21": "⏱ Measure my device", "k22": "On its own, your device would need roughly this long for <b>one<\/b> block:", "k23": "Time axis compressed (logarithmic), otherwise it wouldn't fit on the screen. Measured with SHA-256 in your browser; real miners compute millions of times faster with special chips.", "k24": "What does “speed” mean?", "k25": "Hash", "k26": "One attempt is called a <b>hash<\/b>. Speed is measured in <b>H/s<\/b>: hashes per second.", "k27": "The whole network", "k28": "About <b>1,000 EH/s<\/b>, i.e. roughly <b>1 ZH/s<\/b>. 1 EH/s means a quintillion attempts per second, a 1 with 18 zeros.", "k29": "For comparison", "k30": "More attempts per second than 100 times all the grains of sand on Earth.", "k31": "That's why miners compute with special chips in large halls and join together in <b>pools<\/b> that share the reward.", "k32": "How much electricity does it use?", "k33": "Nobody measures the electricity of all miners directly. It's estimated from the <b>computing power<\/b> above and how efficient the devices are. That's why we show a <b>range<\/b>.", "k34": "Electricity per year (estimate)", "k35": "As much as German households", "k36": "1 hour of Bitcoin electricity would power your household for", "k37": "<b>👎 Critics say<\/b>A large part comes from gas and coal. The devices quickly become electronic waste.", "k38": "<b>👍 Supporters say<\/b>Miners often use surplus electricity and can switch off instantly. That supports power grids.", "k39": "Remember this", "k40": "Guessing, not calculating", "k41": "You can't calculate a valid hash, only <b>find it by trying<\/b>. That's proof of work.", "k42": "Electricity = security", "k43": "Anyone who wants to forge the chain would need <b>more computing power<\/b> than all other miners combined.", "k44": "Self-regulation", "k45": "The difficulty adjusts <b>automatically<\/b>. More miners don't make Bitcoin faster, only more secure. You'll see exactly how in <a href=\"../konsens/\">Agreement<\/a>.", "k46": "Reward", "k47": "The winner gets new bitcoin plus the <b>fees<\/b> of all transactions in the block.", "k48": "Test yourself: 3 questions", "k49": "Sources", "k50": "Hashrate and difficulty adjustment as rounded example values, as of 15 Nov 2026 (real values e.g. on <a href=\"https://mempool.space/mining\">mempool.space<\/a>). Electricity comparison rounded: Germany about 500 TWh, data centres worldwide about 415 TWh (IEA, 2024), Norway about 130 TWh. Mining here uses real SHA-256 in your browser; Bitcoin itself computes double SHA-256 with a real block header.", "k51": "Entertainment and learning, not investment advice.", "k52@aria-label": "Number of zeros", "k53@aria-label": "Next", "_title": "Mining Workshop · Bitcoin Voyage", "_desc": "Learning world: what miners do, why Bitcoin needs electricity and why a block arrives every 10 minutes on average. Mine yourself in the browser.", "k54": "🌍 The anchor in the real world", "k55": "Why all that electricity? New money at the push of a button costs almost nothing. A Bitcoin block, on the other hand, costs <b>real energy and real machines<\/b>. Nobody can fake this work. Anyone who wants to rewrite history has to spend all that energy again, and faster than everyone else. <b>Laws can be changed, physics can't.<\/b>"}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    MINING-WERKSTATT – Lernwelt von Bitcoin Voyage

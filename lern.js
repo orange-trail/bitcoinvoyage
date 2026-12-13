@@ -897,20 +897,32 @@ const Lern = (() => {
     try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); (SFX[k] || (() => {}))(); } catch(e){}
   }
   // Hinweis unter jeder Quellenangabe (Prüfdatum + „Fehler melden“ siehe Abschnitt 11)
-  function stand(){ document.querySelectorAll("details.foot:not(.priv) > p:not(.chk)").forEach(p => p.insertAdjacentHTML("beforeend", `<br><span class="muted" style="font-size:12px">${t("Vereinfachungen für Einsteiger sind bewusst gewählt, Details in den Quellen.", "Simplifications for beginners are deliberate; details are in the sources.")}</span>`)); }
+  function stand(){ document.querySelectorAll("details.foot:not(.priv) > p:not(.chk)").forEach(p => p.insertAdjacentHTML("beforeend", `<br><span class="muted" style="font-size:13px">${t("Vereinfachungen für Einsteiger sind bewusst gewählt, Details in den Quellen.", "Simplifications for beginners are deliberate; details are in the sources.")}</span>`)); }
   function sndBtn(){
     const top = document.querySelector(".top"); if (!top || top.querySelector(".snd")) return;
-    top.querySelectorAll('a[href*="lexikon"],a[href*="ausruestung"]').forEach(lx => { if (lx.querySelector(".tx")) return; const m = lx.textContent.trim().match(/^(\S+)\s+(.+)$/); if (m) lx.setAttribute("aria-label", m[2]); lx.innerHTML = lx.innerHTML.replace(/^(\S+)\s+(.+)$/, '$1<span class="tx"> $2</span>'); });
+    top.querySelectorAll('a[href*="lexikon"],a[href*="ausruestung"]').forEach(lx => { if (lx.querySelector(".tlb")) return; const m = lx.textContent.trim().match(/^(\S+)\s+(.+)$/); if (m) lx.setAttribute("aria-label", m[2]); lx.innerHTML = lx.innerHTML.replace(/^(\S+)\s+(.+)$/, '$1<span class="tlb"> $2</span>'); });
     const b = document.createElement("button"); b.type = "button"; b.className = "snd";
-    const upd = () => { b.textContent = sndOn() ? "🔊" : "🔇"; b.title = sndOn() ? t("Ton & Vibration aus", "Sound & vibration off") : t("Ton & Vibration an", "Sound & vibration on"); b.setAttribute("aria-label", b.title); };
+    const upd = () => { b.innerHTML = `${sndOn() ? "🔊" : "🔇"}<span class="tlb"> ${sndOn() ? t("Ton an", "Sound on") : t("Ton aus", "Sound off")}</span>`; b.title = sndOn() ? t("Ton & Vibration aus", "Sound & vibration off") : t("Ton & Vibration an", "Sound & vibration on"); b.setAttribute("aria-label", b.title); };
     b.onclick = () => { try { localStorage.setItem(SND, sndOn() ? "0" : "1"); } catch(e){} upd(); sfx("click"); }; upd();
     // Spenden-Knopf (⚡) rechts neben dem Ton-Knopf, führt zur Spendenbox auf der Über-Seite
     const base = (document.querySelector('script[src*="lern.js"]')?.getAttribute("src") || "lern.js").replace(/lern\.js.*$/, "");
     const r = document.createElement("span"); r.className = "tright";
-    r.innerHTML = `<button type="button" class="lng${EN ? " en" : ""}" role="switch" aria-checked="${EN}" title="${t("Switch to English", "Auf Deutsch umschalten")}" aria-label="${t("Sprache: Deutsch. Auf Englisch umschalten", "Language: English. Switch to German")}"><span class="k" aria-hidden="true"></span><b${EN ? "" : ' class="on"'}>DE</b><b${EN ? ' class="on"' : ""}>EN</b></button><a class="back don" href="${base}ueber/#spenden" title="${t("Bitcoin Voyage unterstützen", "Support Bitcoin Voyage")}" aria-label="${t("Bitcoin Voyage unterstützen", "Support Bitcoin Voyage")}">⚡<span class="tx"> ${t("Unterstützen", "Support")}</span></a>`;
+    r.innerHTML = `<button type="button" class="lng${EN ? " en" : ""}" role="switch" aria-checked="${EN}" title="${t("Switch to English", "Auf Deutsch umschalten")}" aria-label="${t("Sprache: Deutsch. Auf Englisch umschalten", "Language: English. Switch to German")}"><span class="k" aria-hidden="true"></span><b${EN ? "" : ' class="on"'}>DE</b><b${EN ? ' class="on"' : ""}>EN</b></button><a class="back don" href="${base}ueber/#spenden" title="${t("Bitcoin Voyage unterstützen", "Support Bitcoin Voyage")}" aria-label="${t("Bitcoin Voyage unterstützen", "Support Bitcoin Voyage")}">⚡<span class="tlb"> ${t("Unterstützen", "Support")}</span></a>`;
     r.querySelector(".lng").onclick = e => { const b = e.currentTarget; if (b.dataset.busy) return; b.dataset.busy = 1;   // Knopf gleitet rüber, dann Seite in der neuen Sprache laden
       b.classList.toggle("en"); b.querySelectorAll("b").forEach(x => x.classList.toggle("on")); sfx("click"); setTimeout(() => setLang(EN ? "de" : "en"), 320); };
     r.appendChild(b); top.appendChild(r);
+    // Kopfleiste aufgeräumt: sichtbar bleiben nur „Zurück“ und Plankis Rang, alles andere steckt im ☰-Menü
+    const mb = document.createElement("button"); mb.type = "button"; mb.className = "tmb"; mb.setAttribute("aria-expanded", "false"); mb.setAttribute("aria-haspopup", "true");
+    mb.setAttribute("aria-label", t("Menü", "Menu")); mb.innerHTML = "<i></i><i></i><i></i>";
+    const mp = document.createElement("div"); mp.className = "tmenu"; mp.hidden = true;
+    top.querySelectorAll(":scope > a.back").forEach(a => { if (!/^(\.\.\/)+(index\.html)?$/.test(a.getAttribute("href"))) mp.appendChild(a); });
+    mp.appendChild(r.querySelector(".don")); mp.appendChild(b);
+    const lr = document.createElement("div"); lr.className = "tml"; lr.innerHTML = `<span>🌐 ${t("Sprache", "Language")}</span>`; lr.appendChild(r.querySelector(".lng")); mp.appendChild(lr);
+    r.remove(); top.appendChild(mb); top.appendChild(mp);
+    const open = v => { mp.hidden = !v; mb.setAttribute("aria-expanded", v); mb.classList.toggle("on", v); if (v) (mp.querySelector("a,button") || mb).focus({preventScroll: true}); };
+    mb.onclick = e => { e.stopPropagation(); open(mp.hidden); sfx("click"); };
+    document.addEventListener("click", e => { if (!mp.hidden && !mp.contains(e.target)) open(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !mp.hidden){ open(false); mb.focus(); } });
   }
   document.addEventListener("click", e => { if (e.target.closest(".btn:not(.q .btn)")) sfx("click"); });
 
@@ -1186,7 +1198,7 @@ addEventListener("DOMContentLoaded", () => {
   let any = false; const now = new Date(), t = Lern.t;
   document.querySelectorAll("a[data-hw]").forEach(a => { const k = a.dataset.hw, u = PARTNER[k];
     if (!u || (PBIS[k] && now > new Date(PBIS[k] + "T23:59:59"))) return;
-    a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:12px">' + t("Partnerlink · Werbung", "Partner link · Ad") + '</small>'); any = true; });
+    a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:13px">' + t("Partnerlink · Werbung", "Partner link · Ad") + '</small>'); any = true; });
   const both = document.querySelector('a[data-hw="bitbox"]') && document.querySelector('a[data-hw="trezor"]') && !document.querySelector('a[data-hw="seedor"]');
   if (any) document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich ändert sich am Preis nichts, und meine Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". Your price doesn't change, and my assessment doesn't depend on it."));
 });
@@ -1298,7 +1310,7 @@ ${HOOK}<p class="splegal muted">${LEGAL}${v === "home" ? ` <button type="button"
     if (d.querySelector(".chk")) return;
     const [y, m, t] = GEPRUEFT.split("-"), seite = location.pathname.replace(/\/index\.html$/, "/").split("/").filter(Boolean).pop() || "start";
     const sub = encodeURIComponent((EN ? "Error on Bitcoin Voyage: " : "Fehler auf Bitcoin Voyage: ") + seite);
-    const p = document.createElement("p"); p.className = "chk muted"; p.style.cssText = "font-size:12px;margin-top:8px";
+    const p = document.createElement("p"); p.className = "chk muted"; p.style.cssText = "font-size:13px;margin-top:8px";
     p.innerHTML = (EN ? `Last checked for accuracy: ${t}/${m}/${y} · Found a mistake? ` : `Zuletzt fachlich geprüft: ${t}.${m}.${y} · Fehler gefunden? `)
       + `<a href="mailto:${MAIL}?subject=${sub}">${EN ? "Report it" : "Melden"}</a>`;
     d.append(p);

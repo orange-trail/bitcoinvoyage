@@ -15,40 +15,40 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 .lead{margin:0 0 6px;line-height:1.55;color:var(--muted)} .lead b{color:var(--ink)}
 /* Finder */
 .fd{position:relative;overflow:hidden;min-height:360px;border-color:rgba(255,201,77,.35);background:radial-gradient(120% 80% at 50% -10%,rgba(247,147,26,.16),transparent 60%),var(--card)}
 .fdbar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:0 0 14px}
 .fdbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f7931a,#ffc94d);box-shadow:0 0 12px rgba(255,201,77,.7);transition:width .45s cubic-bezier(.2,.8,.2,1)}
-.fdn{margin:0;font:800 12px var(--f-num,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.fdn{margin:0;font:800 13px var(--f-num,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .fd h2{margin:4px 0 14px;font-size:22px;line-height:1.25}
 .fdo{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .fdc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
 .fdc:hover,.fdc:focus-visible{transform:translateY(-3px);border-color:rgba(255,201,77,.6);box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .fdc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.fdc .fde{font-size:34px;line-height:1.1} .fdc b{font-size:16px;color:var(--ink)} .fdc small{font-size:13px;color:var(--muted);line-height:1.35}
+.fdc .fde{font-size:34px;line-height:1.1} .fdc b{font-size:16px;color:var(--ink)} .fdc small{font-size:14px;color:var(--muted);line-height:1.35}
 .fdc.pick{border-color:var(--gold);background:rgba(255,201,77,.14);animation:pick .3s ease}
 @keyframes pick{50%{transform:scale(1.05)}}
 .fdq{animation:qin .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes qin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-.fdb{all:unset;cursor:pointer;margin-top:14px;font-size:14px;color:var(--muted);padding:6px 2px} .fdb:hover{color:var(--ink)}
+.fdb{all:unset;cursor:pointer;margin-top:14px;font-size:16px;color:var(--muted);padding:6px 2px} .fdb:hover{color:var(--ink)}
 /* Ergebnis */
 .fdr h2{margin:2px 0 4px;font-size:24px} .fdr .sub{margin:0 0 14px;color:var(--muted)}
 .fdi{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:14px;border-radius:16px;border:1px solid rgba(255,201,77,.3);background:rgba(255,255,255,.04);margin:0 0 10px;opacity:0;animation:pop .55s cubic-bezier(.2,1.4,.4,1) var(--d) forwards}
 .fdi::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-100%);animation:shine 1s ease calc(var(--d) + .35s) forwards;pointer-events:none}
 @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes shine{to{transform:translateX(100%)}}
-.fdi .fde{font-size:30px;line-height:1;grid-row:span 2} .fdi .fdk{display:block;font:800 11px var(--f-num,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.fdi b{font-size:16px} .fdi p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.45} .fdi .pr{display:inline-block;margin-top:6px}
+.fdi .fde{font-size:30px;line-height:1;grid-row:span 2} .fdi .fdk{display:block;font:800 13px var(--f-num,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.fdi b{font-size:16px} .fdi p{margin:4px 0 0;color:var(--muted);font-size:16px;line-height:1.45} .fdi .pr{display:inline-block;margin-top:6px}
 .fdsum{display:flex;flex-wrap:nowrap!important;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,201,77,.6);background:rgba(255,201,77,.1)}
-.fdsum b{font-size:22px;color:var(--gold);white-space:nowrap} .fdsum small{display:block;color:var(--muted);font-size:12px}
-.fdi .fda{grid-column:1/-1;margin-top:8px} .fdi .fda .btn{display:flex;height:40px;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
-.fdi .fda .ln{color:var(--gold);font-weight:800;font-size:14px}
+.fdsum b{font-size:22px;color:var(--gold);white-space:nowrap} .fdsum small{display:block;color:var(--muted);font-size:13px}
+.fdi .fda{grid-column:1/-1;margin-top:8px} .fdi .fda .btn{display:flex;height:40px;align-items:center;justify-content:center;text-decoration:none;font-size:16px}
+.fdi .fda .ln{color:var(--gold);font-weight:800;font-size:16px}
 .fdx{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;opacity:0;animation:pop .5s ease var(--d) forwards}
-.fdx .btn{height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
-.fdnext{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.5} .fdnext a{color:var(--gold);font-weight:800}
+.fdx .btn{height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:16px}
+.fdnext{margin:4px 0 0;font-size:16px;color:var(--muted);line-height:1.5} .fdnext a{color:var(--gold);font-weight:800}
 .calm .fdi,.calm .fdx{animation:none;opacity:1} .calm .fdi::after{display:none}
 @media (prefers-reduced-motion:reduce){.fdi,.fdx,.fdq,.fdc.pick{animation:none!important;opacity:1}.fdi::after{display:none}}
 /* Alle Produkte */
@@ -56,7 +56,7 @@
 .all summary::after{content:" ▾";color:var(--gold)} .all[open] summary::after{content:" ▴"}
 .all h3.grp{margin:18px 0 0;font-size:16px} .hwn a{color:var(--gold);font-weight:800}
 .no{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.no li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.5;color:var(--muted);font-size:15px} .no b{color:var(--ink)} .no a{color:var(--gold);font-weight:800}
+.no li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.5;color:var(--muted);font-size:16px} .no b{color:var(--ink)} .no a{color:var(--gold);font-weight:800}
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=14"><\/script>')}}catch(e){}</script>
 </head>
@@ -156,7 +156,7 @@
   <p data-i="k53" class="hwn">🛡️ Kaufe nur <b>direkt beim Hersteller</b>. Preise gerundet, Stand Dezember 2026. Keine Anlageberatung. Deine Antworten bleiben in deinem Browser und werden nicht gespeichert.<span class="hwAd"></span></p>
 </div>
 <script type="application/json" id="i18n">{"_title": "Equipment · Bitcoin Voyage", "_desc": "A few questions, your matching set: hardware wallet, backup and protection for safe self-custody, explained honestly.", "k1": "← Voyage", "k2": "📖 Glossary", "k3": "🛠️ <span class=\"btc\">Equipment<\/span>", "k4": "Answer <b>a few short questions<\/b> and get your matching set for safe self-custody. I only present a few carefully selected products.", "k5": "📋 All products at a glance", "k6": "🔐 Hardware wallet", "k8": "BitBox02 Nova · Bitcoin-only", "k9": "A fit if you want a guided app, touch control and iPhone use", "k10": "🔓 <b>Open-source<\/b> firmware", "k11": "₿ <b>bitcoin only<\/b> out of the box", "k12": "Downside: pricier than simple entry devices", "k13": "approx. €175 · as of 12/2026", "k14": "To the manufacturer ↗", "k15": "Trezor Safe 3 · Bitcoin-only", "k16": "A fit if you want a cheap start or to split your backup", "k17": "🔓 <b>Open-source<\/b> firmware since 2014", "k18": "₿ <b>Bitcoin-only<\/b> edition", "k19": "Downside: small display, two buttons, no iPhone", "k20": "approx. €59 · as of 12/2026", "k21": "To the manufacturer ↗", "k22": "🔍 The detailed comparison is in the <a href=\"../wallets/\">Wallet Check<\/a>.", "k24": "🔩 Steel backup", "k26": "BitBox Steelwallet", "k27": "Fits BitBox and Trezor (12, 18, 20 or 24 words)", "k28": "🔩 The first 4 letters of each word are <b>punched in<\/b>, that is enough", "k29": "🔥 Survives fire, water and rust", "k30": "Downside: once punched, it can't be changed", "k31": "To the manufacturer ↗", "k32": "SEEDOR Safe · Starter Set", "k33": "A fit if you want full words instead of abbreviations", "k34": "🔩 Stamp each word <b>in full<\/b> onto its own steel disk", "k35": "📦 Everything included: capsule, hammer, stamps, disks, <b>seals<\/b>", "k56": "🔄 New wallet? <b>New disks<\/b>, the capsule stays", "k36": "Downside: pricier, stamping takes some patience", "k37": "To the manufacturer ↗", "k38": "🔍 How to keep the words safe is practised in the <a href=\"../seed/\">Seed Trainer<\/a>.", "k40": "🔒 Security bags", "k42": "BitBox Tamper-evident Bags", "k43": "Anyone who opens it leaves visible traces. 5 bags, transparent", "k44": "📦 Room for backup and device", "k45": "Downside: each bag can only be used once", "k46": "To the manufacturer ↗", "k47": "🔍 How heirs can reach your bitcoin in an emergency is shown in the <a href=\"../notfall/\">Emergency Plan<\/a>.", "k48": "❌ What you don't need", "k49": "<b>Used devices<\/b> or buying from third-party sellers: the device could be tampered with. Only buy directly from the manufacturer.", "k50": "<b>Devices with pre-printed words<\/b>: a genuine device creates the words itself. Pre-printed means someone else knows them.", "k51": "<b>\"Recovery services\"<\/b> that ask for your words: that is always a <a href=\"../betrug/\">scam<\/a>.", "k52": "<b>Cloud, photo or password manager<\/b> for the words: anything online can be hacked.", "k53": "🛡️ Only buy <b>directly from the manufacturer<\/b>. Prices rounded, as of December 2026. No investment advice. Your answers stay in your browser and are not saved.", "k57": "approx. €65 · as of 12/2026", "k58": "€149 · as of 12/2026", "k59": "approx. €17 · as of 12/2026", "k60": "BitBox02 · Bitcoin-only", "k61": "Fits if you use the proven BitBox on a computer or Android phone", "k62": "🔓 Firmware <b>open source<\/b>, made in Switzerland", "k63": "🔄 Extra backup on a <b>microSD card<\/b>", "k64": "Downside: no iPhone, touch sliders instead of a touchscreen", "k65": "approx. €120 · as of 12/2026", "k66": "To the manufacturer ↗", "k67": "Trezor Safe 5 · Bitcoin-only", "k68": "Fits if you want a <b>colour touchscreen<\/b>", "k69": "🔓 Firmware <b>open source<\/b>", "k70": "✋ Touchscreen with <b>vibration<\/b> feedback", "k71": "Downside: only limited use on iPhone", "k72": "approx. €129 · as of 12/2026", "k73": "To the manufacturer ↗", "k74": "Trezor Safe 7 · Bitcoin-only", "k75": "Fits if you want the best: large display, battery, iPhone via Bluetooth", "k76": "🔓 Firmware <b>open source<\/b>, openly auditable security chip", "k77": "⚛️ <b>quantum-ready<\/b>: protects the device itself, not yet your coins", "k78": "Downside: most expensive device, battery needs charging", "k79": "approx. €249 · as of 12/2026", "k80": "To the manufacturer ↗"}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* AUSRÜSTUNGS-FINDER: 3 bis 5 Fragen → passendes Set. Nichts wird gespeichert.
    Kauf-Knöpfe werden aus „Alle Produkte“ geklont, damit Partnerlinks + Kennzeichnung automatisch mitkommen. */

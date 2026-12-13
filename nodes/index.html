@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Nodes": nur seitenspezifische Teile, der Rest kommt aus lern.css */
 .wmap{margin-top:12px;border-radius:14px;overflow:hidden;border:4px solid #0d1230;box-shadow:5px 5px 0 #0d1230;background:radial-gradient(ellipse at 50% 40%,#16205a,#0b0f2a)}
@@ -27,47 +27,47 @@
 .wmap .rg{fill:none;stroke:#ffc94d;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:wring .9s ease-out}
 .wmap .rg.bad{stroke:#e74c3c}
 @keyframes wl{to{stroke-dashoffset:0}} @keyframes wpop{50%{r:19}} @keyframes wring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
-.wstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px} .wstat div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .wstat b{display:block;font:800 18px var(--f-num);color:var(--ink)} .wstat .g{color:var(--gold)}
+.wstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px} .wstat div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--muted)} .wstat b{display:block;font:800 18px var(--f-num);color:var(--ink)} .wstat .g{color:var(--gold)}
 
 .dev{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
-.dev div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;color:var(--muted);background:rgba(255,255,255,.03)} .dev b{color:var(--ink)} .dev div > b:first-child{display:block;margin-bottom:2px;font-family:var(--f-display)}
+.dev div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.45;color:var(--muted);background:rgba(255,255,255,.03)} .dev b{color:var(--ink)} .dev div > b:first-child{display:block;margin-bottom:2px;font-family:var(--f-display)}
 @media (max-width:620px){ .dev{grid-template-columns:1fr} }
 .src{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .src div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.src small{display:block;font-size:12px;color:var(--muted)}
-.src b{font:600 21px var(--f-num)} .src code{display:block;font:12px var(--f-code);color:var(--muted);word-break:break-all;margin-top:4px}
+.src small{display:block;font-size:13px;color:var(--muted)}
+.src b{font:600 21px var(--f-num)} .src code{display:block;font:13px var(--f-code);color:var(--muted);word-break:break-all;margin-top:4px}
 .verdict{margin-top:10px;font-weight:700} .ok{color:var(--bull)} .bad{color:var(--bear)}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.picks .btn{width:100%;padding:10px 8px;font-size:14px} .picks .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)}
-.row{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);flex-wrap:wrap} .row input{flex:1;min-width:120px} .row b{font:600 18px var(--f-num);color:var(--ink);min-width:4.5ch}
-.blk{margin:12px 0 8px;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;font-size:14px;text-align:center}
+.picks .btn{width:100%;padding:10px 8px;font-size:16px} .picks .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)}
+.row{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--muted);flex-wrap:wrap} .row input{flex:1;min-width:120px} .row b{font:600 18px var(--f-num);color:var(--ink);min-width:4.5ch}
+.blk{margin:12px 0 8px;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;font-size:16px;text-align:center}
 .nodes{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
-.nodes span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#1b2150;border:2px solid var(--line);transition:background .2s,border-color .2s}
+.nodes span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#1b2150;border:2px solid var(--line);transition:background .2s,border-color .2s}
 .nodes span.y{background:rgba(46,204,113,.25);border-color:var(--bull)} .nodes span.n{background:rgba(231,76,60,.25);border-color:var(--bear)}
-.bars{display:grid;gap:8px;margin-top:12px} .bars div{display:grid;grid-template-columns:8.5em 1fr 3.5em;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.bars{display:grid;gap:8px;margin-top:12px} .bars div{display:grid;grid-template-columns:8.5em 1fr 3.5em;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
 .bars i{height:10px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden} .bars u{display:block;height:100%;width:0;transition:width .4s}
-#bM{background:var(--gold)} #bN{background:var(--bull)} .bars b{font:600 15px var(--f-num);color:var(--ink);text-align:right}
-.res{margin:10px 0 0;font-size:15px}
+#bM{background:var(--gold)} #bN{background:var(--bull)} .bars b{font:600 16px var(--f-num);color:var(--ink);text-align:right}
+.res{margin:10px 0 0;font-size:16px}
 .miners{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}
 .miners span{text-align:center;font-size:18px;padding:4px 0;border-radius:8px;background:rgba(46,204,113,.12);transition:background .2s} .miners span.c{background:rgba(247,147,26,.3)}
 .cons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px} .cons:empty{display:none}
-.cons div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px} .cons small{display:block;font-size:12px;color:var(--muted)} .cons b{font:600 19px var(--f-num)}
+.cons div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px} .cons small{display:block;font-size:13px;color:var(--muted)} .cons b{font:600 19px var(--f-num)}
 .fseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.fseg .btn{height:auto;line-height:1.3;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 16px;gap:3px;border-radius:16px} .fseg .btn small{white-space:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.fseg .btn{height:auto;line-height:1.3;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 16px;gap:3px;border-radius:16px} .fseg .btn small{white-space:normal;font-weight:400;font-size:13px;color:var(--muted)}
 .fseg .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)}
 .fdots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:10px} .fdots span{aspect-ratio:1;border-radius:50%;background:#3a4170} .fdots span.u{background:var(--gold)}
 .fchains{margin-top:12px;display:grid;gap:8px} .fchain{display:flex;align-items:center;gap:6px;min-height:36px}
-.fchain .lb{flex:none;width:7.5em;font-size:12px;color:var(--muted);line-height:1.3}
-.fchain .b{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.fchain .lb{flex:none;width:7.5em;font-size:13px;color:var(--muted);line-height:1.3}
+.fchain .b{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700}
 .fchain .b.o{background:#3a4170;color:var(--ink)} .fchain .b.n{background:var(--gold);color:#2a1600} .fchain .b.x{background:rgba(231,76,60,.25);border:2px dashed var(--bear);color:var(--bear)} .fchain .ln{flex:none;width:8px;height:3px;background:var(--line)}
-.fres{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.fres{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:16px;line-height:1.5}
 .fres strong{display:block;font-size:18px} .fres.ok{border-color:var(--bull)} .fres.ok strong{color:var(--bull)} .fres.bad{border-color:var(--bear)} .fres.bad strong{color:var(--bear)} .fres.warn{border-color:var(--gold)} .fres.warn strong{color:var(--gold)}
-.ftl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px} .ftl li{font-size:14px;line-height:1.45;color:var(--muted)} .ftl b{color:var(--ink)} .ftl em{font-style:normal;color:var(--gold);font-weight:700}
-@media (max-width:620px){ .fseg{grid-template-columns:1fr} .fdots{grid-template-columns:repeat(10,1fr)} .fchain .b{width:24px;height:24px;font-size:11px} .fchain .ln{width:4px} .fchain .lb{width:6em} }
-@media (max-width:360px){ .fchain .b{width:20px;height:20px;font-size:10px;border-radius:5px} .fchain .ln{width:2px} .fchain .lb{width:5em;font-size:11px} }
+.ftl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px} .ftl li{font-size:16px;line-height:1.45;color:var(--muted)} .ftl b{color:var(--ink)} .ftl em{font-style:normal;color:var(--gold);font-weight:700}
+@media (max-width:620px){ .fseg{grid-template-columns:1fr} .fdots{grid-template-columns:repeat(10,1fr)} .fchain .b{width:24px;height:24px;font-size:13px} .fchain .ln{width:4px} .fchain .lb{width:6em} }
+@media (max-width:360px){ .fchain .b{width:20px;height:20px;font-size:13px;border-radius:5px} .fchain .ln{width:2px} .fchain .lb{width:5em;font-size:13px} }
 .nring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .nring div{border-radius:14px;border:2px solid rgba(52,217,130,.45);background:rgba(52,217,130,.06);padding:8px;text-align:center;transition:all .35s}
-.nring span{display:block;font-size:26px} .nring b{display:block;font:900 14px var(--f-display)} .nring small{font-size:12px;color:var(--muted)}
+.nring span{display:block;font-size:26px} .nring b{display:block;font:900 16px var(--f-display)} .nring small{font-size:13px;color:var(--muted)}
 .nlog{margin:0;padding-left:0;list-style:none;display:grid;gap:6px} .nlog li{animation:evin .35s both;line-height:1.45} .nring .bad{border-color:#b26bff;background:rgba(178,107,255,.12)} .nring .rej{border-color:rgba(255,92,115,.6)} .nring .rej small{color:#ff9aa8;font-weight:800} .nring .off{opacity:.45;filter:grayscale(.7);transform:scale(.94)}
 @media (max-width:340px){.fchains{overflow-x:auto}.src{grid-template-columns:1fr}.nodes,.miners{grid-template-columns:repeat(5,1fr)}}
 </style>
@@ -164,7 +164,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k70": "Real examples: SegWit, Taproot, Bitcoin Cash", "k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Node<\/span> Watch", "k4": "Thousands of computers all over the world check every block by the same rules. These are the nodes. They obey nobody, only the rules.", "k5": "1 · Two nodes, one truth <span class=\"mode\" id=\"mode\">Connecting …<\/span>", "k6": "Two independent operators, each with their own node. Do they see the same latest block?", "k7": "mempool.space", "k8": "blockstream.info", "k9": "2 · Your block travels the world", "k10": "Tap a node: a miner finds a block there. Every node <b>checks<\/b> it and passes it on to its neighbours. Watch how fast it goes around the globe.", "k11": "Nodes with the block", "k12": "0 of 0", "k13": "Real time (approx.)", "k14": "⛏ Find a block", "k15": "🦹 Send a forged block", "k16": "In reality, a new block reaches most of the roughly 20,000 reachable nodes within <b>a few seconds<\/b>.", "k17": "3 · Can miners cheat?", "k18": "Choose a block. The dots below are nodes; each one checks it itself.", "k19": "How many miners join the cheating? <span style=\"color:var(--gold)\">orange<\/span> = cheaters", "k20": "Miners in favour", "k21": "Nodes accept", "k22": "And what can miners do after all?", "k23": "With more than half of the computing power (51% attack), miners could <b>block transactions<\/b> or reverse a recent payment of their own. That would be extremely expensive. But they still can't <b>change the rules<\/b>, i.e. create more coins or take other people's coins.", "k24": "🗄️ Full node", "k25": "Downloads and checks the whole blockchain.", "k26": "✂️ Pruned node", "k27": "Also checks everything, but deletes old blocks.", "k28": "📱 Light client", "k29": "Checks only parts and trusts other nodes.", "k30": "Remember: <b>miners propose blocks, nodes check the rules.<\/b>", "k31": "4 · And can nodes cheat?", "k32": "A node is just a computer running the Bitcoin software. What happens if someone modifies their node so it lies?", "k33": "😈 Node 1 credits itself 1,000 BTC", "k34": "↺ Reset", "k35": "Six nodes, each with its own copy of the blockchain. Tap the button.", "k36": "5 · And how do the rules change?", "k37": "There is <b>no vote<\/b>: everyone decides for themselves which software to run. Try out what happens:", "k38": "🟢 Soft fork<small>Rules get <b>stricter<\/b>, old nodes keep going along. E.g. a new address type<\/small>", "k39": "🔴 Hard fork<small>Rules get <b>looser<\/b>, the chain can split. E.g. 8 times bigger blocks<\/small>", "k40": "This many nodes and miners go along", "k41": "Who actually develops Bitcoin?", "k42": "<b>👩‍💻 Open source<\/b>The code is <b>public<\/b>. Anyone can read it, check it and suggest improvements. The best-known software is called <b>Bitcoin Core<\/b>, maintained by volunteers and sponsored developers worldwide.", "k43": "<b>📝 Proposals (BIPs)<\/b>Bigger changes are written up as a <b>Bitcoin Improvement Proposal<\/b> and often discussed and tested in public for years.", "k44": "<b>🗳️ The nodes decide<\/b>Developers can't force anything. Only when <b>users update their node<\/b> and miners follow does a change become a rule. That's why Bitcoin is deliberately slow.", "k45": "Remember this", "k46": "Anyone can check", "k47": "A node runs on a <b>simple computer<\/b> and downloads the whole chain itself. No trust needed.", "k48": "Miners propose", "k49": "Miners build blocks, but <b>nodes decide<\/b> whether they're valid. Invalid blocks are simply ignored.", "k50": "No boss", "k51": "There's no company and no server that can be switched off. Rules only change when users, companies and miners adopt the new software <b>broadly and voluntarily<\/b>.", "k52": "Full, pruned, light", "k53": "Full and pruned nodes <b>check everything themselves<\/b>. Light clients save space, but trust third-party servers in return.", "k54": "Test yourself: 3 questions", "k55": "Sources", "k56": "Block height estimated by the Bitcoin rules; real nodes are shown e.g. by <a href=\"https://mempool.space\">mempool.space<\/a> and <a href=\"https://blockstream.info\">blockstream.info<\/a>. The vote is a simplified simulation: real nodes check hundreds of rules, such as reward, signatures, block size and double spends.", "k57": "Entertainment and learning, not investment advice.", "k58@aria-label": "Next", "_title": "Node Watch · Bitcoin Voyage", "_desc": "Learning world: what nodes are, why nobody can change Bitcoin's rules alone and why decentralisation matters.", "k9001@aria-label": "World map with nodes"}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    NODE-WACHE – Lernwelt von Bitcoin Voyage
@@ -261,7 +261,7 @@ function miners(){
   if (ok){ $("cons").innerHTML = ""; return; }
   const t = honest > 0 ? 10*100/honest : Infinity, lost = 144*mp/100*3.125;
   $("cons").innerHTML = Lern.t(`<div><small>Gültige Blöcke kommen jetzt alle</small><b class="num">${isFinite(t) ? Math.round(t).toLocaleString(Lern.EN ? "en-US" : "de-DE") + " Min." : "gar nicht"}</b></div><div><small>Schummler verlieren pro Tag ca.</small><b class="num bad">${Math.round(lost).toLocaleString(Lern.EN ? "en-US" : "de-DE")} BTC</b></div>`, `<div><small>Valid blocks now come every</small><b class="num">${isFinite(t) ? Math.round(t).toLocaleString(Lern.EN ? "en-US" : "de-DE") + " min" : "never"}</b></div><div><small>Cheaters lose per day approx.</small><b class="num bad">${Math.round(lost).toLocaleString(Lern.EN ? "en-US" : "de-DE")} BTC</b></div>`)
-    + `<p class="muted" style="grid-column:1/-1;margin:0;font-size:13px">${honest > 0 ? Lern.t(`Nur die ${honest} % ehrlichen Miner bauen weiter an der echten Kette. Sie wird langsamer, bis sich die Schwierigkeit anpasst, aber sie bleibt gültig.`, `Only the ${honest} % honest miners keep building on the real chain. It gets slower until the difficulty adjusts, but it stays valid.`) : Lern.t("Ohne ehrliche Miner steht die echte Kette still. Die Schummel-Kette nimmt trotzdem keine Node an, also verdienen die Miner nichts, bis sie aufgeben.", "Without honest miners the real chain stands still. Still, no node accepts the cheat chain, so the miners earn nothing until they give up.")}</p>`;
+    + `<p class="muted" style="grid-column:1/-1;margin:0;font-size:14px">${honest > 0 ? Lern.t(`Nur die ${honest} % ehrlichen Miner bauen weiter an der echten Kette. Sie wird langsamer, bis sich die Schwierigkeit anpasst, aber sie bleibt gültig.`, `Only the ${honest} % honest miners keep building on the real chain. It gets slower until the difficulty adjusts, but it stays valid.`) : Lern.t("Ohne ehrliche Miner steht die echte Kette still. Die Schummel-Kette nimmt trotzdem keine Node an, also verdienen die Miner nichts, bis sie aufgeben.", "Without honest miners the real chain stands still. Still, no node accepts the cheat chain, so the miners earn nothing until they give up.")}</p>`;
 }
 $("mp").addEventListener("input", miners);
 run();

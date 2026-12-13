@@ -15,51 +15,51 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Schlüssel": nur seitenspezifische Teile, der Rest kommt aus lern.css */
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .keys div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.keys small{display:block;font-size:12px;color:var(--muted)}
-.keys code{display:block;font:600 13px var(--f-code);word-break:break-all;margin-top:4px}
+.keys small{display:block;font-size:13px;color:var(--muted)}
+.keys code{display:block;font:600 14px var(--f-code);word-break:break-all;margin-top:4px}
 .keys .priv{border-color:var(--bear)} .keys .priv code{color:#ff9b8f} .keys .pub{border-color:var(--bull)} .keys .pub code{color:#8ff0b5}
 .step{margin:18px 0 0;font-weight:700} .step span{color:var(--gold)}
 .sign{display:flex;gap:8px;margin-top:8px} .sign .btn{flex:none}
-.msg{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0f2a;color:var(--ink);font:15px inherit}
+.msg{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0f2a;color:var(--ink);font:16px inherit}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.tabs .btn{padding:10px 4px;font-size:14px} .tabs .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)} .tabs .btn:disabled{opacity:.4}
+.tabs .btn{padding:10px 4px;font-size:16px} .tabs .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)} .tabs .btn:disabled{opacity:.4}
 .eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:6px;margin-top:12px}
 .eq .op{align-self:center;color:var(--muted);font-weight:800}
-.part{border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:rgba(255,255,255,.03);font-size:13px;transition:border-color .2s,background .2s}
-.part small{display:block;color:var(--muted);font-size:12px} .part b{display:block;margin-top:2px;word-break:break-word}
-.part em{display:block;font-style:normal;font-size:12px;margin-top:4px;color:var(--bear);font-weight:700}
+.part{border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:rgba(255,255,255,.03);font-size:14px;transition:border-color .2s,background .2s}
+.part small{display:block;color:var(--muted);font-size:13px} .part b{display:block;margin-top:2px;word-break:break-word}
+.part em{display:block;font-style:normal;font-size:13px;margin-top:4px;color:var(--bear);font-weight:700}
 .part.y{border-color:var(--bull)} .part.n{border-color:var(--bear);background:rgba(231,76,60,.12)}
-.res{margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res{margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:16px;line-height:1.5}
 .res strong{display:block;font-size:20px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)}
-.res code{font:12px var(--f-code)} .res i{font-style:normal;color:var(--bear)}
-.ex{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--muted)} .ex b{color:var(--ink)}
+.res code{font:13px var(--f-code)} .res i{font-style:normal;color:var(--bear)}
+.ex{margin:4px 0 0;font-size:16px;line-height:1.55;color:var(--muted)} .ex b{color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .calc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .calc li{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);animation:p-pop .3s}
-.calc .who{grid-row:span 2;font-size:22px} .calc b{font-size:14px} .calc span{font-size:14px;color:var(--muted);line-height:1.5}
-.calc code{font:700 15px var(--f-code);color:var(--ink)} .calc .sec{color:#ff9b8f} .calc .pub{color:#8ff0b5}
+.calc .who{grid-row:span 2;font-size:22px} .calc b{font-size:16px} .calc span{font-size:16px;color:var(--muted);line-height:1.5}
+.calc code{font:700 16px var(--f-code);color:var(--ink)} .calc .sec{color:#ff9b8f} .calc .pub{color:#8ff0b5}
 .cmp2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:10px;padding:12px;border-radius:14px;border:2px solid var(--line)}
-.cmp2 div{text-align:center;font-size:13px;color:var(--muted)} .cmp2 code{display:block;font:700 22px var(--f-code);color:var(--ink);margin:2px 0}
+.cmp2 div{text-align:center;font-size:14px;color:var(--muted)} .cmp2 code{display:block;font:700 22px var(--f-code);color:var(--ink);margin:2px 0}
 .cmp2 .eqs{font:800 26px var(--f-code)} .cmp2.ok{border-color:var(--bull)} .cmp2.ok .eqs{color:var(--bull)} .cmp2.bad{border-color:var(--bear)} .cmp2.bad .eqs{color:var(--bear)}
-.cmp2 p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.5}
-.der{grid-column:1/-1;border-collapse:collapse;font-size:13px;margin-top:6px;width:100%}
-.der td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top} .der td:nth-child(2){font:700 13px var(--f-num);color:var(--ink);white-space:nowrap}
-.der td:nth-child(3){font:12px var(--f-num);color:var(--muted)} .der td:nth-child(4){color:var(--gold);font-size:12px} .der .pub{color:#8ff0b5}
+.cmp2 p{grid-column:1/-1;margin:4px 0 0;font-size:16px;line-height:1.5}
+.der{grid-column:1/-1;border-collapse:collapse;font-size:14px;margin-top:6px;width:100%}
+.der td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top} .der td:nth-child(2){font:700 14px var(--f-num);color:var(--ink);white-space:nowrap}
+.der td:nth-child(3){font:13px var(--f-num);color:var(--muted)} .der td:nth-child(4){color:var(--gold);font-size:13px} .der .pub{color:#8ff0b5}
 @media (max-width:520px){ .der td:nth-child(3){display:none} }
-.tip{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:14px;line-height:1.55}
+.tip{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:16px;line-height:1.55}
 @keyframes p-pop{from{opacity:0;transform:translateY(6px)}}
-.how{margin-top:12px;font-size:14px;color:var(--muted)} .how summary{cursor:pointer;color:var(--gold);font-weight:700} .how p{margin:8px 0 0;line-height:1.55} .how b{color:var(--ink)}
+.how{margin-top:12px;font-size:16px;color:var(--muted)} .how summary{cursor:pointer;color:var(--gold);font-weight:700} .how p{margin:8px 0 0;line-height:1.55} .how b{color:var(--ink)}
 @media (max-width:620px){ .eq{grid-template-columns:1fr;gap:2px} .eq .op{justify-self:center;line-height:1} .sign{flex-direction:column} }
 .big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .qz2{margin:16px 0 6px;font-weight:800} .zz{display:grid;gap:8px}
-.zz div{border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13px;color:var(--muted)}
-.zz code{display:block;font:700 13px/1.35 var(--f-code);color:var(--ink);word-break:break-all;margin-top:2px} .zz .me{border-color:rgba(255,92,115,.6);background:rgba(255,92,115,.08)} .zz .me code{color:#ff9aa8}
-.big div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.zz div{border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.zz code{display:block;font:700 14px/1.35 var(--f-code);color:var(--ink);word-break:break-all;margin-top:2px} .zz .me{border-color:rgba(255,92,115,.6);background:rgba(255,92,115,.08)} .zz .me code{color:#ff9aa8}
+.big div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;color:var(--muted)}
 .big b{display:block;font:600 19px var(--f-num);color:var(--ink)}
 @media (max-width:700px){ .keys,.big{grid-template-columns:1fr} }
 </style>
@@ -150,7 +150,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Key<\/span> Lab", "k4": "Bitcoin doesn't belong to whoever knows a password, but to whoever can <b>sign<\/b>. Try it with real cryptography right in your browser.", "k5": "Sign and verify", "k6": "A payment is only valid if <b>three parts fit together<\/b>: the text, the signature and your public key.", "k56@value": "Pay 0.01 BTC to Anna", "k56@aria-label": "Payment", "k59": "ℹ️ This exercise creates a <b>real<\/b> signature, but uses a different curve than Bitcoin (P-256 instead of secp256k1, no Schnorr). It shows the principle. In Bitcoin, the conditions of each coin also matter: with multisig, one key alone is not enough.", "k7": "<span>1.<\/span> Your two keys", "k8": "🔒 Private · secret, you sign with it", "k9": "🔓 Public · for everyone, used for checking", "k10": "<span>2.<\/span> Write and sign a payment", "k11": "✍️ Sign", "k12": "<span>3.<\/span> The node checks. Choose a case:", "k13": "✅ Genuine", "k14": "✏️ Text changed", "k15": "🦹 Thief", "k16": "📝 Text", "k17": "✍️ Signature", "k18": "🔓 Public key", "k19": "yours", "k20": "Sign in step 2 first.", "k21": "How exactly does the node calculate this? Step by step ↓", "k22": "The maths behind it, with small numbers", "k23": "Bitcoin uses a <b>one-way machine<\/b>: one number in, another out. Forwards it's lightning fast, <b>backwards impossible<\/b>. So you can calculate along, our machine here is very simple: <b>times 7<\/b>.", "k24": "Next step →", "k25": "↺ New numbers", "k26": "✅ Genuine", "k27": "✏️ Text changed", "k28": "🦹 Thief guesses", "k29": "<b>In short:<\/b> the node calculates <b>the same number in two ways<\/b>. On the left with the signature s, on the right only with public numbers (R, e, P). The right side is just the left side, rearranged. Because the secret number k is inside s, both ways only give the same number for a <b>genuine signature<\/b>. If the text changes (different e) or someone guesses s, it no longer fits.", "k30": "<b>Honest note:<\/b> “times 7” could of course be undone by dividing by 7. The real machine is a calculation on an elliptic curve with 78-digit numbers, and there's no way back there.", "k31": "Why nobody guesses your key", "k32": "A private key is a random number with 256 bits. Guessing is hopeless:", "k33": "<b class=\"num\">≈ 1.2 × 10⁷⁷<\/b>possible keys", "k34": "<b class=\"num\">≈ 10⁵⁰<\/b>atoms make up the whole Earth", "k35": "<b class=\"num\" id=\"myRate\">–<\/b>keys per second your device manages", "k36": "<b class=\"num\" id=\"myTime\">–<\/b>you'd need on average to hit a specific one", "k37": "How long is that? Count the digits:", "k38": "Remember this", "k39": "Private = ownership", "k40": "Whoever has the <b>private key<\/b> can spend the coins. If you lose it, they're gone.", "k41": "Public = checking", "k42": "With the public key anyone can check, but <b>nobody can sign<\/b>.", "k43": "Forgery stands out", "k44": "If someone changes even one character, the signature <b>no longer fits<\/b>.", "k45": "Seed = all keys", "k46": "Your 12 or 24 words are the source of <b>all<\/b> your private keys. That's why you never share them.", "k47": "Test yourself: 3 questions", "k48": "Go deeper:", "k49": "Curve Lab", "k50": "(the maths behind it)", "k51": "Signature Duel", "k52": "(ECDSA vs. Schnorr)", "k53": "Sources", "k54": "Signatures are really created with your browser's Web Crypto interface (ECDSA, curve P-256). Bitcoin uses the same method with the curve secp256k1 and additionally Schnorr signatures (Taproot). The keys here are only for practice and are not stored anywhere.", "k55": "Entertainment and learning, not investment advice. Never enter real keys or seed words on websites.", "k57@aria-label": "Related", "k58@aria-label": "Next", "_title": "Key Lab · Bitcoin Voyage", "_desc": "Learning world: private key, public key and digital signature. Sign yourself, try to forge and verify."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    SCHLÜSSEL-LABOR – Lernwelt von Bitcoin Voyage

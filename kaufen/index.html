@@ -15,33 +15,33 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Erster Kauf": nur seitenspezifische Teile, der Rest kommt aus lern.css */
-.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:16px;line-height:1.5}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .seg .btn[aria-pressed="true"]{outline:2px solid #ffe3a6;outline-offset:2px}
-.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:16px;line-height:1.5}
 .res strong{display:block;font-size:18px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)} .res.warn{border-color:var(--gold)} .res.warn strong{color:var(--gold)}
  .note b{color:var(--ink)} .note a{color:var(--gold)}
 @media (max-width:620px){ .kv{grid-template-columns:1fr 1fr} .kv > :nth-child(odd):last-child:not(:first-child){grid-column:1/-1} }
 .inp{width:100%;font:600 16px var(--f-body);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0f2a;color:var(--ink);margin-top:6px}
-.lbl2{display:block;font-size:13px;color:var(--muted);margin-top:12px}
-.hx{font:600 12px/1.45 var(--f-code);word-break:break-all;color:#cfd5ff}
+.lbl2{display:block;font-size:14px;color:var(--muted);margin-top:12px}
+.hx{font:600 13px/1.45 var(--f-code);word-break:break-all;color:#cfd5ff}
 .ctl .row{display:flex;align-items:center;gap:10px;margin-top:8px} .ctl .row input{flex:1} .ctl .row b{font:900 18px var(--f-num);min-width:5ch;text-align:right}
 
 .route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.route div{border:2px solid var(--line);border-radius:14px;padding:10px;font-size:13px;line-height:1.45}
-.route b{display:block;font:900 15px var(--f-display);margin-bottom:4px} .route .y{color:var(--bull);font-weight:800} .route .n{color:var(--bear);font-weight:800}
+.route div{border:2px solid var(--line);border-radius:14px;padding:10px;font-size:14px;line-height:1.45}
+.route b{display:block;font:900 16px var(--f-display);margin-bottom:4px} .route .y{color:var(--bull);font-weight:800} .route .n{color:var(--bear);font-weight:800}
 .fees{display:grid;gap:8px;margin-top:12px}
-.fees div{display:grid;grid-template-columns:9em 1fr 7.5em;gap:8px;align-items:center;font-size:13px}
+.fees div{display:grid;grid-template-columns:9em 1fr 7.5em;gap:8px;align-items:center;font-size:14px}
 .fees i{display:block;height:16px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden} .fees u{display:block;height:100%;border-radius:8px;transition:width .5s}
-.fees em{font:700 13px var(--f-num);font-style:normal;text-align:right}
+.fees em{font:700 14px var(--f-num);font-style:normal;text-align:right}
 .order{display:grid;gap:8px;margin-top:12px}
-.order button{text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 15px var(--f-body);cursor:pointer;transition:border-color .2s,background .2s}
+.order button{text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 16px var(--f-body);cursor:pointer;transition:border-color .2s,background .2s}
 .order button:hover{border-color:var(--gold)} .order button.ok{border-color:var(--bull);background:rgba(52,217,130,.12);cursor:default} .order button.no{animation:p-shake .35s;border-color:var(--bear)}
-.order button i{font-style:normal;display:inline-grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--bull);color:#04240f;font:900 13px var(--f-num);margin-right:8px}
+.order button i{font-style:normal;display:inline-grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--bull);color:#04240f;font:900 14px var(--f-num);margin-right:8px}
 @keyframes p-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (max-width:620px){ .route{grid-template-columns:1fr 1fr} .fees div{grid-template-columns:6.5em 1fr 6em} }
 .k2c{animation:k2c 7s infinite}.k2w{animation:k2w 7s infinite}
@@ -124,7 +124,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k144": "The path of your bitcoin", "k145": "Provider", "k146": "Your wallet", "k147": "holds it for you", "k148": "yours", "k149": "At the provider, your bitcoin are held in <b>their<\/b> custody. Only when you send them to your own wallet do you hold the key yourself.", "k1": "← Voyage", "k2": "📖 Glossary", "k3": "Your first <span class=\"btc\">bitcoin<\/span> purchase", "k4": "Buying bitcoin is easy today. But there are differences in <b>fees<\/b> and in the question of <b>who the bitcoin really belong to afterwards<\/b>. Here you learn the safe way, step by step.", "k5": "1 · Where can you buy?", "k6": "<b>📱 Broker / neobank<\/b>Very convenient, often right in your banking app. <span class=\"n\">Withdrawing to your own wallet often not possible.<\/span>", "k7": "<b>🏦 Crypto exchange<\/b>Low fees, wide range. <span class=\"y\">Withdrawing possible.<\/span> Lots of other coins as a distraction.", "k8": "<b>🟠 Bitcoin-only provider<\/b>Only bitcoin, usually with a savings plan and <span class=\"y\">automatic withdrawal<\/span> to your wallet.", "k9": "<b>🤝 Private (P2P)<\/b>No company in between, more privacy. <span class=\"n\">Higher risk of scams<\/span>, more for advanced users.", "k10": "In the EU, crypto service providers such as exchanges and custodians need authorisation under the <b>MiCA<\/b> regulation. It can come from the supervisor of <b>any EU country<\/b> (in Germany: <b>BaFin<\/b>) and then applies throughout the EU.", "k11": "2 · How many sats do you really get? <span class=\"mode\" id=\"mode\">Connecting …<\/span>", "k12": "Besides the visible fee there's often a <b>spread<\/b>: you buy a bit more expensively than the real price. You don't see it immediately, but it costs.", "k13": "Amount", "k14": "3 · Put the steps in the right order", "k15": "Tap the steps in the order you'd do them. Sometimes <b>several orders<\/b> are correct.", "k16": "4 · Rules &amp; law: what applies?", "k17": "✅ Allowed", "k18": "Buying, holding and sending bitcoin is <b>legal<\/b> in Germany. But it isn't legal tender: no shop has to accept it.", "k19": "🪪 Why the ID?", "k20": "Anti-money-laundering law requires providers to know who you are (KYC). Legitimate providers always ask. Buying with no ID at all? <b>Warning sign.<\/b>", "k21": "📜 MiCA licence", "k22": "Since <b>July 2026<\/b> the transition period is over: anyone offering crypto services in the EU (trading, custody, exchange) needs authorisation. Private individuals who only buy or hold bitcoin don't. You can check this in the register of the EU supervisor ESMA.", "k23": "📤 Your own wallet", "k24": "Withdrawing is allowed. From <b>€1,000<\/b> on, the exchange may ask whether the wallet really belongs to you (EU transfer of funds rules).", "k25": "Remember this", "k26": "Check the licence", "k27": "Only buy from providers with <b>MiCA authorisation<\/b>, from any EU country. You can check this in the ESMA register.", "k28": "Fees + spread", "k29": "Watch the <b>total cost<\/b>. A hidden spread can be more expensive than the fee.", "k30": "Your own wallet", "k31": "Bitcoin on a platform belong to <b>the platform<\/b> until you withdraw them to your wallet.", "k32": "Test first", "k33": "Before the big withdrawal always do a <b>small test withdrawal<\/b>, and check the address.", "k34": "Test yourself: 3 questions", "k35": "Read again:", "k36": "Wallet Check", "k37": "(which wallet suits you)", "k38": "Sources", "k39": "BaFin: MiCAR", "k40": "ESMA: MiCA and register", "k41": "EU Transfer of Funds Regulation 2023/1113", "k42": "mempool.space (price)", "k43": "Entertainment and learning, not investment advice.", "k44@aria-label": "Related", "k45@aria-label": "Next", "_title": "First Purchase · Bitcoin Voyage", "_desc": "Learning world: buying bitcoin for the first time. Compare types of providers, spot hidden fees and withdraw safely to your own wallet."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    ERSTER KAUF – Lernwelt von Bitcoin Voyage

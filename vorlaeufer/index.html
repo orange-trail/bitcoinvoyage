@@ -15,23 +15,23 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Die Vorläufer": nur seitenspezifische Teile, der Rest kommt aus lern.css */
 .pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
-.pc{text-align:left;font:14px/1.45 var(--f-body);color:var(--ink);padding:12px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer}
-.pc .y{font:800 12px var(--f-num);color:var(--gold)} .pc b{display:block;font-size:16px;margin:2px 0} .pc small{display:block;color:var(--muted);font-size:12px}
+.pc{text-align:left;font:16px/1.45 var(--f-body);color:var(--ink);padding:12px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer}
+.pc .y{font:800 13px var(--f-num);color:var(--gold)} .pc b{display:block;font-size:16px;margin:2px 0} .pc small{display:block;color:var(--muted);font-size:13px}
 .pc .d{display:none;margin-top:8px} .pc .d span{display:block;margin-top:4px;color:var(--muted)} .pc .d strong{color:var(--ink)}
-.pc .h{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.pc .h{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .pc[aria-expanded="true"]{border-color:var(--gold);background:rgba(247,147,26,.1)} .pc[aria-expanded="true"] .d{display:block} .pc[aria-expanded="true"] .h{display:none}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
-.slot{min-height:64px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:6px;font-size:12px;color:var(--muted);line-height:1.3}
-.slot.on{border-style:solid;border-color:var(--bull);background:rgba(52,217,130,.1);color:var(--ink);animation:pop .35s} .slot.on b{display:block;font-size:13px} .slot.on small{color:var(--muted)}
+.slot{min-height:64px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:6px;font-size:13px;color:var(--muted);line-height:1.3}
+.slot.on{border-style:solid;border-color:var(--bull);background:rgba(52,217,130,.1);color:var(--ink);animation:pop .35s} .slot.on b{display:block;font-size:14px} .slot.on small{color:var(--muted)}
 .slot.sat{border-color:var(--gold);background:rgba(247,147,26,.15)}
 .pieces{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pz{font:700 14px var(--f-body);padding:9px 13px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer}
+.pz{font:700 16px var(--f-body);padding:9px 13px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer}
 .pz.used{opacity:.35;pointer-events:none} .pz.no{border-color:var(--bear);animation:shake .4s}
-.fb{margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;background:rgba(255,255,255,.04);border:1px solid var(--line)} .fb.ok{border-color:var(--bull)} .fb.no{border-color:var(--bear)} .fb.gold{border-color:var(--gold);background:rgba(247,147,26,.1)}
+.fb{margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:16px;line-height:1.45;background:rgba(255,255,255,.04);border:1px solid var(--line)} .fb.ok{border-color:var(--bull)} .fb.no{border-color:var(--bear)} .fb.gold{border-color:var(--gold);background:rgba(247,147,26,.1)}
  .note b{color:var(--ink)} .note a{color:var(--gold)}
 @media (max-width:420px){ .slots{grid-template-columns:1fr 1fr} }
 </style>
@@ -76,7 +76,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "The <span class=\"btc\">Precursors<\/span>", "k4": "Bitcoin didn't come out of nowhere in 2008. Since the 80s researchers had tried to build digital money. Each attempt solved part of the problem, and each failed on something else. Satoshi <b>put the pieces together<\/b> and added the last missing one.", "k5": "1 · The attempts before Bitcoin", "k6": "Tap a card: what did the idea bring, and where did it get stuck?", "k7": "2 · Puzzle: build Bitcoin", "k8": "Bitcoin needs <b>six building blocks<\/b>. Five already existed. Tap the right ones, but careful: two pieces would have broken Bitcoin.", "k9": "Remember this", "k10": "Decades of groundwork", "k11": "Signatures, proof of work, timestamp chains: the building blocks existed <b>before<\/b> Bitcoin.", "k12": "The boss problem", "k13": "Early attempts needed a <b>company or a server<\/b>. If it disappeared, the money was gone.", "k14": "Satoshi's contribution", "k15": "The <b>chain with the most work<\/b> counts. That's how everyone agrees without a boss on who paid first.", "k16": "Cited in the whitepaper", "k17": "b-money, Hashcash and the timestamp chain are in Satoshi's <b>list of references<\/b>.", "k18": "Test yourself: 3 questions", "k19": "Sources", "k20": "Bitcoin whitepaper, references", "k21": "Adam Back: Hashcash", "k22": "Wei Dai: b-money", "k23": "Nick Szabo: Bit Gold", "k24": "Hal Finney: RPOW", "k25": "Entertainment and learning, not investment advice.", "k26@aria-label": "Next", "_title": "The Forerunners · Bitcoin Voyage", "_desc": "Pro deep dive: DigiCash, Hashcash, b-money, Bit Gold and RPOW. Why digital money failed before Bitcoin and which puzzle piece Satoshi added."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    DIE VORLÄUFER – Lernwelt von Bitcoin Voyage

@@ -15,38 +15,38 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Lightning unter der Haube": nur seitenspezifische Teile, der Rest kommt aus lern.css */
 .rt2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
-.rt2 button{font:800 13px var(--f-body);padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;line-height:1.25}
-.rt2 button small{display:block;font-weight:600;font-size:11px} .rt2 button[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:rgba(247,147,26,.14)} .rt2 button.won{color:var(--bull)} .rt2 button.won::after{content:" ✓"}
-.task{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.rt2 button{font:800 14px var(--f-body);padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;line-height:1.25}
+.rt2 button small{display:block;font-weight:600;font-size:13px} .rt2 button[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:rgba(247,147,26,.14)} .rt2 button.won{color:var(--bull)} .rt2 button.won::after{content:" ✓"}
+.task{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:16px;line-height:1.5}
 .map{position:relative;margin-top:12px;border-radius:16px;border:2px solid var(--line);background:radial-gradient(circle at 50% 40%,#1d2460,#11163a)}
 .map svg{display:block;width:100%;height:auto}
 .map line{stroke:#3a4170;stroke-width:4;stroke-linecap:round;transition:stroke .3s}
 .map line.on{stroke:var(--gold);stroke-width:6} .map line.bad{stroke:#ff5c73;stroke-width:6;stroke-dasharray:8 6} .map line.ok{stroke:#34d982;stroke-width:6}
 .map g.n{cursor:pointer} .map g.n circle{fill:#232a6a;stroke:#0d1230;stroke-width:3;transition:fill .2s}
 .map g.n.on circle{fill:#f7931a} .map g.n.next circle{stroke:var(--gold);stroke-dasharray:4 3} .map g.n.end circle{fill:#2b5a4a}
-.map g.n text{font:800 11px var(--f-body);fill:#eef0ff;text-anchor:middle;pointer-events:none} .map g.n text.e{font-size:18px}
+.map g.n text{font:800 13px var(--f-body);fill:#eef0ff;text-anchor:middle;pointer-events:none} .map g.n text.e{font-size:18px}
 .map .bolt{font-size:16px;transition:transform .45s ease-in-out}
 .hops{display:grid;gap:6px;margin-top:10px}
-.hop{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14px}
-.hop b{font:800 13px var(--f-num);white-space:nowrap} .hop.bad{border-color:var(--bear);background:rgba(255,92,115,.1)} .hop.good{border-color:var(--bull)}
-.hop small{display:block;color:var(--muted);font-size:12px}
-.sum{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)} .sum b{color:var(--ink);font-family:var(--f-num)}
+.hop{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:16px}
+.hop b{font:800 14px var(--f-num);white-space:nowrap} .hop.bad{border-color:var(--bear);background:rgba(255,92,115,.1)} .hop.good{border-color:var(--bull)}
+.hop small{display:block;color:var(--muted);font-size:13px}
+.sum{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:16px;color:var(--muted)} .sum b{color:var(--ink);font-family:var(--f-num)}
 .acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:16px;line-height:1.5}
 .res strong{display:block;font-size:17px;margin-bottom:2px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)} .res.warn{border-color:var(--gold)} .res.warn strong{color:var(--gold)}
 .res .acts2{margin-top:10px}
 .lx{margin-top:12px;padding:12px;border-radius:14px;background:rgba(0,0,0,.2)}
 .lx-n{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;transition:background .3s} .lx-n.hl{background:rgba(247,147,26,.14)}
-.lx-n .e{font-size:24px;width:34px;text-align:center} .lx-n b{flex:1;font-size:15px} .lx-n .earn{font:800 12px var(--f-num);color:var(--bull)}
+.lx-n .e{font-size:24px;width:34px;text-align:center} .lx-n b{flex:1;font-size:16px} .lx-n .earn{font:800 13px var(--f-num);color:var(--bull)}
 .lx-n .key{font-size:20px;min-width:28px;text-align:right}
-.lx-c{margin-left:24px;border-left:3px dashed #3a4170;padding:7px 0 7px 18px;font:700 13px/1.35 var(--f-num);color:var(--muted);min-height:20px;transition:color .3s,border-color .3s}
+.lx-c{margin-left:24px;border-left:3px dashed #3a4170;padding:7px 0 7px 18px;font:700 14px/1.35 var(--f-num);color:var(--muted);min-height:20px;transition:color .3s,border-color .3s}
 .lx-c.lxr{border-left:3px dashed var(--gold);color:var(--gold)} .lx-c.paid{border-left:3px solid var(--bull);color:#7ff0b4} .lx-c.back{border-left-color:#7fc8ff;color:#9ad4ff} .lx-c.now{animation:pop .35s}
-.lstep{margin:10px 0 0;font-size:15px;line-height:1.55;min-height:6.2em}
-.cheat{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--bear);background:rgba(255,92,115,.08);font-size:14px;line-height:1.55}
+.lstep{margin:10px 0 0;font-size:16px;line-height:1.55;min-height:6.2em}
+.cheat{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--bear);background:rgba(255,92,115,.08);font-size:16px;line-height:1.55}
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=14"><\/script>')}}catch(e){}</script>
 </head>
@@ -105,7 +105,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "Lightning under the <span class=\"btc\">hood<\/span>", "k4": "You don't have a channel with everyone. Still, you can pay anyone: the payment <b>hops via others<\/b> until it arrives. But only if there's enough money on the right side in every channel along the way. Find the route yourself.", "k5": "1 · Find the route", "k6": "Fees along the way", "k7": "0 sat", "k8": "⚡ Send", "k9": "↩ Step back", "k10": "2 · Why nobody along the way can steal", "k11": "◀ Back", "k12": "Next ▶", "k13": "😈 Cheat test", "k14": "3 · Good to know", "k15": "🧅 Onion principle", "k16": "Every stop only knows its <b>predecessor and successor<\/b>. Nobody along the way sees who's paying whom.", "k17": "📥 Receiving needs room", "k18": "To receive money, there must be room on <b>your<\/b> side of the channel. New wallets usually handle this automatically.", "k19": "👀 Guards against cheaters", "k20": "If someone tries to submit an old channel state, the other side can punish them. But for that it must be watchful, or a watch service (watchtower) watches for it.", "k21": "💸 Opening and closing cost", "k22": "Opening and closing a channel are normal blockchain payments with normal fees. In between, payments are usually very cheap, as long as there is a route with enough liquidity. If a channel is closed unilaterally, paying out can take days.", "k23": "Remember this", "k24": "Payments hop", "k25": "Lightning finds a <b>route via other channels<\/b>. Every stop earns a few sats in fees.", "k26": "Money must be on the right side", "k27": "A channel can only forward as much as is on the <b>sending side<\/b>.", "k28": "All or nothing", "k29": "Thanks to lock and secret, the payment either <b>arrives completely<\/b> or not at all. Nobody can keep it along the way.", "k30": "Your wallet searches for you", "k31": "In everyday life your wallet does all this automatically, in fractions of a second.", "k32": "Test yourself: 3 questions", "k33": "Sources", "k34": "Simplified model with fixed fees per stop; real nodes also charge a small percentage. <a href=\"https://lightning.network/lightning-network-paper.pdf\">Lightning Network paper (Poon &amp; Dryja)<\/a> · <a href=\"https://bitcoinops.org/en/topics/htlc/\">Bitcoin Optech: HTLC<\/a> · <a href=\"https://bitcoinops.org/en/topics/watchtowers/\">Bitcoin Optech: Watchtowers<\/a>", "k35": "Entertainment and learning, not investment advice.", "k36@aria-label": "Tasks", "k37@aria-label": "Next", "_title": "Lightning Under the Hood · Bitcoin Voyage", "_desc": "Pro deep dive: find your own route through the Lightning network, see why channels run dry, and why nobody along the way can steal your money.", "k9001@aria-label": "Lightning network with six stations"}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    LIGHTNING UNTER DER HAUBE – Lernwelt von Bitcoin Voyage

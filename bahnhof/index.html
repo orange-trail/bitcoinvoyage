@@ -13,38 +13,38 @@
 <meta property="og:description" content="So kommt deine Bitcoin-Überweisung in einen Block. Der Mempool als Bahnhof zum Ausprobieren.">
 <meta property="og:image" content="https://bitcoinvoyage.de/og/bahnhof.jpg">
 <meta property="og:url" content="https://bitcoinvoyage.de/bahnhof/">
-<link rel="stylesheet" href="../lern.css?v=108">
+<link rel="stylesheet" href="../lern.css?v=111">
 <style>
 /* Lernwelt "Mempool-Bahnhof": gleiche Farben und Schriften wie das Spiel. Nur Systemschriften, keine Cookies. */
 .card > .mode{margin-bottom:8px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .nh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;font-size:19px}
 .stat{display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}   /* Werte stehen bündig, auch wenn eine Beschriftung umbricht */
-.stat small{display:block;font-size:12px;line-height:1.3;color:var(--muted)}
-.stat b{display:block;margin-top:3px;font:800 clamp(19px,5.2vw,24px) var(--f-display);white-space:nowrap;font-variant-numeric:tabular-nums} .stat b small{display:inline;font:600 12px var(--f-body);color:var(--muted);margin-left:3px}
+.stat small{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
+.stat b{display:block;margin-top:3px;font:800 clamp(19px,5.2vw,24px) var(--f-display);white-space:nowrap;font-variant-numeric:tabular-nums} .stat b small{display:inline;font:600 13px var(--f-body);color:var(--muted);margin-left:3px}
 .stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0a0e26}
 canvas{display:block;width:100%;height:clamp(300px,52vw,430px)} @media (max-width:560px){canvas{height:265px}}
-.news{margin:0;font-size:15px;min-height:1.5em}
+.news{margin:0;font-size:16px;min-height:1.5em}
 .news b{font-family:var(--f-display);font-weight:900}
 .you{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
 .you h2,.how h2{margin:0 0 6px}
-.you p{margin:0;color:var(--muted);font-size:14px}
+.you p{margin:0;color:var(--muted);font-size:16px}
 .ctrl{display:flex;flex-direction:column;gap:10px}
 .cfRow{display:flex;align-items:center;gap:12px;margin-top:10px} .cfRow input{flex:1} .cfRow b{font:900 22px var(--f-num);min-width:2ch;text-align:right}
 .cfBlocks{--cl:clamp(8px,2.6vw,16px);--cs:min(56px,calc((100% - 5 * var(--cl)) / 6));display:flex;align-items:flex-start;margin-top:12px;min-height:76px}
 .cfc{display:flex;flex-direction:column;align-items:center;gap:4px;width:var(--cs);flex:none}
 .cfc svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4));animation:cfDrop .55s cubic-bezier(.3,1.45,.5,1) both}
-.cfc small{font:800 11px var(--f-num);color:var(--muted);white-space:nowrap} .cfc.me small{color:var(--bull)}
+.cfc small{font:800 13px var(--f-num);color:var(--muted);white-space:nowrap} .cfc.me small{color:var(--bull)}
 .cfc.wait svg{animation:cfWait 1.6s ease-in-out infinite;filter:none}
 .cfl{width:var(--cl);flex:none;margin-top:calc(var(--cs) * .42);height:8px;border-radius:5px;border:2.5px solid #f7931a;box-shadow:0 0 0 2px #0d1230;transform-origin:0 50%;animation:cfLink .3s .2s both}
 @keyframes cfDrop{from{transform:translateY(-40px) rotate(-10deg);opacity:0}}
 @keyframes cfLink{from{transform:scaleX(0)}}
 @keyframes cfWait{50%{opacity:.45;transform:translateY(-3px)}}
-.cfT{margin:8px 0 0;font-size:15px;line-height:1.5}
-.feeRow{display:flex;align-items:flex-start;gap:12px} .zsel{flex:1;min-width:0} .zsel input{width:100%} .zt{display:flex;justify-content:space-between;margin-top:4px;font:800 13px var(--f-display);color:var(--ink)} .zt span{text-align:center;width:4.6em} .zt span:first-child{text-align:left} .zt span:last-child{text-align:right} .zt small{display:block;font:500 11px var(--f-body);color:var(--muted)}
+.cfT{margin:8px 0 0;font-size:16px;line-height:1.5}
+.feeRow{display:flex;align-items:flex-start;gap:12px} .zsel{flex:1;min-width:0} .zsel input{width:100%} .zt{display:flex;justify-content:space-between;margin-top:4px;font:800 14px var(--f-display);color:var(--ink)} .zt span{text-align:center;width:4.6em} .zt span:first-child{text-align:left} .zt span:last-child{text-align:right} .zt small{display:block;font:500 13px var(--f-body);color:var(--muted)}
 .feeVal{font:600 20px var(--f-num);min-width:7.5ch;text-align:right}
-.feeVal small{font-size:12px;color:var(--muted)}
-.out{font-size:14px;line-height:1.45}
+.feeVal small{font-size:13px;color:var(--muted)}
+.out{font-size:16px;line-height:1.45}
 .out b{color:var(--ink)}
 .out .z1{color:var(--bull)} .out .z2{color:var(--gold)} .out .z3{color:var(--bear)}
 .conf{display:flex;gap:6px;margin-top:8px}
@@ -52,9 +52,9 @@ canvas{display:block;width:100%;height:clamp(300px,52vw,430px)} @media (max-widt
 .conf i.on{background:var(--bull)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
 .step{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px}
-.step > b{display:block;font:900 14px var(--f-display);margin-bottom:4px;color:var(--gold)}
+.step > b{display:block;font:900 16px var(--f-display);margin-bottom:4px;color:var(--gold)}
 .step span b{color:var(--ink)}
-.step span{font-size:14px;color:var(--muted)}
+.step span{font-size:16px;color:var(--muted)}
 @media (max-width:760px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} .you{grid-template-columns:minmax(0,1fr)} .steps{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:420px){ .steps{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ .mode.live::before{animation:none} }
@@ -82,7 +82,7 @@ canvas{display:block;width:100%;height:clamp(300px,52vw,430px)} @media (max-widt
     </div>
   </section>
 
-  <p data-i="k10" class="muted" style="margin:0 0 8px;font-size:14px">🎮 <b>Spiel-Bahnhof</b> (Beispiel mit viel Andrang, damit du jeden Platz ausprobieren kannst):</p>
+  <p data-i="k10" class="muted" style="margin:0 0 8px;font-size:16px">🎮 <b>Spiel-Bahnhof</b> (Beispiel mit viel Andrang, damit du jeden Platz ausprobieren kannst):</p>
   <section class="stage"><canvas data-i="k39" id="cv" role="img" aria-label="Bahnhof: Fahrgäste (Transaktionen) warten auf Züge (Blöcke). Vorne die mit der höchsten Gebühr."></canvas></section>
   <section data-i="k40" class="card you" aria-label="Deine Übungs-Überweisung" style="margin-top:10px">
     <div>
@@ -110,7 +110,7 @@ canvas{display:block;width:100%;height:clamp(300px,52vw,430px)} @media (max-widt
 
   <section class="card" aria-labelledby="hCs">
     <h2 data-i="k29" id="hCs" style="margin:0 0 6px;font:900 18px var(--f-display)">Wann ist meine Zahlung sicher?</h2>
-    <p data-i="k30" class="muted" style="margin:0;font-size:14px">Ist deine Zahlung in einem Block, hat sie <b>1 Bestätigung</b>. Jeder weitere Block obendrauf ist eine weitere. Schieb den Regler und sieh, wie sicher sie wird.</p>
+    <p data-i="k30" class="muted" style="margin:0;font-size:16px">Ist deine Zahlung in einem Block, hat sie <b>1 Bestätigung</b>. Jeder weitere Block obendrauf ist eine weitere. Schieb den Regler und sieh, wie sicher sie wird.</p>
     <div class="cfRow"><input data-i="k44" id="cf" type="range" min="0" max="6" value="0" aria-label="Bestätigungen"><b id="cfV" class="num">0</b></div>
     <div class="cfBlocks" id="cfB"></div>
     <p class="cfT" data-hold id="cfT"></p>
@@ -136,7 +136,7 @@ canvas{display:block;width:100%;height:clamp(300px,52vw,430px)} @media (max-widt
 
 <details class="foot"><summary data-i="k37">Quellen</summary><p data-i="k38">Warteraum, Gebühren und Blöcke als realistische Beispielwerte (echte Werte z. B. auf <a href="https://mempool.space">mempool.space</a>); <a href="https://en.bitcoin.it/wiki/Transaction_fees">Bitcoin Wiki: Transaction fees</a>. Das Spiel ist eine Simulation mit vereinfachten Zahlen.</p></details>
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "Mempool <span class=\"btc\">Station<\/span>", "k4": "This is how a bitcoin transfer gets into a block: every transaction is a passenger, every block a train. Whoever pays a higher fee gets to board first.", "k5": "📡 The Bitcoin network <span class=\"mode\" id=\"mode\">…<\/span>", "k6": "Waiting payments", "k7": "Cheapest fee", "k8": "One block every", "k9": "Next block", "k10": "🎮 <b>Game station<\/b> (example with lots of crowding, so you can try every spot):", "k11": "🎫 Your practice transfer", "k12": "Choose a fee, send off the passenger. <b>No real bitcoin<\/b> is moved.", "k13": "Train 1<small>~10 min<\/small>", "k14": "Train 2<small>~20 min<\/small>", "k15": "Train 3<small>~30 min<\/small>", "k16": "Send off passenger", "k17": "⛏️ Block found", "k18": "The station is opening …", "k19": "How it works", "k20": "1 · Send", "k21": "Your transfer first lands in the <b>mempool<\/b>, the waiting hall of all unconfirmed transactions.", "k22": "2 · Offer a fee", "k23": "Miners take the ones with the highest fee per space (<b>sat/vB<\/b>) first. A block has only limited space.", "k24": "3 · The train departs", "k25": "On average a miner finds a block every <b>10 minutes<\/b>. It's random: sometimes 1 minute, sometimes 40.", "k26": "4 · Confirmed", "k27": "Every further block on top is a <b>confirmation<\/b>. After 6 a payment is considered safe, a common rule of thumb.", "k28": "Test yourself: 3 questions", "k29": "When is my payment safe?", "k30": "Once your payment is in a block, it has <b>1 confirmation<\/b>. Every further block on top adds another. Move the slider and see how safe it gets.", "k31": "Go deeper:", "k32": "Build your block", "k33": "(you're the miner: which payments do you pack in?)", "k34": "Realistic example values. Entertainment and learning, not investment advice.", "k35": "Privacy", "k36": "No cookies, no ad networks. All values are fixed sample values; no price or blockchain services are queried. The site is hosted on GitHub Pages (GitHub Inc.).", "k37": "Sources", "k38": "Waiting room, fees and blocks as realistic example values (real values e.g. on <a href=\"https://mempool.space\">mempool.space<\/a>); <a href=\"https://en.bitcoin.it/wiki/Transaction_fees\">Bitcoin Wiki: Transaction fees<\/a>. The game is a simulation with simplified numbers.", "k39@aria-label": "Station: passengers (transactions) wait for trains (blocks). In front, those with the highest fee.", "k40@aria-label": "Your practice transfer", "k41@aria-label": "Which train do you want to take?", "k42@aria-label": "Confirmations", "k43@aria-label": "How it works", "k44@aria-label": "Confirmations", "k45@aria-label": "Related", "k46@aria-label": "Next", "_title": "Mempool Station · Bitcoin Voyage", "_desc": "Learning world: how your bitcoin transfer gets into a block. The mempool as a train station to try out.", "k47": "What you should remember", "k48": "Mempool", "k49": "The <b>waiting room<\/b>: all payments wait here until a miner packs them into a block.", "k50": "The fee decides", "k51": "Whoever pays more per space gets into a block <b>faster<\/b>. When it is quiet, a small fee is enough.", "k52": "Confirmations", "k53": "Every new block makes the payment safer. For large amounts, wait for about <b>6 confirmations<\/b>."}</script>
-<script src="../lern.js?v=185"></script>
+<script src="../lern.js?v=187"></script>
 <script>
 /* =====================================================================
    MEMPOOL-BAHNHOF – Lernwelt von Bitcoin Voyage
@@ -440,7 +440,7 @@ const easeOut = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
 // ---------- Werte oben ----------
 function renderStats(){
   if (!Lern.DATA){   // ohne eigene Node: typische Werte (Stand Nov. 2026) statt Live-Zahlen
-    $("sWait").innerHTML = Lern.t("30–60<small>Tsd.</small>", "30–60<small>thousand</small>"); $("sMin").innerHTML = "1–5<small>sat/vB</small>";
+    $("sWait").innerHTML = Lern.t("30–60<small>Tsd.</small>", "30–60<small>k</small>"); $("sMin").innerHTML = "1–5<small>sat/vB</small>";
     $("sAgo").innerHTML = Lern.t("~10<small>Min.</small>", "~10<small>min</small>"); $("sNext").textContent = "~" + fmt(Math.round(Lern.height()/100)*100); $("sNext").previousElementSibling.textContent = Lern.t("Blockhöhe", "Block height");   // geschätzt: auf 100 gerundet
     $("mode").className = "mode demo"; $("mode").textContent = Lern.t("Typischer Tag", "Typical day"); return; }
   $("lAgo").textContent = Lern.t("Letzter Block vor", "Last block");
