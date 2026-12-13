@@ -644,14 +644,25 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 #bq .fog b{position:absolute;width:70%;height:90%;border-radius:50%;background:radial-gradient(closest-side,rgba(225,232,255,.95),rgba(190,200,240,.75) 55%,transparent);filter:blur(6px);animation:fogD 7s ease-in-out forwards}
 #bq .fog b:nth-child(1){left:-20%;top:-10%}#bq .fog b:nth-child(2){left:30%;top:20%;animation-delay:.15s}#bq .fog b:nth-child(3){left:-5%;top:45%;animation-delay:.3s}#bq .fog b:nth-child(4){left:45%;top:-20%;animation-delay:.45s}
 @keyframes fogD{0%{opacity:0;transform:translateX(-40%) scale(.8)}22%{opacity:1}72%{opacity:1;transform:translateX(5%) scale(1.1)}100%{opacity:0;transform:translateX(45%) scale(1.2)}}
-.opts .tnt{position:absolute;inset:-6px -8px;z-index:3;display:block;animation:tntA 6s cubic-bezier(.3,1.1,.5,1) forwards}
-.opts .tnt svg{width:100%;height:100%;display:block;animation:tntW .7s ease-in-out 1.1s 6 alternate}
-@keyframes tntA{0%{transform:translateX(105%)}18%{transform:translateX(0)}84%{transform:translateX(0)}100%{transform:translateX(110%)}}
-@keyframes tntW{to{transform:translateY(3px) scaleY(1.06)}}
 #bq .tm{position:relative;overflow:visible}
 #bq .tm .sfin{position:absolute;top:-32px;left:-34px;font-size:34px;line-height:1;animation:finS 1.5s ease-in forwards}
 @keyframes finS{to{left:calc(100% - 26px)}}
 #bq .tm.bit{animation:bitS .45s}
 #bq .tm.bit i{background:#ff3d71!important}
 @keyframes bitS{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
-@media (prefers-reduced-motion:reduce){.opts button.lure,.arena .fomo,#bq .ink,#bq .fog b,.opts .tnt,.opts .tnt svg,#bq .tm .sfin{animation:none}#bq .ink,#bq .fog{display:none}}
+@media (prefers-reduced-motion:reduce){.opts button.lure,.arena .fomo,#bq .ink,#bq .fog b,.ba-sw0,.ba-sw1,.ba-sw2,.ba-sw3,.opts .nibo b,#bq .tm .sfin{animation:none}#bq .ink,#bq .fog{display:none}}
+
+/* Boss 3: Piranha-Bande wuselt, Special: Knabbern an einer Antwort */
+.ba-sw0{animation:pirW 1.4s ease-in-out infinite}
+.ba-sw1{animation:pirS 1.1s ease-in-out infinite}
+.ba-sw2{animation:pirS 1.3s ease-in-out .3s infinite}
+.ba-sw3{animation:pirS 1s ease-in-out .6s infinite}
+@keyframes pirW{50%{transform:translate(-2px,1px) rotate(-3deg)}}
+@keyframes pirS{50%{transform:translate(-3px,-2px) rotate(4deg)}}
+.opts button.nib{color:transparent!important;text-shadow:0 0 7px rgba(230,236,255,.85);transition:color .4s,text-shadow .4s}
+.opts .nibo{position:absolute;inset:0;z-index:3;display:block;pointer-events:none;border-radius:inherit;overflow:hidden}
+.opts .nibo svg{position:absolute;inset:0;width:100%;height:100%;animation:nibIn .5s steps(4,end)}
+.opts .nibo b{position:absolute;top:50%;font-size:22px;line-height:1;color:#fff!important;text-shadow:none;font-weight:400;animation:nibF 2.6s ease-in-out infinite alternate}
+.opts .nibo b:nth-of-type(1){left:6%;transform:scaleX(-1)} .opts .nibo b:nth-of-type(2){left:72%;animation-delay:.6s}
+@keyframes nibIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes nibF{from{margin-top:-14px;margin-left:0}to{margin-top:-8px;margin-left:12px}}

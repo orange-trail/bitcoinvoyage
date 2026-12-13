@@ -142,7 +142,7 @@ window.BV_EN = {
       ["Where does gold have an advantage over Bitcoin?", ["It has been proven for thousands of years", "It is easier to send", "It is more divisible"], "Bitcoin has only existed since 2009."],
       ["Why does Bitcoin have a price at all?", ["Because people want it and the supply is fixed", "Because a bank sets it", "Because it is pegged to gold"], "Supply and demand: supply is fixed, so demand moves the price."],
       ["When was the first bitcoin block created?", ["In January 2009", "In 2017", "In 1999"], "On 3 January 2009 Satoshi Nakamoto started the network with the genesis block."]]],
-    ["The 51 % Octopus", "I have the most computing power. I'll change the rules!", [
+    ["The 51 % Piranha Gang", "We are more than half. We decide what counts!", [
       ["What is a hash?", ["A digital fingerprint of data", "A password", "An address"], "One character different, and the hash is completely different."],
       ["Someone changes an old block. What happens?", ["Its hash changes, the chain no longer fits", "Nobody notices", "The block is deleted"], "Every block contains the hash of the previous one."],
       ["Can a majority of miners create more than 21 million bitcoin?", ["No, nodes reject such blocks", "Yes, from 51 %", "Yes, from 90 %"], "Nodes don't vote, they check the rules."],
@@ -321,7 +321,7 @@ window.BV_EN = {
 "Boss besiegt! Planki ist begeistert! 🎉": "Boss defeated! Planki is thrilled! 🎉",
 "Buuuh … ich löse mich auf!": "Booo … I'm dissolving!",
 "Blubb … in meiner eigenen Tinte!": "Blub … in my own ink!",
-"Ich versinke … glub, glub!": "I'm sinking … glub, glub!",
+"Unser Schwarm … schwimmt davon!": "Our swarm … swims away!",
 "Buuuh … mein Segel reißt!": "Booo … my sail is tearing!",
 "Byzantinische Generäle": "Byzantine generals",
 "Bärenmarkt": "Bear market",
