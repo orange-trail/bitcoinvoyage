@@ -507,7 +507,7 @@ const Lern = (() => {
       ["Was misst Stock-to-Flow?", ["Bestand geteilt durch neue Menge pro Jahr", "Den Preis pro Gramm", "Die Zahl der Wallets"], "Je höher, desto knapper."],
       ["Wo hat Gold einen Vorteil gegenüber Bitcoin?", ["Es ist seit Jahrtausenden bewährt", "Es ist leichter zu verschicken", "Es ist besser teilbar"], "Bitcoin gibt es erst seit 2009."],
       ["Warum hat Bitcoin überhaupt einen Preis?", ["Weil Menschen ihn wollen und die Menge fest ist", "Weil eine Bank ihn festlegt", "Weil er an Gold gekoppelt ist"], "Angebot und Nachfrage: Das Angebot ist fest, also bewegt die Nachfrage den Preis."]]],
-    ["kraken", "Der 51-%-Kraken", "Ich habe die meiste Rechenleistung. Ich ändere die Regeln!", [
+    ["kraken", "Der 51-%-Oktopus", "Ich habe die meiste Rechenleistung. Ich ändere die Regeln!", [
       ["Was ist ein Hash?", ["Ein digitaler Fingerabdruck von Daten", "Ein Passwort", "Eine Adresse"], "Ein Zeichen anders, und der Hash ist ein völlig anderer."],
       ["Jemand ändert einen alten Block. Was passiert?", ["Sein Hash ändert sich, die Kette passt nicht mehr", "Niemand merkt es", "Der Block wird gelöscht"], "Jeder Block enthält den Hash des vorherigen."],
       ["Kann eine Miner-Mehrheit mehr als 21 Mio. Bitcoin erzeugen?", ["Nein, die Nodes lehnen solche Blöcke ab", "Ja, ab 51 %", "Ja, ab 90 %"], "Nodes stimmen nicht ab, sie prüfen die Regeln."],
@@ -628,12 +628,23 @@ const Lern = (() => {
       const bar = box.querySelector(".tm");
       timer = setInterval(() => { tl -= .1; bar.firstChild.style.width = Math.max(0, tl/TIME*100) + "%"; bar.classList.toggle("low", tl < TIME*.3); if (tl <= 0) answer(-1); }, 100);
       box.querySelector(".opts").onclick = e => { const b = e.target.closest("button"); if (b) answer(+b.dataset.n); };
+      // Phil, der Anglerfisch: eine FALSCHE Antwort leuchtet verlockend (Lektion: was glänzt, ist oft der Köder)
+      if (img === "angler" && !fin){ const w = [...box.querySelectorAll(".opts button")].filter(b => +b.dataset.n !== 0); const l = w[Math.floor(Math.random()*w.length)]; if (l){ l.classList.add("lure"); l.insertAdjacentHTML("afterbegin", '<i class="lur" aria-hidden="true">✨</i>'); } }
+      // FOMO-Sirene: ein blinkender „KAUF JETZT!“-Knopf lockt; wer drückt, verliert ein Herz (Lektion: nicht vom Hype treiben lassen)
+      A.querySelectorAll(".fomo").forEach(x => x.remove());
+      if (img === "siren" && !fin) setTimeout(() => { if (gone || lock) return; const f = document.createElement("button"); f.type = "button"; f.className = "fomo";
+        f.style.left = (4 + Math.random()*22) + "%"; f.style.top = (14 + Math.random()*36) + "%"; f.textContent = t("🛒 KAUF JETZT!", "🛒 BUY NOW!");
+        f.onclick = () => { if (lock || gone) return; f.remove(); sfx("no"); lives--; combo = 0; re(B, "hit"); re(A, "dmg"); re(im, "laugh"); float(t("FOMO! −1 ❤️", "FOMO! −1 ❤️"), "miss");
+          say2(t("Hihi, die Gier hat dich erwischt!", "Hehe, greed got you!")); hud(); if (lives <= 0){ lock = true; clearInterval(timer); setTimeout(end, 900); } };
+        A.appendChild(f); }, 1200 + Math.random()*1500);
     }
     function answer(n){
       if (lock || gone) return; lock = true; clearInterval(timer);
       const ok = n === 0, [, , why] = order[i], fast = ok && tl > TIME*.7;
       box.querySelectorAll(".opts button").forEach(b => { b.disabled = true; if (+b.dataset.n === 0) b.classList.add("ok"); else if (+b.dataset.n === n) b.classList.add("no"); });
       const w = box.querySelector(".why"); w.hidden = false; w.innerHTML = `<b>${n < 0 ? "⏰ Zeit um!" : ok ? "✅ Treffer!" : "💥 Autsch."}</b> ${why}`;
+      A.querySelectorAll(".fomo").forEach(x => x.remove());
+      if (!ok && n >= 0 && box.querySelector(`.opts button[data-n="${n}"]`)?.classList.contains("lure")){ w.insertAdjacentHTML("afterbegin", `<b>🎣 ${t("Köder geschluckt!", "You took the bait!")}</b> ${t("Was verlockend leuchtet, ist oft die Falle, genau wie bei Phishing. ", "What glows temptingly is often the trap, just like phishing. ")}`); setTimeout(() => float(t("🎣 KÖDER!", "🎣 BAIT!"), "miss"), 300); }
       if (ok && img === "siren"){ const h = Math.min(1, (HP - hp + 1)/HP); setTimeout(() => { im.style.setProperty("--hk", h); if (h <= 1/HP + .01) float("🎣 Da ist ein Haken!", "cmb"); }, 420); }
       if (!ok && img === "siren") setTimeout(() => sfx("sour"), 200);
       if (ok){ const last = fin && i === order.length - 1; hp = last ? Math.max(0, hp - 5) : fin ? Math.max(1, hp - 1) : hp - 1; combo++;

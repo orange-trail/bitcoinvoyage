@@ -625,3 +625,12 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 /* Größere Schrift: lange Wörter in schmalen Kacheln/Knöpfen dürfen umbrechen statt überzulaufen */
 .wrap small,.wrap button,.wrap figcaption,.wrap .card b{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .wrap small,.wrap button,.wrap figcaption{min-width:0}
+
+/* Boss-Spezial: Phils leuchtender Köder und der FOMO-Knopf der Sirene */
+.opts button.lure{border-color:#ffd25a;box-shadow:0 0 0 2px #ffd25a55,0 0 18px #ffd25a88;animation:lureG 1.6s ease-in-out infinite}
+.opts button.lure .lur{font-style:normal;margin-right:6px}
+@keyframes lureG{50%{box-shadow:0 0 0 3px #ffd25a88,0 0 28px #ffd25acc}}
+.arena .fomo{position:absolute;z-index:30;padding:8px 14px;border:3px solid #0d1230;border-radius:12px;background:#ff3d71;color:#fff;font:900 15px var(--f-display);box-shadow:3px 3px 0 #0d1230;cursor:pointer;animation:fomoB .55s steps(2,end) infinite,fomoIn .25s ease-out}
+@keyframes fomoB{50%{background:#ffcf33;color:#0d1230}}
+@keyframes fomoIn{from{transform:scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.opts button.lure,.arena .fomo{animation:none}}
