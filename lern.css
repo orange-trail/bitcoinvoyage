@@ -661,3 +661,17 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 @keyframes pirS{50%{transform:translate(-3px,-2px) rotate(4deg)}}
 .opts button.nib{-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:nibS .18s}
 @keyframes nibS{50%{transform:translateX(-2px)}}
+
+/* Plankis Laune: Blinzeln, Symbol-Bläschen, Bewegungen */
+.pke{transform-box:fill-box;transform-origin:center;animation:pkBlink 4.6s infinite}
+@keyframes pkBlink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.guide .gs{position:relative}
+.guide .gmood{position:absolute;right:-8px;top:-8px;z-index:3;min-width:26px;height:26px;padding:0 5px;display:grid;place-items:center;border:2px solid #0d1230;border-radius:999px;background:#fff;color:#0d1230;font:900 13px var(--f-display);box-shadow:2px 2px 0 #0d1230;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.guide .gmood.on{opacity:1;transform:scale(1)}
+.guide[data-mood="hmm"] .gs{animation:pkTilt .9s ease-in-out 2}
+.guide[data-mood="sleep"] .gs{animation:pkSway 3s ease-in-out infinite;filter:saturate(.7) brightness(.9)}
+.guide[data-mood="wow"] .gs,.guide[data-mood="cool"] .gs{animation:pkPop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pkTilt{25%{transform:rotate(-10deg)}75%{transform:rotate(8deg)}}
+@keyframes pkSway{50%{transform:rotate(-6deg) translateY(2px)}}
+@keyframes pkPop{40%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.pke,.guide .gs{animation:none!important}}
