@@ -568,10 +568,7 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 .evb h2{margin:4px 0 6px;font-size:30px;animation:evin .5s 1.5s both} .evb p{margin:0 0 16px;font-size:17px;color:var(--muted);animation:evin .5s 1.6s both} .evb p b{color:var(--ink)}
 .evb .btn{animation:evin .5s 1.8s both;height:48px;padding:0 26px;font-size:16px}
 @media (prefers-reduced-motion:reduce){.evo1{display:none}.evo2,.evr,.evf,.evb small,.evb h2,.evb p,.evb .btn{animation:none}.evf{display:none}}
-/* ---------- Textmarker-Effekt ---------- */
-.wrap .lead b:not([class]),.wrap .lead b.hlo,.wrap .idea > b:first-child:not([class]),.wrap .idea > b.hlo:first-child{background:linear-gradient(transparent 62%,rgba(247,147,26,.38) 62%) no-repeat 0 0/0% 100%;transition:background-size .9s cubic-bezier(.4,0,.2,1)}
-.wrap .lead b.hlo,.wrap .idea > b.hlo:first-child{background-size:100% 100%}
-@media (prefers-reduced-motion:reduce){.wrap .lead b,.wrap .idea > b:first-child{transition:none}}
+.wrap .lead b{color:var(--ink)}
 
 .ldb .can{margin:10px 0 2px;text-align:left}.ldb .can small{display:block;text-align:center;font:900 13px var(--f-body);color:#7cc4ff;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 .ldb .can ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}

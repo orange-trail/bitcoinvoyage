@@ -1030,9 +1030,6 @@ const Lern = (() => {
   addEventListener("DOMContentLoaded", () => { const w = document.querySelector(".wrap"); if (!w || document.querySelector(".skip")) return;
     if (!w.id) w.id = "inhalt"; w.setAttribute("role", "main"); w.tabIndex = -1;
     const k = document.createElement("a"); k.className = "skip"; k.href = "#" + w.id; k.textContent = t("Zum Inhalt springen", "Skip to content"); document.body.prepend(k); });
-  // Wichtige Begriffe in Einleitungen und Merk-Kästen werden beim Hereinscrollen wie mit Textmarker angestrichen
-  addEventListener("DOMContentLoaded", () => { const m = document.querySelectorAll(".wrap .lead b:not([class]), .wrap .idea > b:first-child:not([class])"); if (!m.length || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("hlo"); io.unobserve(x.target); } }), {threshold: 1}); m.forEach(x => io.observe(x)); });
   // Level-Anzeige im Kopf jeder Seite
   function badge(){
     const L = level(count(load())), el = document.querySelector(".lvl") || document.createElement("a");
