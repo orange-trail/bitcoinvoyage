@@ -675,3 +675,9 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 @keyframes pkSway{50%{transform:rotate(-6deg) translateY(2px)}}
 @keyframes pkPop{40%{transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.pke,.guide .gs{animation:none!important}}
+
+/* Einstellungen im ☰-Menü */
+.tmenu .tms{display:flex;flex-direction:column;gap:6px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.tmenu .tms small{font:800 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 6px}
+.tmenu .tms .back{font-size:14px;height:40px;cursor:pointer}
+.sfoot .fset{display:none}
