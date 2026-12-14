@@ -446,6 +446,9 @@ const Lern = (() => {
   function idle(){ clearTimeout(idleT); if (document.querySelector(".guide")?.dataset.mood === "sleep") mood("");
     idleT = setTimeout(() => { if (!document.querySelector(".boss, .lvdone, .intro, .film")) mood("sleep", 0); }, 60000); }
   ["pointerdown", "keydown", "scroll"].forEach(ev => addEventListener(ev, idle, {passive: true}));
+  // Planki staunt einmal pro Seite, wenn der Merk-Kasten („Das solltest du dir merken“) ins Bild kommt
+  addEventListener("DOMContentLoaded", () => { const lr = document.querySelector(".learn"); if (!lr || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ io.disconnect(); setTimeout(() => mood("wow"), 400); } }, {threshold: .5}); io.observe(lr); });
   const PRAISE = ["Stark! 💪", "Genau so!", "Du hast's drauf!", "Richtig! Weiter so."], OOPS = ["Fast! Lies kurz die Erklärung.", "Kein Problem, so lernt man.", "Knapp daneben. Jetzt weißt du's!"];
   if (X.praise){ PRAISE.splice(0, 9, ...X.praise); OOPS.splice(0, 9, ...X.oops); }
   const pickOne = a => a[Math.floor(Math.random()*a.length)];
@@ -1261,7 +1264,7 @@ addEventListener("DOMContentLoaded", () => {
   let any = false; const now = new Date(), t = Lern.t;
   document.querySelectorAll("a[data-hw]").forEach(a => { const k = a.dataset.hw, u = PARTNER[k];
     if (!u || (PBIS[k] && now > new Date(PBIS[k] + "T23:59:59"))) return;
-    a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:13px">' + t("Partnerlink · Werbung", "Partner link · Ad") + '</small>'); any = true; });
+    a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:13px">' + t("Werbung · Partnerlink", "Ad · Partner link") + '</small>'); any = true; });
   const both = document.querySelector('a[data-hw="bitbox"]') && document.querySelector('a[data-hw="trezor"]') && !document.querySelector('a[data-hw="seedor"]');
   if (any) document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich ändert sich am Preis nichts, und meine Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". Your price doesn't change, and my assessment doesn't depend on it."));
 });
