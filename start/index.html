@@ -139,7 +139,7 @@ const core = () => { const q = (a, b) => { const r = 46, c = 50, p = d => [c + r
 function match(){ solved = 0; err = 0; pick = -1; $("mRes").innerHTML = ""; $("match").classList.remove("hold");
   $("bCore").className = "bcore"; $("bCore").innerHTML = core();
   $("mP").innerHTML = mix(PR).map(([, i, x], n) => `<button type="button" class="bslot" data-p="${i}" data-n="${n}"><span class="bh">?</span>${x[0]}<span class="bs"></span></button>`).join("");
-  $("bTrH").textContent = Lern.t("🧰 Deine Bauteile", "🧰 Your parts");
+  $("bTrH").textContent = Lern.t("Deine Bauteile", "Your parts");
   $("mS").innerHTML = mix(PR).map(([, i, x]) => `<button type="button" class="bpart" data-s="${i}"><i aria-hidden="true">${PI[i]}</i>${x[1]}</button>`).join(""); }
 $("match").onclick = e => { const b = e.target.closest("button"); if (!b || b.classList.contains("ok") || b.id === "mA") return;
   if (b.dataset.s != null){ const on = !b.classList.contains("sel"); $("mS").querySelectorAll(".bpart").forEach(x => x.classList.remove("sel")); b.classList.toggle("sel", on); pick = on ? +b.dataset.s : -1; $("match").classList.toggle("hold", on); return; }
