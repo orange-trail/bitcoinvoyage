@@ -139,11 +139,11 @@ details.pro .w{border-color:rgba(178,107,255,.4)} details.pro.lock .w{opacity:.6
 .fsl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
 .sfoot .fsl a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}
 .fdis{margin:0;font-size:13px;opacity:.75;max-width:60ch}
-details.fold > summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+details.fold > summary{position:relative;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-right:42px;cursor:pointer;user-select:none}
 details.fold > summary::-webkit-details-marker{display:none}
-details.fold > summary h2{margin:0;flex:1}
-details.fold > summary .sm{font-size:14px;white-space:nowrap}
-details.fold > summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffc94d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .25s}
+details.fold > summary h2{margin:0;flex:1 0 auto;white-space:nowrap}
+details.fold > summary .sm{font-size:14px}
+details.fold > summary::after{content:"";position:absolute;right:0;top:50%;margin-top:-15px;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffc94d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .25s}
 details.fold[open] > summary::after{transform:rotate(180deg)}
 details.fold[open] > summary{margin-bottom:12px}
 .intro{position:fixed;inset:0;z-index:90;background:rgba(5,7,25,.82);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fin .3s both} .intro{overflow-y:auto;overscroll-behavior:contain} .intro.now{animation:none;background:rgba(5,7,25,.92)} .intro>.ibox{margin:auto 0}
@@ -600,6 +600,7 @@ html.noscroll{overflow:hidden}
           <circle cx="${px + 15}" cy="${py - 14}" r="10" fill="${open ? "#b26bff" : "#5a4a80"}" stroke="#0a0d26" stroke-width="2.5"/><text x="${px + 15}" y="${py - 10}" fill="#fff" font-size="11" font-weight="900" text-anchor="middle" font-family="system-ui">${open ? tot - pd || "✓" : "🔒"}</text></a>`; }
     });
     // Schatzinsel
+    const trLab = () => { let o = false; try { o = !!(JSON.parse(localStorage.getItem("satsland-tresor")) || {}).open; } catch(e){} return o ? Lern.t("🏆 Tresor geknackt", "🏆 Vault cracked") : Lern.bossWon().f ? Lern.t("🗝️ Jetzt: Tresor knacken", "🗝️ Now: crack the vault") : Lern.t("🔒 Danach: der Tresor", "🔒 Then: the vault"); };
     g += bubble;
     const fw = Lern.bossWon().f, finReady = [0, 1, 2, 3, 4, 5].every(k => won[k]), sx = W / 2, sy = peakY;
     // Schatzinsel an der Oberfläche: Sand, Palme, darauf der Endboss
@@ -607,13 +608,13 @@ html.noscroll{overflow:hidden}
       <path d="M${sx - 92} ${SURF - 8} q-6 -60 10 -96" fill="none" stroke="#8a5a2a" stroke-width="7" stroke-linecap="round"/><g transform="translate(${sx - 82} ${SURF - 104})" fill="#2f9a6a" stroke="#0a0d26" stroke-width="2.5"><path d="M0 0 q-30 -10 -44 10 q20 -6 44 -10z"/><path d="M0 0 q30 -12 46 6 q-22 -4 -46 -6z"/><path d="M0 0 q-10 -30 -34 -30 q16 10 34 30z"/><path d="M0 0 q14 -28 38 -26 q-20 8 -38 26z"/></g></g>`;
     g += `<g data-b="f" role="button" tabindex="0" aria-label="Endboss: ${L.bossName("f")}"><circle cx="${sx}" cy="${sy}" r="90" fill="url(#mglow)"/><ellipse cx="${sx}" cy="${sy + 9}" rx="46" ry="42" fill="${fw ? "#b8860b" : "#5a4a14"}" stroke="#0a0d26" stroke-width="3"/><circle class="nb ${cur >= N && !fw ? "curr" : ""}" cx="${sx}" cy="${sy}" r="46" fill="${fw || finReady ? "#ffd36b" : "#8a7a3a"}" stroke="#0a0d26" stroke-width="3"/><g>${art(fw ? "mirror" : L.seen("f") ? "pool" : "poolq", sx, sy, 66)}</g>
       <path d="M${sx + 30} ${sy - 44}V${sy - 112}" stroke="#0a0d26" stroke-width="5"/><g class="flag"><path d="M${sx + 30} ${sy - 112}l46 13-46 15z" fill="#f7931a" stroke="#0a0d26" stroke-width="3.5"/><text x="${sx + 46}" y="${sy - 93}" font-size="14" font-weight="900" fill="#fff" font-family="Arial">₿</text></g>
-      ${chip(sx - 105, sy + 84, fw ? Lern.t("🏆 Schatzinsel erreicht!", "🏆 Treasure island reached!") : Lern.t("👑 Endboss: ?", "👑 Final boss: ?"), 1, "#ffd36b", "rgba(11,15,42,.92)", 14)}</g>`;
+      ${chip(sx, sy + 92, (fw ? Lern.t("🏆 Schatzinsel erreicht!", "🏆 Treasure island reached!") : Lern.t("👑 Endboss: ?", "👑 Final boss: ?")) + "\n" + trLab(), 0, "#ffd36b", "rgba(11,15,42,.92)", 14)}</g>`;
     // Tresor: letzte Station auf der Insel, gesperrt bis zum Sieg über den Endboss
     { let trO = false; try { trO = !!(JSON.parse(localStorage.getItem("satsland-tresor")) || {}).open; } catch(e){}
       const tx = Math.min(W - 44, sx + Math.min(122, W * .3)), ty = SURF - 30, T = Lern.t;
       const safe = `<rect x="${tx - 24}" y="${ty - 22}" width="48" height="44" rx="7" fill="${fw ? "#d9a520" : "#6b6f8f"}" stroke="#0a0d26" stroke-width="3"/><rect x="${tx - 17}" y="${ty - 15}" width="34" height="30" rx="4" fill="${fw ? "#f0c24a" : "#8a8eaa"}" stroke="#0a0d26" stroke-width="2.5"/><circle cx="${tx}" cy="${ty}" r="8" fill="#fff4d6" stroke="#0a0d26" stroke-width="2.5"/><path d="M${tx} ${ty - 8}v4M${tx + 8} ${ty}h-4M${tx} ${ty + 8}v-4M${tx - 8} ${ty}h4" stroke="#0a0d26" stroke-width="2"/><rect x="${tx - 20}" y="${ty + 22}" width="8" height="5" fill="#0a0d26"/><rect x="${tx + 12}" y="${ty + 22}" width="8" height="5" fill="#0a0d26"/>`;
       const lab = trO ? T("🏆 Tresor geknackt", "🏆 Vault cracked") : fw ? T("🗝️ Finale: Tresor", "🗝️ Finale: Vault") : T("🔒 Finale: Tresor", "🔒 Finale: Vault");
-      const inner = `${fw ? `<circle cx="${tx}" cy="${ty}" r="46" fill="url(#mglow)"/>` : ""}<g class="${fw && !trO ? "curr" : ""}">${safe}</g>${fw ? "" : `<circle cx="${tx + 20}" cy="${ty - 20}" r="11" fill="#0b0f2a" stroke="#ffc94d" stroke-width="2"/><text x="${tx + 20}" y="${ty - 15}" font-size="12" text-anchor="middle">🔒</text>`}${chip(tx, ty - 46, lab, 0, "#ffd36b", "rgba(11,15,42,.92)", 12.5)}`;
+      const inner = `${fw ? `<circle cx="${tx}" cy="${ty}" r="46" fill="url(#mglow)"/>` : ""}<g class="${fw && !trO ? "curr" : ""}">${safe}</g>${fw ? "" : `<circle cx="${tx + 20}" cy="${ty - 20}" r="11" fill="#0b0f2a" stroke="#ffc94d" stroke-width="2"/><text x="${tx + 20}" y="${ty - 15}" font-size="12" text-anchor="middle">🔒</text>`}`;
       g += fw ? `<a href="tresor/" aria-label="${lab}">${inner}</a>` : `<g role="img" aria-label="${lab}. ${T("Öffnet sich nach dem Endboss", "Opens after the final boss")}"><title>${T("Öffnet sich nach dem Endboss", "Opens after the final boss")}</title>${inner}</g>`; }
     document.getElementById("map").innerHTML = `<svg${first ? ' class="min"' : ""} viewBox="0 0 ${W} ${H}" role="img" aria-label="${Lern.t("Lernpfad als Meer", "Learning path as a sea")}">${g}</svg>`;
     const gp = document.getElementById("mgold"); if (gp && first){ gp.style.setProperty("--len", gp.getTotalLength()); gp.style.strokeDasharray = gp.getTotalLength(); }
