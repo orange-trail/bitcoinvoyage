@@ -1102,8 +1102,7 @@ const Lern = (() => {
       if (home){ const st = load(), fresh = !PATH.some(([id]) => st[id]);
         if (!fresh){ home.remove(); return; }
         home.setAttribute("aria-label", t("Das große Bild", "The big picture"));
-        home.innerHTML = `<div class="bpc"><b class="bpt">🗺️ ${t("So reist eine Bitcoin-Zahlung", "How a bitcoin payment travels")}</b><div class="bpl" aria-hidden="true"><span class="bpline"></span><span class="bpcoin">₿</span>${F.map(f => `<span class="bpd">${f[0]}</span>`).join("")}</div></div>
-          <details class="bpx"><summary>${t("Wie funktioniert das? Zeig mir die 7 Schritte", "How does it work? Show me the 7 steps")}</summary>${cards}</details>`; }
+        home.innerHTML = `<details class="bpx"><summary>🗺️ ${t("Wie funktioniert Bitcoin?", "How does Bitcoin work?")}</summary>${cards}</details>`; }
       return; }
     const box = document.createElement("nav"); box.className = "bpw"; box.setAttribute("aria-label", t("Das große Bild", "The big picture"));
     box.innerHTML = `<small class="bph">${all ? t("Dieses Level zeigt den ganzen Weg", "This level shows the whole journey") : t("Hier bist du im großen Bild", "This is where you are in the big picture")}</small><div class="bpf">${html}</div>`;

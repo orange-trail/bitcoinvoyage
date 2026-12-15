@@ -721,15 +721,8 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 .flh{display:block;font-size:13px;font-weight:800;margin:12px 0 6px} .flh.bad{color:#ff6b6b} .flh.good{color:#34d982}
 @media (max-width:420px){ .fl{gap:2px} .fl .s{padding:8px 3px;font-size:11px} .fl .s b{font-size:11.5px} .fl .s i{font-size:22px} .fl .s i img.em{width:22px;height:22px} .fl .fla{font-size:11px} }
 
-/* Großes Bild kompakt (nur für Neue) */
-#bigpic{padding:14px 16px 10px} .bpt{display:block;font-size:15px;margin-bottom:10px}
-.bpl{position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
-.bpline{position:absolute;left:18px;right:18px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,201,77,.55) 0 8px,transparent 8px 14px)}
-.bpd{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#151a3d;border:1px solid var(--line);font-size:20px} .bpd img.em{width:22px;height:22px;margin:0}
-.bpcoin{position:absolute;z-index:2;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 8px;border-radius:50%;background:#f7931a;color:#fff;font:900 13px/22px var(--f-num);text-align:center;box-shadow:0 0 12px rgba(247,147,26,.8);opacity:0;animation:bpRun 3.2s .8s ease-in-out both}
-@keyframes bpRun{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 38px);opacity:0}}
-html.calm .bpcoin{display:none}
-.bpx{margin-top:10px} .bpx summary{cursor:pointer;color:var(--gold);font-weight:800;font-size:14px;list-style:none} .bpx summary::-webkit-details-marker{display:none} .bpx summary::after{content:" ▾"} .bpx[open] summary::after{content:" ▴"}
+/* Großes Bild: Aufklapper für Neue */
+#bigpic{margin:-6px 0 4px;text-align:center} #bigpic .bpx{margin:0} #bigpic .bpx summary{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,201,77,.35);background:rgba(255,201,77,.06);font-size:15px} #bigpic .bpx[open]{text-align:left;padding:14px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card,rgba(255,255,255,.03))} #bigpic .bpx[open] summary{border:0;background:none;padding:0} .bpx{margin-top:10px} .bpx summary{cursor:pointer;color:var(--gold);font-weight:800;font-size:14px;list-style:none} .bpx summary::-webkit-details-marker{display:none} .bpx summary::after{content:" ▾"} .bpx[open] summary::after{content:" ▴"}
 #bigview{margin-top:6px} .path.asbig details.kap,.path.asbig .dfl,.path.asbig .trwrap{display:none}
 @media (max-width:420px){ .vsw button img.em{display:none} }
 
