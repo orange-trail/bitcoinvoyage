@@ -35,12 +35,12 @@
 .pp:active{transform:scale(.96)} .pp.hit{border-color:var(--bull);background:rgba(52,217,130,.14);animation:pop .35s} .pp.miss{border-color:var(--bear);background:rgba(255,92,92,.1);animation:shake .4s}
 .fb{margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:16px;line-height:1.45;background:rgba(255,255,255,.04);border:1px solid var(--line)} .fb.ok{border-color:var(--bull)} .fb.no{border-color:var(--bear)} .fb .t{display:inline-block;animation:pop .35s}
 .inv{margin-top:12px;font-size:16px} .inv b{font-family:var(--f-display)}
-.fn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.fn div{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:70px;font-size:14px;color:var(--muted)} .fn div b{display:block;color:var(--ink);font:900 16px var(--f-display);margin-bottom:4px}
-.cards2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .cards2 button{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;text-align:left}
+.fn{position:sticky;top:6px;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;padding:6px;border-radius:16px;background:rgba(13,18,48,.94);backdrop-filter:blur(6px)}
+.fn div{border:2px dashed var(--line);border-radius:14px;padding:8px 6px;font-size:12px;line-height:1.3;color:var(--muted);text-align:center} .fn div i{display:block;font-style:normal;font-size:22px;line-height:1} .fn div i img.em{width:24px;height:24px;margin:0} .fn div b{display:block;color:var(--ink);font:900 14px var(--f-display);margin:3px 0 2px} .fn div u{display:block;margin-top:4px;text-decoration:none;font:900 12px var(--f-num);color:var(--bull)}
+.cards2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .cards2 button{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:15px;line-height:1.35;cursor:pointer;text-align:left}
 .cards2 button.sel{border-color:var(--gold);background:rgba(255,201,77,.12)} .fn div.drop{border-color:var(--gold);cursor:pointer}
-.fn .ok{color:var(--bull);font-size:14px;margin-top:4px;display:block}
-@media (max-width:620px){ .isle{grid-template-columns:1fr 1fr} .fn{grid-template-columns:1fr} }
+.cards2 button.ok{border-color:rgba(52,217,130,.55);background:rgba(52,217,130,.1);cursor:default} .cards2 button .tg{display:block;margin-top:4px;font-size:12px;font-weight:800;color:var(--bull)}
+@media (max-width:620px){ .isle{grid-template-columns:1fr 1fr} .fn div{font-size:0} .fn div b{font-size:12px;letter-spacing:-.2px;overflow-wrap:normal;word-break:normal;hyphens:auto} .fn div u{font-size:12px} }
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{var bl=localStorage.getItem("bv-lang");if(!bl){bl=/^de/i.test(navigator.language||"")?"de":"en";localStorage.setItem("bv-lang",bl)}if(bl==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=19"><\/script>')}}catch(e){}</script>
 </head>
@@ -64,14 +64,14 @@
   <section class="card" aria-labelledby="h2s">
     <h2 data-i="k6" id="h2s">2 · Die drei Aufgaben von Geld</h2>
     <p data-i="k7" class="muted" style="margin:0">Tippe eine Aussage an und dann die passende Aufgabe.</p>
-    <div class="cards2" id="st"></div>
     <div class="fn" id="fn"></div>
+    <div class="cards2" id="st"></div>
   </section>
 
   <section class="card" aria-labelledby="hMs">
     <h2 data-i="k8" id="hMs">Das solltest du dir merken</h2>
     <div class="learn">
-      <div><span class="mki" aria-hidden="true">🍌</span><b data-i="k9">Tausch ist mühsam</b><span data-i="k10">Ohne Geld muss man jemanden finden, der <b>genau das will</b>, was man hat. Das klappt selten.</span></div>
+      <div><span class="mki" aria-hidden="true">🔄</span><b data-i="k9">Tausch ist mühsam</b><span data-i="k10">Ohne Geld muss man jemanden finden, der <b>genau das will</b>, was man hat. Das klappt selten.</span></div>
       <div><span class="mki" aria-hidden="true">🤝</span><b data-i="k11">Tauschmittel</b><span data-i="k12">Geld nimmt jeder an. Damit kann man <b>alles gegen alles</b> tauschen.</span></div>
       <div><span class="mki" aria-hidden="true">💎</span><b data-i="k13">Wertspeicher</b><span data-i="k14">Gutes Geld behält seinen Wert, damit man <b>heute sparen</b> und später ausgeben kann.</span></div>
       <div><span class="mki" aria-hidden="true">📏</span><b data-i="k15">Recheneinheit</b><span data-i="k16">Mit Geld kann man Preise <b>vergleichen</b>: Ein Brot kostet 3 €, ein Fisch 5 €.</span></div>
@@ -142,14 +142,15 @@ newRound();
 const F = [[Lern.t("Tauschmittel", "Medium of exchange"), Lern.t("Damit bezahlt man.", "You pay with it.")], [Lern.t("Wertspeicher", "Store of value"), Lern.t("Damit spart man für später.", "You save with it for later.")], [Lern.t("Recheneinheit", "Unit of account"), Lern.t("Damit vergleicht man Preise.", "You compare prices with it.")]];
 const ST = [[Lern.t("Du bezahlst den Bäcker für ein Brot.", "You pay the baker for a loaf of bread."), 0], [Lern.t("Du legst Geld für den Urlaub im nächsten Jahr zurück.", "You put money aside for next year's holiday."), 1], [Lern.t("Auf dem Schild steht: Brot 3 €, Fisch 5 €.", "The sign says: bread €3, fish €5."), 2], [Lern.t("Der Schuster nimmt dein Geld, obwohl er keinen Fisch will.", "The shoemaker takes your money even though he doesn't want fish."), 0], [Lern.t("Dein Erspartes ist in 10 Jahren hoffentlich noch genauso viel wert.", "Your savings will hopefully still be worth just as much in 10 years."), 1], [Lern.t("Du rechnest aus, ob ein Auto teurer ist als ein Fahrrad.", "You work out whether a car costs more than a bicycle."), 2]];
 let sel = -1, done = 0;
-$("fn").innerHTML = F.map(([t, d], i) => `<div data-f="${i}"><b>${t}</b>${d}</div>`).join("");
+const FI = ["🤝", "💎", "📏"], FN = [0, 0, 0], FT = ST.reduce((a, [, f]) => (a[f]++, a), [0, 0, 0]);
+$("fn").innerHTML = F.map(([t, d], i) => `<div data-f="${i}"><i aria-hidden="true">${FI[i]}</i><b>${t}</b>${d}<u>0/${FT[i]}</u></div>`).join("");
 $("st").innerHTML = ST.map(([t], i) => [Math.random(), t, i]).sort((x, y) => x[0] - y[0]).map(([, t, i]) => `<button type="button" data-s="${i}">${t}</button>`).join("");
-$("st").onclick = e => { const b = e.target.closest("button"); if (!b) return; sel = +b.dataset.s; [...$("st").children].forEach(x => x.classList.toggle("sel", x === b)); $("fn").querySelectorAll("div").forEach(d => d.classList.add("drop")); };
+$("st").onclick = e => { const b = e.target.closest("button"); if (!b || b.classList.contains("ok")) return; sel = +b.dataset.s; [...$("st").children].forEach(x => x.classList.toggle("sel", x === b)); $("fn").querySelectorAll("div").forEach(d => d.classList.add("drop")); };
 $("fn").onclick = e => {
   const d = e.target.closest("div[data-f]"); if (!d || sel < 0) return;
   const ok = ST[sel][1] === +d.dataset.f, b = $("st").querySelector(`[data-s="${sel}"]`);
-  if (ok){ d.insertAdjacentHTML("beforeend", `<span class="ok">✓ ${ST[sel][0]}</span>`); b.remove(); done++; if (done === ST.length) Lern.confetti(); }
-  else { b.classList.remove("sel"); Lern.toast(Lern.t("Nicht ganz. Überleg nochmal: bezahlen, sparen oder vergleichen?", "Not quite. Think again: paying, saving or comparing?")); }
+  if (ok){ const f = +d.dataset.f; FN[f]++; d.querySelector("u").textContent = (FN[f] === FT[f] ? "✓ " : "") + FN[f] + "/" + FT[f]; b.classList.remove("sel"); b.classList.add("ok"); b.insertAdjacentHTML("beforeend", `<span class="tg">✓ ${F[f][0]}</span>`); Lern.sfx("ok"); done++; if (done === ST.length) Lern.confetti(); }
+  else { b.classList.remove("sel"); Lern.sfx("no"); Lern.toast(Lern.t("Nicht ganz. Überleg nochmal: bezahlen, sparen oder vergleichen?", "Not quite. Think again: paying, saving or comparing?")); }
   sel = -1; $("fn").querySelectorAll("div").forEach(x => x.classList.remove("drop"));
 };
 
