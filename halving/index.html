@@ -21,11 +21,16 @@
 .clock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
 .ring{position:relative;width:min(240px,52vw);aspect-ratio:1}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.cd{grid-column:1/-1;margin:14px 0 0;text-align:center} .cd span{display:block;font-size:14px;color:var(--muted)} .cd small{display:block;margin-top:6px;font-size:13px;color:var(--muted)} .cd b{font:800 clamp(20px,6.4vw,28px) var(--f-num);letter-spacing:.02em;color:var(--gold)} .cd b i{font-style:normal;font-size:.55em;color:var(--muted);margin:0 .35em 0 .1em}
+.cd{margin:0;text-align:center} .cd span{display:block;font-size:14px;color:var(--muted)} .cd small{display:block;margin-top:6px;font-size:13px;color:var(--muted)} .cd b{font:800 clamp(20px,6.4vw,28px) var(--f-num);letter-spacing:.02em;color:var(--gold)} .cd b i{font-style:normal;font-size:.55em;color:var(--muted);margin:0 .35em 0 .1em}
 .pop{animation:hpop .7s cubic-bezier(.3,1.6,.5,1)} @keyframes hpop{0%{transform:scale(1.35);color:#ffc94d}100%{transform:none}}
 .ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ring .in b{font:600 clamp(26px,6vw,36px) var(--f-num);line-height:1}
+.ring .in b{font:800 clamp(22px,5.4vw,30px) var(--f-num);line-height:1.15;color:var(--gold);margin:4px 0}
 .ring .in small{color:var(--muted);font-size:13px;margin-top:4px}
+.side{display:grid;gap:14px;justify-items:center}
+.rw{text-align:center;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)} .rw small{display:block;font-size:13px;color:var(--muted)} .rw b{font:700 clamp(15px,5vw,22px) var(--f-num);white-space:nowrap} .rw i{font-style:normal;color:var(--muted);margin:0 4px} .rw .g{color:var(--gold)}
+.blk,.cdn{grid-column:1/-1} .cdn{text-align:center;font-size:13px;color:var(--muted)}
+.blk{border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px} .blk summary{cursor:pointer;list-style:none;font-weight:700} .blk summary::-webkit-details-marker{display:none} .blk summary::after{content:" ▾";color:var(--gold)} .blk[open] summary::after{content:" ▴"}
+.blk dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:10px 0 0} .blk dt{color:var(--muted)} .blk dd{margin:0;font-weight:700;text-align:right}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .kv div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .kv small{display:block;font-size:13px;color:var(--muted)}
@@ -57,12 +62,13 @@
 .tm b{font:600 clamp(16px,3vw,20px) var(--f-num)}
 
 /* 4 · Merksätze, Quiz, Quellen */
-@media (max-width:760px){ .clock{grid-template-columns:1fr;justify-items:center} .kv{width:100%} .learn{grid-template-columns:repeat(2,minmax(0,1fr))} .learn span{font-size:14px} .tm{grid-template-columns:1fr 1fr 1fr;gap:6px} .tm div{padding:8px} .st span{font-size:13px;letter-spacing:-.3px} .st em{font-size:13px;letter-spacing:-.3px} }
+@media (max-width:760px){ .clock{grid-template-columns:1fr;justify-items:center} .kv,.blk{width:100%} .learn{grid-template-columns:repeat(2,minmax(0,1fr))} .learn span{font-size:14px} .tm{grid-template-columns:1fr 1fr 1fr;gap:6px} .tm div{padding:8px} .st span{font-size:13px;letter-spacing:-.3px} .st em{font-size:13px;letter-spacing:-.3px} }
 @media (max-width:340px){ .learn{grid-template-columns:1fr} }
 .ssplit{display:flex;height:40px;border-radius:12px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
 .ssplit div{display:grid;place-items:center;font:700 14px var(--f-num);white-space:nowrap;overflow:hidden;min-width:0}
 .ssplit .sa{background:#f7931a;color:#1a1000} .ssplit .sb{background:#2ecc71;color:#06210f} .ssplit div{transition:flex-basis .35s}
 .sleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--muted)} .sleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.spay{margin:10px 0 0;font-size:16px;min-height:1.5em} .spay b{color:var(--gold);font-family:var(--f-num)} .spay b.lo{color:var(--bear)}
 table.stab{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
 .stab th,.stab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right} .stab th:first-child,.stab td:first-child{text-align:left}
 .stab th{font-size:13px;color:var(--muted);font-weight:600} .stab td{font-family:var(--f-num)} .stab .lo{color:var(--bear)}
@@ -83,17 +89,16 @@ table.stab{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
     <div class="clock">
       <div class="ring" aria-hidden="true">
         <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#f7931a" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg>
-        <div class="in"><b id="left">–</b><small data-i="k6">Blöcke bis zum Halving</small></div>
+        <div class="in"><small data-i="k44">Nächstes Halving</small><b id="eta">–</b><small><span id="pct">–</span> <span data-i="k45">geschafft</span></small></div>
       </div>
-      <div class="kv">
-        <div><small data-i="k7">Nächstes Halving bei Block</small><b class="num" id="nextH">–</b></div>
-        <div><small data-i="k8">Voraussichtlich</small><b class="num g" id="eta">–</b></div>
-        <div><small data-i="k9">Belohnung jetzt</small><b class="num" id="rNow">–</b></div>
-        <div><small data-i="k10">Danach</small><b class="num" id="rNext">–</b></div>
-        <div><small data-i="k11">Aktueller Block (ca.)</small><b class="num" id="tip">–</b></div>
-        <div><small data-i="k12">Diese Epoche geschafft</small><b class="num" id="pct">–</b></div>
+      <div class="side">
+        <p class="cd" aria-live="off"><span data-i="k13">Noch etwa</span><b id="cd">–</b></p>
+        <div class="rw"><small data-i="k46">Belohnung pro Block</small><b><span id="rNow">–</span> <i>→</i> <span id="rNext" class="g">–</span></b></div>
       </div>
-      <p class="cd" aria-live="off"><span data-i="k13">Noch etwa</span><b id="cd">–</b><small data-i="k14" id="cdN">Geschätzt: Blöcke kommen zufällig, das echte Datum kann um 1 bis 2 Wochen abweichen.</small></p>
+      <details class="blk"><summary data-i="k47">🔢 Die genauen Blockzahlen</summary>
+        <dl><dt data-i="k11">Aktueller Block (ca.)</dt><dd class="num" id="tip">–</dd><dt data-i="k7">Nächstes Halving bei Block</dt><dd class="num" id="nextH">–</dd><dt data-i="k6">Blöcke bis zum Halving</dt><dd class="num" id="left">–</dd></dl>
+      </details>
+      <small data-i="k14" class="cdn" id="cdN">Geschätzt: Blöcke kommen zufällig, das echte Datum kann um 1 bis 2 Wochen abweichen.</small>
     </div>
   </section>
 
@@ -121,7 +126,7 @@ table.stab{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
     <p data-i="k25" class="muted" style="margin:0">Miner bekommen pro Block <b style="color:#f7931a">neue Bitcoin</b> plus die <b style="color:#2ecc71">Gebühren</b> aller Zahlungen darin. Der erste Teil halbiert sich immer weiter. Der Regler oben verschiebt auch den Lohn im Jahr <b id="sYv">2026</b> (gleiche Gebühren wie heute angenommen):</p>
     <div class="ssplit" id="sSplit"><div class="sa"></div><div class="sb"></div></div>
     <div class="sleg"><span data-i="k26"><i style="background:#f7931a"></i>Neue Bitcoin</span><span data-i="k27"><i style="background:#2ecc71"></i>Gebühren (typischer Wert)</span></div>
-    <table class="stab" id="sTab"></table>
+    <p class="spay" id="sPay"></p>
     <p data-i="k28" class="note">Ohne neue Bitcoin müssen langfristig <b>Gebühren</b> die Miner bezahlen. Ob das reicht, ist eine <b>offene Frage</b>: Befürworter setzen auf mehr Nutzung und einen höheren Kurs, Kritiker warnen, dass ein Angriff sonst billiger würde.</p>
     </section>
 
@@ -143,7 +148,7 @@ table.stab{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
   <p data-i="k41" class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
 </div>
 
-<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "Scarcity &amp; <span class=\"btc\">halving<\/span>", "k4": "There will never be more than 21 million bitcoin. Every 210,000 blocks the miners' reward is cut in half. Here you can see when it happens next.", "k5": "Halving Clock <span class=\"mode\" id=\"mode\">Connecting …<\/span>", "k6": "Blocks until the halving", "k7": "Next halving at block", "k8": "Expected", "k9": "Reward now", "k10": "After that", "k11": "Current block (approx.)", "k12": "This epoch done", "k13": "About", "k14": "Estimated: blocks arrive randomly, the real date can differ by 1 to 2 weeks.", "k15": "The reward staircase", "k16": "This many new bitcoin a miner gets per block, epoch by epoch.", "k17": "Plus the fees of the transactions in the block.", "k18": "Time machine to 2140", "k19": "Slide the year: how many of the 21 million will have been mined by then?", "k20": "21 million", "k21": "Mined", "k22": "Reward per block", "k23": "Still left", "k24": "Who pays the miners afterwards? <span class=\"mode\" id=\"sMode\">Connecting …<\/span>", "k25": "Per block, miners get <b style=\"color:#f7931a\">new bitcoin<\/b> plus the <b style=\"color:#2ecc71\">fees<\/b> of all payments in it. The first part keeps halving. The slider above also moves the pay in the year <b id=\"sYv\">2026<\/b> (assuming the same fees as today):", "k26": "<i style=\"background:#f7931a\"><\/i>New bitcoin", "k27": "<i style=\"background:#2ecc71\"><\/i>Fees (typical value)", "k28": "Without new bitcoin, <b>fees<\/b> must pay the miners in the long run. Whether that's enough is an <b>open question<\/b>: supporters count on more usage and a higher price, critics warn that an attack would otherwise get cheaper.", "k29": "Remember this", "k30": "21 million", "k31": "The maximum supply is in the code. It could only be changed if almost <b>all users worldwide<\/b> went along, and that's considered impossible.", "k32": "Halving", "k33": "Every <b>210,000 blocks<\/b>, i.e. about every 4 years, the reward is cut in half. So new bitcoin are added more and more slowly.", "k34": "Almost all mined", "k35": "Already today more than <b>95 %<\/b> are in circulation. The very last satoshi will only be mined around the year <b>2140<\/b>.", "k36": "And then?", "k37": "Without new bitcoin, miners live only on <b>fees<\/b>. Whether that's enough to keep the network secure is one of the big open questions.", "k38": "Test yourself: 3 questions", "k39": "Sources", "k40": "Block height estimated at 1 block every 10 minutes (may differ by a few blocks), fees as typical example values. Rewards and money supply are calculated exactly from the Bitcoin rules (50 BTC starting reward, halving every 210,000 blocks). Halving dates: 28 Nov 2012, 9 Jul 2016, 11 May 2020, 20 Apr 2024. Future years are estimates at 10 minutes per block.", "k41": "Entertainment and learning, not investment advice.", "k42@aria-label": "Year", "k43@aria-label": "Next", "_title": "Scarcity & Halving · Bitcoin Voyage", "_desc": "Learning world: why there are only 21 million bitcoin and the reward halves every 4 years. With a live countdown to the next halving."}</script>
+<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "Scarcity &amp; <span class=\"btc\">halving<\/span>", "k4": "There will never be more than 21 million bitcoin. Every 210,000 blocks the miners' reward is cut in half. Here you can see when it happens next.", "k5": "Halving Clock <span class=\"mode\" id=\"mode\">Connecting …<\/span>", "k6": "Blocks until the halving", "k7": "Next halving at block", "k11": "Current block (approx.)", "k13": "About", "k14": "Estimated: blocks arrive randomly, the real date can differ by 1 to 2 weeks.", "k15": "The reward staircase", "k16": "This many new bitcoin a miner gets per block, epoch by epoch.", "k17": "Plus the fees of the transactions in the block.", "k18": "Time machine to 2140", "k19": "Slide the year: how many of the 21 million will have been mined by then?", "k20": "21 million", "k21": "Mined", "k22": "Reward per block", "k23": "Still left", "k24": "Who pays the miners afterwards? <span class=\"mode\" id=\"sMode\">Connecting …<\/span>", "k25": "Per block, miners get <b style=\"color:#f7931a\">new bitcoin<\/b> plus the <b style=\"color:#2ecc71\">fees<\/b> of all payments in it. The first part keeps halving. The slider above also moves the pay in the year <b id=\"sYv\">2026<\/b> (assuming the same fees as today):", "k26": "<i style=\"background:#f7931a\"><\/i>New bitcoin", "k27": "<i style=\"background:#2ecc71\"><\/i>Fees (typical value)", "k28": "Without new bitcoin, <b>fees<\/b> must pay the miners in the long run. Whether that's enough is an <b>open question<\/b>: supporters count on more usage and a higher price, critics warn that an attack would otherwise get cheaper.", "k29": "Remember this", "k30": "21 million", "k31": "The maximum supply is in the code. It could only be changed if almost <b>all users worldwide<\/b> went along, and that's considered impossible.", "k32": "Halving", "k33": "Every <b>210,000 blocks<\/b>, i.e. about every 4 years, the reward is cut in half. So new bitcoin are added more and more slowly.", "k34": "Almost all mined", "k35": "Already today more than <b>95 %<\/b> are in circulation. The very last satoshi will only be mined around the year <b>2140<\/b>.", "k36": "And then?", "k37": "Without new bitcoin, miners live only on <b>fees<\/b>. Whether that's enough to keep the network secure is one of the big open questions.", "k38": "Test yourself: 3 questions", "k39": "Sources", "k40": "Block height estimated at 1 block every 10 minutes (may differ by a few blocks), fees as typical example values. Rewards and money supply are calculated exactly from the Bitcoin rules (50 BTC starting reward, halving every 210,000 blocks). Halving dates: 28 Nov 2012, 9 Jul 2016, 11 May 2020, 20 Apr 2024. Future years are estimates at 10 minutes per block.", "k41": "Entertainment and learning, not investment advice.", "k42@aria-label": "Year", "k43@aria-label": "Next", "_title": "Scarcity & Halving · Bitcoin Voyage", "_desc": "Learning world: why there are only 21 million bitcoin and the reward halves every 4 years. With a live countdown to the next halving.", "k44": "Next halving", "k45": "done", "k46": "Reward per block", "k47": "🔢 The exact block numbers"}</script>
 <script src="../lern.js?v=208"></script>
 <script>
 /* =====================================================================
@@ -266,10 +271,10 @@ setInterval(() => {
     const t = 3.125 + fee;
     window.minerSplit = y => { y = Math.max(2009, Math.min(2140, y)); const [a, b] = $("sSplit").children, sb = sub(y), pa = sb/(sb + fee)*100, r = v => v > 99.5 && v < 100 ? "> 99" : v < 1 && v > 0 ? "< 1" : Math.round(v);
       $("sYv").textContent = y;
+      const pay = (sb + fee)/t*100, pv = pay >= 99.5 ? 100 : pay < 1 ? Lern.t("unter 1", "under 1") : Math.round(pay); $("sPay").innerHTML = y <= new Date().getFullYear() ? Lern.t("Schieb den Regler in die Zukunft.", "Move the slider into the future.") : Lern.t(`Lohn pro Block im Jahr ${y}: <b class="${pay < 50 ? "lo" : ""}">${pv} %</b> von heute.`, `Pay per block in ${y}: <b class="${pay < 50 ? "lo" : ""}">${pv} %</b> of today.`);
       a.style.flexBasis = pa + "%"; b.style.flexBasis = (100 - pa) + "%"; a.textContent = pa >= 14 ? r(pa) + Lern.t(" % neue BTC", " % new BTC") : pa >= 8 ? r(pa) + " %" : ""; b.textContent = 100 - pa >= 14 ? r(100 - pa) + Lern.t(" % Gebühren", " % fees") : 100 - pa >= 8 ? r(100 - pa) + " %" : ""; };
     minerSplit(+$("year").value);
-    $("sTab").innerHTML = Lern.t(`<tr><th>Jahr</th><th>Neue BTC</th><th>+ Gebühren</th><th>Lohn im Vergleich zu heute</th></tr>`, `<tr><th>Year</th><th>New BTC</th><th>+ fees</th><th>Pay compared with today</th></tr>`) + [new Date().getFullYear(), 2028, 2032, 2040, 2060, 2140].map((y, i) => {
-      const s = sub(y), p = (s + fee)/t*100; return `<tr><td>${i ? y : Lern.t("heute", "today")}</td><td>${btc(s)}</td><td>${btc(fee)}</td><td class="${p < 50 ? "lo" : ""}">${p >= 99.5 ? "100" : p < 1 ? "< 1" : Math.round(p)} %</td></tr>`; }).join("");
+
     $("sMode").className = "mode " + (live ? "live" : "demo"); $("sMode").textContent = live ? "Live" : Lern.t("Beispielwerte", "Example values");
   };
   fetch(Lern.api("v1/blocks")).then(r => r.json()).then(bl => {
