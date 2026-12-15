@@ -1094,7 +1094,7 @@ const Lern = (() => {
     const home = document.getElementById("bigpic"), full = document.getElementById("bigview"), all = here === "reise", at = F.findIndex(f => f[4].includes(here));
     if (!home && !full && !all && at < 0) return;
     const pre = home ? "" : "../";
-    const step = (f, i) => `<a class="bp${!home && (all || i === at) ? " on" : ""}" href="${pre}${f[3]}/"><span class="bpi">${f[0]}</span><b>${f[1]}</b>${home ? `<small>${f[2]}</small>` : ""}</a>`;
+    const step = (f, i) => { const on = !home && (all || i === at); return `<a class="bp${on ? " on" : ""}${!home && !on ? " off" : ""}" href="${pre}${f[3]}/">${home || on ? `<span class="bpi">${f[0]}</span>` : ""}<b>${f[1]}</b>${home ? `<small>${f[2]}</small>` : ""}</a>`; };
     const html = F.map(step).join(`<i class="bpa" aria-hidden="true">→</i>`);
     if (home || full){
       const cards = `<p class="muted" style="margin:4px 0 12px">${t("7 Stationen, jede ist ein Level. Tipp auf eine Station.", "7 stops, each one is a level. Tap a stop.")}<span class="bpsw"> ${t("Wisch zur Seite →", "Swipe sideways →")}</span></p><div class="bpf home">${html}</div>`;
@@ -1106,15 +1106,32 @@ const Lern = (() => {
           <details class="bpx"><summary>${t("Wie funktioniert das? Zeig mir die 7 Schritte", "How does it work? Show me the 7 steps")}</summary>${cards}</details>`; }
       return; }
     const box = document.createElement("nav"); box.className = "bpw"; box.setAttribute("aria-label", t("Das große Bild", "The big picture"));
-    box.innerHTML = `<small class="bph">🗺️ ${all ? t("Dieses Level zeigt den ganzen Weg", "This level shows the whole journey") : t("Hier bist du im großen Bild", "This is where you are in the big picture")}</small><div class="bpf">${html}</div>`;
+    box.innerHTML = `<small class="bph">${all ? t("Dieses Level zeigt den ganzen Weg", "This level shows the whole journey") : t("Hier bist du im großen Bild", "This is where you are in the big picture")}</small><div class="bpf">${html}</div>`;
     const anchor = document.querySelector(".wrap .tldr") || document.querySelector(".wrap p.lead"); if (anchor) anchor.after(box);
     const on = box.querySelector(".bp.on"); if (on && !all) requestAnimationFrame(() => { const f = box.querySelector(".bpf"); f.scrollLeft = on.offsetLeft - f.clientWidth / 2 + on.offsetWidth / 2; });
   }
+  // Emoji-Diät: Wo ein Abschnitt schon eine Grafik hat, tragen Überschriften und Kartentitel kein zusätzliches Emoji
+  function diet(){
+    if (!here) return;
+    const GFX = "svg,canvas,figure,.fl,.scale,.crowd,.pm,.tldr,.bpw,.mki,[class*=scn],.stage,.ring,.chart";
+    const EMO = /^\s*(?:\p{RI}\p{RI}|\p{Extended_Pictographic}(?:️|︎)?(?:\p{EMod})?(?:‍\p{Extended_Pictographic}️?)*)\s*/u;
+    const strip = el => { if (el.__d) return; el.__d = 1; for (let i = 0; i < 3; i++){ const n = el.firstChild; if (!n) return;
+      if (n.nodeType === 3){ if (!n.nodeValue.trim()){ n.remove(); continue; } const m = n.nodeValue.match(EMO); if (m && m[0].trim()){ n.nodeValue = n.nodeValue.slice(m[0].length); continue; } return; }
+      if (n.nodeType === 1 && n.matches("img.em, .noem")){ n.remove(); continue; } return; } };
+    document.querySelectorAll(".wrap section.card").forEach(sec => {
+      if (sec.matches(".next,.xref") || sec.querySelector("#quiz")) return;
+      const titles = [...sec.querySelectorAll("h2, h3, details.more > summary, div > b:first-child, p.note, .idea, p.muted, p.bxh")].filter(el => !el.closest(GFX + ",.kc,.qz,.chap"));
+      const emo = el => { const n = el.firstChild; return n && ((n.nodeType === 3 && EMO.test(n.nodeValue) && n.nodeValue.match(EMO)[0].trim()) || (n.nodeType === 1 && n.matches("img.em,.noem"))); };
+      const withEmo = titles.filter(emo);
+      if (sec.querySelector(GFX)) withEmo.forEach(strip);
+      else if (withEmo.length > 1) withEmo.filter(el => el.matches("h2, h3, summary, p.note, .idea, p.muted, p.bxh")).forEach(strip);
+    });
+  }
   function init(){
-    bigpic();
+    bigpic(); diet(); addEventListener("DOMContentLoaded", () => setTimeout(diet, 0));
     badge(); sndBtn(); intro(); stand(); glossify(); glueGl(); glue(); reveal(); guide(); setTimeout(titles, 1500);
     if (here && CARD[here]){ const h = document.querySelector("h1"); if (h && !h.previousElementSibling){ const i = document.createElement("span"); i.className = "wico"; i.setAttribute("aria-hidden", "true"); i.innerHTML = art(CARD[here]); h.before(i);
-      const pk = proOf(here), k = pk >= 0 ? pk : chapterOf(here), c = CHAPTERS[k], p = document.createElement("p"); p.className = "chap"; p.innerHTML = pk >= 0 ? `🔬 Profi-Pfad · Welt ${k + 1} · ${c[0]} ${c[1]} · Vertiefung ${PRO[k].indexOf(here) + 1} von ${PRO[k].length}` : `${t("Welt", "World")} ${k + 1} · ${c[0]} ${c[1]} · Level ${k + 1}-${c[3].indexOf(here) + 1} ${t("von", "of")} ${c[3].length}${MIN[here] ? " · ⏱ " + t(`ca. ${MIN[here]} Min.`, `approx. ${MIN[here]} min`) : ""}`; i.after(p); } }
+      const pk = proOf(here), k = pk >= 0 ? pk : chapterOf(here), c = CHAPTERS[k], p = document.createElement("p"); p.className = "chap"; p.innerHTML = pk >= 0 ? `🔬 Profi-Pfad · Welt ${k + 1} · ${c[0]} ${c[1]} · Vertiefung ${PRO[k].indexOf(here) + 1} von ${PRO[k].length}` : `${t("Welt", "World")} ${k + 1} · ${c[0]} ${c[1]} · Level ${k + 1}-${c[3].indexOf(here) + 1} ${t("von", "of")} ${c[3].length}${MIN[here] ? " · " + t(`ca. ${MIN[here]} Min.`, `approx. ${MIN[here]} min`) : ""}`; i.after(p); } }
   }
 
   // SHA-256, synchron (für Blockchain und Mining: schnell genug für viele Versuche pro Bild)

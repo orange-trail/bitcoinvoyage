@@ -738,3 +738,4 @@ html.calm .bpcoin{display:none}
 .tldr li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(52,217,130,.2)}
 .tldr .tli{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-size:24px;background:radial-gradient(circle at 30% 25%,rgba(52,217,130,.3),rgba(52,217,130,.06) 70%);border:1px solid rgba(52,217,130,.35)} .tldr .tli img.em{width:26px;height:26px;margin:0}
 @media (min-width:760px){ .tldr ul{grid-template-columns:repeat(3,minmax(0,1fr))} .tldr li{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:start;padding:12px} .tldr .tli{width:54px;height:54px;font-size:30px} .tldr .tli img.em{width:32px;height:32px} }
+.bp.off{min-width:0;padding:6px 8px;align-self:center} .bp.off b{font-size:11px;color:var(--muted);font-weight:700}
