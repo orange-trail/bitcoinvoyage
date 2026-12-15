@@ -14,7 +14,7 @@
 <meta property="og:description" content="Bitcoin spielerisch verstehen, Level für Level.">
 <meta property="og:image" content="https://bitcoinvoyage.de/og.png?v=2">
 <meta property="og:url" content="https://bitcoinvoyage.de/">
-<link rel="stylesheet" href="lern.css?v=126">
+<link rel="stylesheet" href="lern.css?v=127">
 <style>
 /* Übersicht der Lernwelten: gleiche Farben und Schriften wie das Spiel. */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -56,6 +56,10 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (max-width:520px){ .kap > summary .cp i{display:none} .kap > summary .ct b{font-size:16px} .kap > summary .ct small{font-size:12.5px} .kap{padding:10px} }
 .kap .cp{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px} .kap .cp i{display:block;width:54px;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden} .kap .cp u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--bull))} .kap .cp em{font:800 13px var(--f-num);font-style:normal;color:var(--muted)}
 .kap.full .cn{background:var(--bull)} .kap.full .cp em{color:var(--bull)}
+.w .df{position:absolute;top:19px;right:46px}
+.df{display:inline-flex;gap:2px;align-items:flex-end;vertical-align:-1px} .df i{display:block;width:4px;border-radius:2px;background:rgba(255,255,255,.15)} .df i:nth-child(1){height:6px} .df i:nth-child(2){height:9px} .df i:nth-child(3){height:12px}
+.df.d1 i:nth-child(-n+1){background:#34d982} .df.d2 i:nth-child(-n+2){background:#ffc94d} .df.d3 i{background:#ff8a4d}
+.dfl{margin:4px 4px 10px;font-size:13px;color:var(--muted)}
 .w .no{position:absolute;top:12px;right:14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 13px var(--f-num);background:rgba(255,255,255,.08);color:var(--muted)}
 .w.done .no{background:var(--bull);color:#04240f} .w.nx{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,77,.35)}
 .path .next{margin:6px 0 4px}
@@ -316,13 +320,18 @@ html.noscroll{overflow:hidden}
 (() => {
   const s = Lern.load(), nxS = Lern.nextStep(""), nxW = nxS && nxS.w ? [nxS.w] : null;
   let n = 0;
+  // Schwierigkeit je Level: 1 leicht, 2 mittel, 3 knifflig (Rest = 1)
+  const DIFF = Lern.DIFF = {konsens: 3, nodes: 3, schluessel: 3, utxo: 3, bahnhof: 3, lightning: 3, privatsphaere: 3, hashing: 2, blockchain: 2, mining: 2, halving: 2, geschichte: 2, geldschoepfung: 2, cantillon: 2, eigenschaften: 2, doppelt: 2, wallets: 2, seed: 2, einrichten: 2, notfall: 2, senden: 2, reise: 2, zyklen: 2, hebel: 2, kritik: 2};
+  const DFL = [Lern.t("Schwierigkeit: leicht", "Difficulty: easy"), Lern.t("Schwierigkeit: mittel", "Difficulty: medium"), Lern.t("Schwierigkeit: knifflig", "Difficulty: tricky")];
+  { const k1 = document.getElementById("mapw"); if (k1) k1.insertAdjacentHTML("beforebegin", `<p class="dfl">${Lern.t("Schwierigkeit:", "Difficulty:")} <span class="df d1"><i></i><i></i><i></i></span> ${Lern.t("leicht", "easy")} · <span class="df d2"><i></i><i></i><i></i></span> ${Lern.t("mittel", "medium")} · <span class="df d3"><i></i><i></i><i></i></span> ${Lern.t("knifflig", "tricky")}</p>`); }
   // Karten: Nummer im Lernpfad, Status, nächste Welt hervorheben
   Lern.PATH.forEach(([id, , path], i) => {
     const d = Lern.done(s, id), card = document.querySelector(`a.w[href="${path}"]`); if (d) n++;
     if (!card) return;
     card.insertAdjacentHTML("afterbegin", `<span class="no">${d ? "✓" : i + 1}</span>`);
     if (d) card.classList.add("done"); if (nxW && nxW[0] === id) card.classList.add("nx");
-    if (d || s[id]){ const x = document.createElement("span"); x.className = "st8"; x.textContent = d ? "✓ geschafft" : "besucht"; card.appendChild(x); }
+    if (d || s[id]){ const x = document.createElement("span"); x.className = "st8"; x.textContent = d ? Lern.t("✓ geschafft", "✓ done") : Lern.t("besucht", "visited"); card.appendChild(x); }
+    const df = DIFF[id] || 1; card.insertAdjacentHTML("afterbegin", `<span class="df d${df}" role="img" aria-label="${DFL[df - 1]}" title="${DFL[df - 1]}"><i></i><i></i><i></i></span>`);
   });
   // Tresor als letzte Station unter Welt 6 (gesperrt bis zum Endboss)
   { const fw = Lern.bossWon().f, T = Lern.t, last = [...document.querySelectorAll("details.kap")].pop(); let trO = false; try { trO = !!(JSON.parse(localStorage.getItem("satsland-tresor")) || {}).open; } catch(e){}
@@ -569,6 +578,8 @@ html.noscroll{overflow:hidden}
       if (now) g += `<circle cx="${cx}" cy="${cy}" r="${r + 34}" fill="url(#mglow)"/><circle class="spin" cx="${cx}" cy="${cy}" r="${r + 10}" fill="none" stroke="#ffc94d" stroke-width="4" stroke-dasharray="7 7"/>`;
       g += `<g class="${now ? "curr" : ""}"><ellipse cx="${cx}" cy="${cy + 8}" rx="${r}" ry="${r * .92}" fill="${lip}" stroke="#0a0d26" stroke-width="3"/><circle class="nb" cx="${cx}" cy="${cy}" r="${r}" fill="${base}" stroke="#0a0d26" stroke-width="3"/><ellipse cx="${cx - r * .3}" cy="${cy - r * .45}" rx="${r * .38}" ry="${r * .2}" fill="#fff" opacity="${locked ? .08 : .3}"/>
         <g opacity="${locked && !boss ? .8 : 1}" class="${boss ? "mboss" + (ok ? " beat" : "") : ""}"${boss && ok ? ' filter="url(#fgray)"' : boss && !L.seen(n.k) ? ' filter="url(#fshd)"' : ""}>${art(boss ? L.BOSSES[n.k][0] : L.CARD[n.id], cx, cy, boss ? r * 1.75 : r * 1.3)}</g></g>`;
+      if (!boss){ const dv = (L.DIFF || {})[n.id] || 1, dc = ["#34d982", "#ffc94d", "#ff8a4d"][dv - 1], bx = cx - r * .78, by = cy + r * .62;
+        g += `<g aria-hidden="true"><rect x="${bx - 12}" y="${by - 10}" width="24" height="19" rx="6" fill="#0b0f2a" stroke="#0a0d26" stroke-width="2"/>${[0, 1, 2].map(k => `<rect x="${bx - 7.5 + k * 5.5}" y="${by + 5 - (4 + k * 3)}" width="4" height="${4 + k * 3}" rx="1.2" fill="${k < dv ? dc : "rgba(255,255,255,.2)"}"/>`).join("")}</g>`; }
       if (ok) g += `<circle cx="${cx + r * .75}" cy="${cy - r * .7}" r="10" fill="#fff" stroke="#0a0d26" stroke-width="2.5"/><path d="M${cx + r * .75 - 5} ${cy - r * .7}l3.5 3.5 6.5-7.5" fill="none" stroke="#178a4c" stroke-width="3" stroke-linecap="round"/>`;
       g += chip(cx + side * (r + 8), side ? cy : boss ? cy - r - (now ? 58 : 20) : cy + r + 24, lab, side, boss ? "#ffb3c2" : now ? "#ffc94d" : ok ? "#ffe2b8" : lt ? "#f6e3ee" : "#9aa2c8", boss ? "rgba(58,20,40,.92)" : lt ? "rgba(70,30,70,.86)" : "rgba(11,15,42,.88)", boss ? 13 : 12.5);
       // Sprechblase zuletzt zeichnen (liegt dann oben) und vom nächsten Knoten weg schieben
