@@ -932,15 +932,35 @@ const Lern = (() => {
   // ---------- Ton & Vibration (ohne Audio-Dateien, per Web Audio erzeugt; abschaltbar) ----------
   const SND = "satsland-sound"; let AC = null;
   const sndOn = () => { try { return localStorage.getItem(SND) !== "0"; } catch(e){ return true; } };
-  function tone(f, d, type = "sine", v = .12, delay = 0, slide = 0){
+  // Alle Klänge werden selbst erzeugt (Web Audio), keine fremden Dateien, keine Lizenzfragen. MASTER = Gesamtlautstärke
+  let MASTER = null; const out = () => { if (!MASTER){ MASTER = AC.createGain(); MASTER.gain.value = .7; MASTER.connect(AC.destination); } return MASTER; };
+  function tone(f, d, type = "sine", v = .12, delay = 0, slide = 0, vib = 0){
     const t0 = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0);
     if (slide) o.frequency.exponentialRampToValueAtTime(slide, t0 + d);
-    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + .01); g.gain.exponentialRampToValueAtTime(.001, t0 + d);
-    o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0 + d + .05); }
+    if (vib){ const l = AC.createOscillator(), lg = AC.createGain(); l.frequency.value = 5.5; lg.gain.value = vib; l.connect(lg).connect(o.frequency); l.start(t0); l.stop(t0 + d + .05); }
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + Math.min(.08, d / 4)); g.gain.exponentialRampToValueAtTime(.001, t0 + d);
+    o.connect(g).connect(out()); o.start(t0); o.stop(t0 + d + .05); }
+  // Rauschen durch einen Filter: Meer, Wusch, Platscher, Donner
+  function noise(d, v = .1, delay = 0, f0 = 800, f1 = 0, type = "lowpass", q = .7, att = .05){
+    const t0 = AC.currentTime + delay, n = Math.ceil(AC.sampleRate * d), buf = AC.createBuffer(1, n, AC.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+    const src = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = buf; fl.type = type; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t0); if (f1) fl.frequency.exponentialRampToValueAtTime(f1, t0 + d);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + att); g.gain.exponentialRampToValueAtTime(.001, t0 + d);
+    src.connect(fl).connect(g).connect(out()); src.start(t0); src.stop(t0 + d + .05); }
+  const bubbles = (n, delay, v = .05) => { for (let i = 0; i < n; i++){ const f = 500 + Math.random() * 900; tone(f, .09, "sine", v, delay + i * .07 + Math.random() * .05, f * 1.9); } };
+  const whale = (delay, v = .09) => { tone(210, 1.6, "sine", v, delay, 120, 6); tone(420, 1.4, "sine", v * .35, delay + .05, 250, 9); };
+  // Intro-Film: eigene Klangszene je Bild
+  const FILM = [
+    () => { noise(2.4, .07, 0, 300, 900, "lowpass", .5, 1.1); whale(.4); [1568, 2093, 2637].forEach((f, i) => tone(f, .5, "sine", .035, 1.2 + i * .09)); },
+    () => { noise(.45, .09, 0, 400, 3500, "bandpass", 1.2, .15); bubbles(10, .2); [784, 880, 1047, 1175, 1319, 1568].forEach((f, i) => tone(f, .35, "sine", .045, .9 + i * .14)); },
+    () => { tone(95, 1.1, "sine", .2, 0, 32); noise(1.2, .12, 0, 1800, 120, "lowpass", .9, .01); [110, 116.5, 164.8].forEach(f => tone(f, 1.8, "sawtooth", .03, .35, f * .97)); tone(1760, .12, "square", .025, 1.05); tone(1760, .12, "square", .025, 1.25); },
+    () => { [523, 659, 784, 988].forEach((f, i) => { tone(f, .14, "triangle", .07, .3 + i * .45, f * 1.5); bubbles(2, .32 + i * .45, .03); }); whale(2.15, .1); noise(.6, .08, 2.6, 2500, 600, "bandpass", .8, .02); },
+    () => { noise(1.4, .06, 0, 200, 2400, "lowpass", .6, 1); [523, 659, 784, 1047].forEach((f, i) => tone(f, .32, "triangle", .1, .5 + i * .12)); [523, 659, 784, 1047].forEach(f => tone(f, 1.6, "triangle", .05, 1.05)); [2093, 2637, 3136].forEach((f, i) => tone(f, .25, "sine", .03, 1.2 + i * .07)); }];
   const VIB = {ok: 15, no: [40, 40, 40], hit: 30, ko: [60, 40, 140], lose: [150], lvl: [20, 40, 20]};
   const SFX = {click: () => tone(700, .05, "triangle", .04),
     ok: () => { tone(660, .12, "triangle", .12); tone(990, .2, "triangle", .12, .08); },
-    no: () => tone(240, .28, "square", .05, 0, 130),
+    no: () => { tone(330, .22, "sine", .1, 0, 196); tone(247, .26, "sine", .07, .1, 165); },
     coin: () => { tone(988, .07, "square", .04); tone(1319, .22, "square", .04, .06); },
     hit: () => { tone(160, .2, "square", .09, 0, 55); tone(1400, .06, "triangle", .06); },
     ko: () => { tone(90, .5, "sawtooth", .07, 0, 40); [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, "triangle", .11, .15 + i*.1)); },
@@ -949,6 +969,8 @@ const Lern = (() => {
     star: () => tone(1100 + Math.random()*300, .18, "sine", .1),
     lure: () => [784, 988, 1175, 988, 1319].forEach((f, i) => tone(f, .32, "sine", .07, i*.16)),
     sour: () => { tone(622, .3, "sine", .06, 0, 560); tone(659, .3, "sine", .05, 0, 520); }};
+  function film(i){ if (window.__sweep || !sndOn() || (i === 0 && (!AC || AC.state !== "running"))) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); (FILM[i] || (() => {}))(); } catch(e){} }
+  const setSnd = on => { try { localStorage.setItem(SND, on ? "1" : "0"); } catch(e){} document.querySelectorAll(".snd").forEach(b => b.dispatchEvent(new Event("sndsync"))); };
   function sfx(k){ if (window.__sweep) return;
     if (!sndOn()) return;
     try { if (navigator.vibrate && VIB[k]) navigator.vibrate(VIB[k]); } catch(e){}
@@ -961,7 +983,7 @@ const Lern = (() => {
     top.querySelectorAll('a[href*="lexikon"],a[href*="ausruestung"]').forEach(lx => { if (lx.querySelector(".tlb")) return; const m = lx.textContent.trim().match(/^(\S+)\s+(.+)$/); if (m) lx.setAttribute("aria-label", m[2]); lx.innerHTML = lx.innerHTML.replace(/^(\S+)\s+(.+)$/, '$1<span class="tlb"> $2</span>'); });
     const b = document.createElement("button"); b.type = "button"; b.className = "snd";
     const upd = () => { b.innerHTML = `${sndOn() ? "🔊" : "🔇"}<span class="tlb"> ${sndOn() ? t("Ton an", "Sound on") : t("Ton aus", "Sound off")}</span>`; b.title = sndOn() ? t("Ton & Vibration aus", "Sound & vibration off") : t("Ton & Vibration an", "Sound & vibration on"); b.setAttribute("aria-label", b.title); };
-    b.onclick = () => { try { localStorage.setItem(SND, sndOn() ? "0" : "1"); } catch(e){} upd(); sfx("click"); }; upd();
+    b.onclick = () => { try { localStorage.setItem(SND, sndOn() ? "0" : "1"); } catch(e){} upd(); sfx("click"); }; upd(); b.addEventListener("sndsync", upd);
     // Spenden-Knopf (⚡) rechts neben dem Ton-Knopf, führt zur Spendenbox auf der Über-Seite
     const base = (document.querySelector('script[src*="lern.js"]')?.getAttribute("src") || "lern.js").replace(/lern\.js.*$/, "");
     const r = document.createElement("span"); r.className = "tright";
@@ -1127,6 +1149,7 @@ const Lern = (() => {
     });
   }
   function init(){
+    if (here) document.addEventListener("click", e => { const b = e.target.closest(".wrap section.card button"); if (b && !b.closest("#quiz,.qz,details.qz") && !b.disabled) sfx("click"); }, true);
     bigpic(); diet(); addEventListener("DOMContentLoaded", () => setTimeout(diet, 0));
     badge(); sndBtn(); intro(); stand(); glossify(); glueGl(); glue(); reveal(); guide(); setTimeout(titles, 1500);
     if (here && CARD[here]){ const h = document.querySelector("h1"); if (h && !h.previousElementSibling){ const i = document.createElement("span"); i.className = "wico"; i.setAttribute("aria-hidden", "true"); i.innerHTML = art(CARD[here]); h.before(i);
@@ -1209,7 +1232,7 @@ const Lern = (() => {
     box.innerHTML = rows.join("") + tip;
   }
 
-  return {MIN, LANG, EN, t, suche, wissen, KURZ, kurzOn, kurzActive, cur, setLang, DATA, DSTAND, DSTAND_L: EN ? dEN(DSTAND) : DSTAND, dEN, height, heightF, PRICE: {USD: 46500, EUR: 43100}, api, sfx, review, repDue, shareCard, calm, calmToggle, PRO, proOf, TITLES, syncExport, syncImport, TITLES_LIST, titles, finalCard, GLOSSAR, nextStep, PATH, CHAPTERS, ART, art, BOSSES, boss, bossWon, bossCard, seen, bossName, bossArt, CARD, daily, streak, say, GK, chapterOf, LEVELS, level, count, load, done, visit, quiz, renderNext, nextAfter, sha256, confetti, toast};
+  return {MIN, LANG, EN, t, suche, wissen, KURZ, kurzOn, kurzActive, cur, setLang, DATA, DSTAND, DSTAND_L: EN ? dEN(DSTAND) : DSTAND, dEN, height, heightF, PRICE: {USD: 46500, EUR: 43100}, api, sfx, film, sndOn, setSnd, review, repDue, shareCard, calm, calmToggle, PRO, proOf, TITLES, syncExport, syncImport, TITLES_LIST, titles, finalCard, GLOSSAR, nextStep, PATH, CHAPTERS, ART, art, BOSSES, boss, bossWon, bossCard, seen, bossName, bossArt, CARD, daily, streak, say, GK, chapterOf, LEVELS, level, count, load, done, visit, quiz, renderNext, nextAfter, sha256, confetti, toast};
 })();
 // Offline-Betrieb und „Zum Startbildschirm hinzufügen“: Service Worker der ganzen Seite anmelden
 try { const me = document.currentScript && document.currentScript.src; if (me && "serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href))
