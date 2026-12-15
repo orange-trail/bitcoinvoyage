@@ -1091,12 +1091,20 @@ const Lern = (() => {
       ["🧱", t("Block", "Block"), t("Der Block hängt sich an die Kette.", "The block joins the chain."), "blockchain", ["blockchain"]],
       ["🛡️", t("Nodes prüfen", "Nodes check"), t("Tausende Computer prüfen jede Regel.", "Thousands of computers check every rule."), "nodes", ["nodes", "konsens"]],
       ["✅", t("Bestätigt", "Confirmed"), t("Jeder neue Block macht sie sicherer.", "Every new block makes it safer."), "reise", []]];
-    const home = document.getElementById("bigpic"), all = here === "reise", at = F.findIndex(f => f[4].includes(here));
-    if (!home && !all && at < 0) return;
+    const home = document.getElementById("bigpic"), full = document.getElementById("bigview"), all = here === "reise", at = F.findIndex(f => f[4].includes(here));
+    if (!home && !full && !all && at < 0) return;
     const pre = home ? "" : "../";
     const step = (f, i) => `<a class="bp${!home && (all || i === at) ? " on" : ""}" href="${pre}${f[3]}/"><span class="bpi">${f[0]}</span><b>${f[1]}</b>${home ? `<small>${f[2]}</small>` : ""}</a>`;
     const html = F.map(step).join(`<i class="bpa" aria-hidden="true">→</i>`);
-    if (home){ home.setAttribute("aria-label", t("Das große Bild", "The big picture")); home.innerHTML = `<h2>🗺️ ${t("Das große Bild: So reist eine Bitcoin-Zahlung", "The big picture: how a bitcoin payment travels")}</h2><p class="muted" style="margin:4px 0 12px">${t("7 Stationen, jede ist ein Level. Tipp auf eine Station.", "7 stops, each one is a level. Tap a stop.")}<span class="bpsw"> ${t("Wisch zur Seite →", "Swipe sideways →")}</span></p><div class="bpf home">${html}</div>`; return; }
+    if (home || full){
+      const cards = `<p class="muted" style="margin:4px 0 12px">${t("7 Stationen, jede ist ein Level. Tipp auf eine Station.", "7 stops, each one is a level. Tap a stop.")}<span class="bpsw"> ${t("Wisch zur Seite →", "Swipe sideways →")}</span></p><div class="bpf home">${html}</div>`;
+      if (full) full.innerHTML = `<h3 style="margin:4px 0 0">🧭 ${t("So reist eine Bitcoin-Zahlung", "How a bitcoin payment travels")}</h3>` + cards;
+      if (home){ const st = load(), fresh = !PATH.some(([id]) => st[id]);
+        if (!fresh){ home.remove(); return; }
+        home.setAttribute("aria-label", t("Das große Bild", "The big picture"));
+        home.innerHTML = `<div class="bpc"><b class="bpt">🗺️ ${t("So reist eine Bitcoin-Zahlung", "How a bitcoin payment travels")}</b><div class="bpl" aria-hidden="true"><span class="bpline"></span><span class="bpcoin">₿</span>${F.map(f => `<span class="bpd">${f[0]}</span>`).join("")}</div></div>
+          <details class="bpx"><summary>${t("Wie funktioniert das? Zeig mir die 7 Schritte", "How does it work? Show me the 7 steps")}</summary>${cards}</details>`; }
+      return; }
     const box = document.createElement("nav"); box.className = "bpw"; box.setAttribute("aria-label", t("Das große Bild", "The big picture"));
     box.innerHTML = `<small class="bph">🗺️ ${all ? t("Dieses Level zeigt den ganzen Weg", "This level shows the whole journey") : t("Hier bist du im großen Bild", "This is where you are in the big picture")}</small><div class="bpf">${html}</div>`;
     const anchor = document.querySelector(".wrap .tldr") || document.querySelector(".wrap p.lead"); if (anchor) anchor.after(box);

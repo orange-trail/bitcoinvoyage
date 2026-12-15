@@ -720,3 +720,21 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 .fl.bad .s{border-color:rgba(255,107,107,.35)} .fl.bad .s:last-child{background:rgba(255,107,107,.12)} .fl.good .s{border-color:rgba(52,217,130,.35)} .fl.good .s:last-child{background:rgba(52,217,130,.12)}
 .flh{display:block;font-size:13px;font-weight:800;margin:12px 0 6px} .flh.bad{color:#ff6b6b} .flh.good{color:#34d982}
 @media (max-width:420px){ .fl{gap:2px} .fl .s{padding:8px 3px;font-size:11px} .fl .s b{font-size:11.5px} .fl .s i{font-size:22px} .fl .s i img.em{width:22px;height:22px} .fl .fla{font-size:11px} }
+
+/* Großes Bild kompakt (nur für Neue) */
+#bigpic{padding:14px 16px 10px} .bpt{display:block;font-size:15px;margin-bottom:10px}
+.bpl{position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
+.bpline{position:absolute;left:18px;right:18px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,201,77,.55) 0 8px,transparent 8px 14px)}
+.bpd{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#151a3d;border:1px solid var(--line);font-size:20px} .bpd img.em{width:22px;height:22px;margin:0}
+.bpcoin{position:absolute;z-index:2;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 8px;border-radius:50%;background:#f7931a;color:#fff;font:900 13px/22px var(--f-num);text-align:center;box-shadow:0 0 12px rgba(247,147,26,.8);opacity:0;animation:bpRun 3.2s .8s ease-in-out both}
+@keyframes bpRun{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 38px);opacity:0}}
+html.calm .bpcoin{display:none}
+.bpx{margin-top:10px} .bpx summary{cursor:pointer;color:var(--gold);font-weight:800;font-size:14px;list-style:none} .bpx summary::-webkit-details-marker{display:none} .bpx summary::after{content:" ▾"} .bpx[open] summary::after{content:" ▴"}
+#bigview{margin-top:6px} .path.asbig details.kap,.path.asbig .dfl,.path.asbig .trwrap{display:none}
+@media (max-width:420px){ .vsw button img.em{display:none} }
+
+/* 30-Sekunden-Box als Bildfolge */
+.tldr{max-width:none} .tldr ul{list-style:none;padding:0;gap:8px;counter-reset:tl}
+.tldr li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(52,217,130,.2)}
+.tldr .tli{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-size:24px;background:radial-gradient(circle at 30% 25%,rgba(52,217,130,.3),rgba(52,217,130,.06) 70%);border:1px solid rgba(52,217,130,.35)} .tldr .tli img.em{width:26px;height:26px;margin:0}
+@media (min-width:760px){ .tldr ul{grid-template-columns:repeat(3,minmax(0,1fr))} .tldr li{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:start;padding:12px} .tldr .tli{width:54px;height:54px;font-size:30px} .tldr .tli img.em{width:32px;height:32px} }
