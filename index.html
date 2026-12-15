@@ -111,7 +111,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.stats .bar u,.resume::before{animation:none}}
 
 .resume{margin-top:12px} .wrap > .top .lvl{display:none} .alt{margin:6px 4px 0;font-size:14px;color:var(--muted)} .alt a{color:var(--gold);font-weight:800}
-.card.path .ph{display:flex;align-items:center;gap:10px} .card.path .ph h2{margin:0;flex:1} .pinfo{margin:6px 0 0;font-size:14px}
+.card.path .ph{display:flex;align-items:center;gap:10px} .card.path .ph h2{margin:0;flex:1 0 auto;white-space:nowrap} .pinfo{margin:6px 0 0;font-size:14px}
 @media (max-width:420px){ .hero2 h1{font-size:26px} .stats b{font-size:16px} .vsw button{padding:7px 10px} }
 /* Profi-Pfad: Vertiefungen nach dem Kapitel-Boss */
 details.pro{margin-top:10px;border-radius:14px;border:2px dashed rgba(178,107,255,.55);padding:8px 10px;background:rgba(178,107,255,.06)}
@@ -151,7 +151,7 @@ details.fold[open] > summary{margin-bottom:12px}
 .ibox h2{margin:12px 0 6px;font:900 24px var(--f-display)} .ibox p{margin:0 0 16px;font-size:16px;line-height:1.5;color:var(--muted)} .ibox p b{color:var(--ink)}
 .ipic{display:grid;place-items:center;height:110px} .ipic img{border-radius:22%;filter:drop-shadow(0 8px 18px #0008)} .ipic .ib{width:96px;height:96px;display:block} .ipic .ib svg{width:100%;height:100%}
 .idots{display:flex;justify-content:center;gap:6px;margin-bottom:14px} .idots i{width:8px;height:8px;border-radius:50%;background:#3a4280} .idots i.on{background:var(--gold);width:22px;border-radius:4px}
-.ibox .ign{width:100%} .card.path.hl{animation:hlp 1.2s 2} @keyframes hlp{50%{box-shadow:0 0 0 4px #ffc94d,0 0 30px rgba(255,201,77,.6)}} .isk{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--muted);font:700 14px var(--f-body);cursor:pointer;padding:6px}
+.ibox .ign{width:100%} .card.path.hl,#bigpic.hl{animation:hlp 1.2s 2} @keyframes hlp{50%{box-shadow:0 0 0 4px #ffc94d,0 0 30px rgba(255,201,77,.6)}} .isk{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--muted);font:700 14px var(--f-body);cursor:pointer;padding:6px}
 .iwel{min-width:0;padding:30px clamp(14px,5vw,22px) 18px;background:radial-gradient(120% 70% at 50% 0%,#3a2f8a 0%,#1d2463 45%,#141a48 100%)}
 .iev{display:flex;align-items:center;justify-content:center;gap:2px;margin:4px 0 6px} .iev span{width:min(58px,14vw);height:min(58px,14vw);display:block;animation:ipop .5s var(--d) both} .iev span:last-child{width:min(76px,18vw);height:min(76px,18vw);filter:drop-shadow(0 0 14px rgba(255,201,77,.5))} .iev svg{width:100%;height:100%} .iev i{font-style:normal;font:900 22px var(--f-display);color:var(--gold);opacity:.7;animation:ipop .4s var(--d) both}
 @keyframes ipop{0%{transform:scale(.3) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
@@ -215,8 +215,8 @@ html.noscroll{overflow:hidden}
 <div class="wrap">
   <div class="top"><a data-i="k1" class="back" href="lexikon/">📖 Lexikon</a><a data-i="kA1" class="back" href="ausruestung/">🛠️ Ausrüstung</a></div>
   <header class="hero2"><img class="wico" id="heroIc" src="icon.svg" alt="" style="border-radius:22%"><div><h1 data-i="k2">Bitcoin <span>Voyage</span></h1><p data-i="k3">Vom Plankton zum Wal</p></div></header>
-  <section class="card" id="bigpic" aria-label="Das große Bild"></section>
   <div class="stats" id="stats"></div>
+  <section class="card" id="bigpic" aria-label="Das große Bild"></section>
   <a class="resume" id="resume" hidden></a>
   <a class="kwlink" id="kwlink" href="kurzweg/"></a>
   <div class="iostip" id="iosTip" hidden></div>
@@ -447,7 +447,7 @@ html.noscroll{overflow:hidden}
         const g = o.querySelector(".fgo"); g.addEventListener("click", e => e.stopPropagation());
         g.querySelector(".ign").onclick = () => { if (done) done(); };
         g.querySelector(".ikw").onclick = () => { if (done) done(); Lern.kurzOn(); };
-        g.querySelector(".ilook").onclick = () => { close(); const pc = document.querySelector(".card.path"); if (pc) setTimeout(() => { pc.scrollIntoView({behavior: "smooth", block: "start"}); pc.classList.add("hl"); setTimeout(() => pc.classList.remove("hl"), 2600); }, 380); };
+        g.querySelector(".ilook").onclick = () => { close(); const pc = document.getElementById("bigpic") || document.querySelector(".card.path"); if (pc) setTimeout(() => { pc.scrollIntoView({behavior: "smooth", block: "start"}); pc.classList.add("hl"); setTimeout(() => pc.classList.remove("hl"), 2600); }, 380); };
         setTimeout(() => g.querySelector(".ign").focus({preventScroll: true}), 300);
       } };
     o.querySelector(".fsk").onclick = e => { e.stopPropagation(); close(); };
