@@ -1003,7 +1003,7 @@ const Lern = (() => {
     const fail = !right, msg = fail ? t("Lies die Erklärungen unter den Fragen und versuch es gleich nochmal. Ab 1 richtigen Antwort ist das Level abgehakt.", "Read the explanations under the questions and try again right away. With 1 correct answer the level is ticked off.") : st === 3 ? t("Perfekt, alles richtig!", "Perfect, all correct!") : st === 2 ? t("Stark! Lies die eine Erklärung nochmal, dann sitzt alles.", "Strong! Read that one explanation again and you've got it all.") : t("Geschafft! Wiederhole das Quiz für mehr Sterne.", "Done! Repeat the quiz for more stars.");
     const o = document.createElement("div"); o.className = "lvdone"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", t("Level geschafft", "Level done"));
     o.innerHTML = `<div class="ldb"><small>${fail ? t("Noch nicht geschafft", "Not done yet") : first ? t("Level geschafft!", "Level done!") : t("Quiz wiederholt", "Quiz repeated")}</small><div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? "on" : ""}" style="animation-delay:${.25 + i*.28}s">★</span>`).join("")}</div>
-      <b class="sc">${t(`${right} von ${total} richtig`, `${right} of ${total} correct`)}</b><p>${msg}</p>${(() => { const q = document.getElementById("quiz"), sec = q && q.closest("section"), can = fail || !sec ? [] : [...sec.querySelectorAll(".learn > div > b:first-child")].slice(0, 3).map(b => b.textContent.trim());
+      <b class="sc">${t(`${right} von ${total} richtig`, `${right} of ${total} correct`)}</b><p>${msg}</p>${(() => { const q = document.getElementById("quiz"), sec = q && q.closest("section"), can = fail || !sec ? [] : [...sec.querySelectorAll(".learn > div > b:first-of-type")].slice(0, 3).map(b => b.textContent.trim());
         return can.length > 1 ? `<div class="can"><small>${t("Das weißt du jetzt", "Now you know")}</small><ul>${can.map((x, i) => `<li style="animation-delay:${.9 + i*.15}s">${x}</li>`).join("")}</ul></div>` : ""; })()}${(() => { const nx2 = LEVELS.find(l => l[0] > L.n);
         const RN = {Plankton: "plankton", Garnele: "shrimp", Krabbe: "crab", Fisch: "fish", Delfin: "dolphin", Hai: "shark", Wal: "whale", Buckelwal: "humpback whale"}, rn = n => EN ? RN[n] || n : n;
         const tx = rankUp ? (rankUp.art === "whale" ? t("<b>Planki ist ein Buckelwal!</b> Danke, dass du ihn bis hierher gebracht hast.", "<b>Planki is a humpback whale!</b> Thank you for bringing him this far.") : t(`<b>Planki ist gewachsen!</b> Jetzt: ${rankUp.ico} ${rankUp.name}.`, `<b>Planki has grown!</b> Now: ${rankUp.ico} ${rn(rankUp.name)}.`))
@@ -1082,7 +1082,28 @@ const Lern = (() => {
       const glow = w <= 1, n = glow ? 22 : 14;
       d.innerHTML = Array.from({length: n}, (_, i) => `<i class="${glow ? "lum" : "bb"}" style="left:${(i * 37.3 + 7) % 100}%;${glow ? `top:${(i * 53.7 + 11) % 100}%;` : ""}--s:${glow ? 3 + i % 4 : 5 + (i * 7) % 9}px;animation-duration:${glow ? 5 + i % 6 : 14 + (i * 5) % 12}s;animation-delay:-${(i * 1.7) % 12}s"></i>`).join("");
       document.body.prepend(d); }); } }
+  // Das große Bild: Weg einer Zahlung, auf der Startseite groß, in passenden Levels als Streifen mit "Du bist hier"
+  function bigpic(){
+    const F = [["👛", t("Wallet", "Wallet"), t("Du startest eine Zahlung.", "You start a payment."), "wallets", ["wallets", "seed", "einrichten", "senden"]],
+      ["✍️", t("Unterschrift", "Signature"), t("Dein Schlüssel unterschreibt sie.", "Your key signs it."), "schluessel", ["schluessel", "utxo"]],
+      ["🚉", t("Warteraum", "Waiting room"), t("Sie wartet mit anderen im Mempool.", "It waits with others in the mempool."), "bahnhof", ["bahnhof"]],
+      ["⛏️", t("Miner", "Miners"), t("Miner packen sie in einen Block.", "Miners pack it into a block."), "mining", ["mining", "hashing", "halving"]],
+      ["🧱", t("Block", "Block"), t("Der Block hängt sich an die Kette.", "The block joins the chain."), "blockchain", ["blockchain"]],
+      ["🛡️", t("Nodes prüfen", "Nodes check"), t("Tausende Computer prüfen jede Regel.", "Thousands of computers check every rule."), "nodes", ["nodes", "konsens"]],
+      ["✅", t("Bestätigt", "Confirmed"), t("Jeder neue Block macht sie sicherer.", "Every new block makes it safer."), "reise", []]];
+    const home = document.getElementById("bigpic"), all = here === "reise", at = F.findIndex(f => f[4].includes(here));
+    if (!home && !all && at < 0) return;
+    const pre = home ? "" : "../";
+    const step = (f, i) => `<a class="bp${!home && (all || i === at) ? " on" : ""}" href="${pre}${f[3]}/"><span class="bpi">${f[0]}</span><b>${f[1]}</b>${home ? `<small>${f[2]}</small>` : ""}</a>`;
+    const html = F.map(step).join(`<i class="bpa" aria-hidden="true">→</i>`);
+    if (home){ home.setAttribute("aria-label", t("Das große Bild", "The big picture")); home.innerHTML = `<h2>🗺️ ${t("Das große Bild: So reist eine Bitcoin-Zahlung", "The big picture: how a bitcoin payment travels")}</h2><p class="muted" style="margin:4px 0 12px">${t("7 Stationen, jede ist ein Level. Tipp auf eine Station.", "7 stops, each one is a level. Tap a stop.")}<span class="bpsw"> ${t("Wisch zur Seite →", "Swipe sideways →")}</span></p><div class="bpf home">${html}</div>`; return; }
+    const box = document.createElement("nav"); box.className = "bpw"; box.setAttribute("aria-label", t("Das große Bild", "The big picture"));
+    box.innerHTML = `<small class="bph">🗺️ ${all ? t("Dieses Level zeigt den ganzen Weg", "This level shows the whole journey") : t("Hier bist du im großen Bild", "This is where you are in the big picture")}</small><div class="bpf">${html}</div>`;
+    const anchor = document.querySelector(".wrap .tldr") || document.querySelector(".wrap p.lead"); if (anchor) anchor.after(box);
+    const on = box.querySelector(".bp.on"); if (on && !all) requestAnimationFrame(() => { const f = box.querySelector(".bpf"); f.scrollLeft = on.offsetLeft - f.clientWidth / 2 + on.offsetWidth / 2; });
+  }
   function init(){
+    bigpic();
     badge(); sndBtn(); intro(); stand(); glossify(); glueGl(); glue(); reveal(); guide(); setTimeout(titles, 1500);
     if (here && CARD[here]){ const h = document.querySelector("h1"); if (h && !h.previousElementSibling){ const i = document.createElement("span"); i.className = "wico"; i.setAttribute("aria-hidden", "true"); i.innerHTML = art(CARD[here]); h.before(i);
       const pk = proOf(here), k = pk >= 0 ? pk : chapterOf(here), c = CHAPTERS[k], p = document.createElement("p"); p.className = "chap"; p.innerHTML = pk >= 0 ? `🔬 Profi-Pfad · Welt ${k + 1} · ${c[0]} ${c[1]} · Vertiefung ${PRO[k].indexOf(here) + 1} von ${PRO[k].length}` : `${t("Welt", "World")} ${k + 1} · ${c[0]} ${c[1]} · Level ${k + 1}-${c[3].indexOf(here) + 1} ${t("von", "of")} ${c[3].length}${MIN[here] ? " · ⏱ " + t(`ca. ${MIN[here]} Min.`, `approx. ${MIN[here]} min`) : ""}`; i.after(p); } }
