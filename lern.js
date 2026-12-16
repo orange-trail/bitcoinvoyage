@@ -93,6 +93,8 @@ const Lern = (() => {
   function visit(id){ const s = load(); s[id] = Object.assign({}, s[id], {seen: Date.now()}); save(s); proGate(id); }
   // Profi-Pfad ist erst nach dem Boss der Welt frei: Seite sperren, Querverweise auf gesperrte Vertiefungen entschärfen
   const proOpen = k => !!bossWon()[k] || window.__devAll;
+  // Strömungs-Animation auf der Karte: Stand der Boss-Siege früh merken (auf jeder Seite), damit ein späterer Sieg immer erkannt wird
+  try { if (!localStorage.getItem("satsland-flow")) { const w = bossWon(); localStorage.setItem("satsland-flow", JSON.stringify([0, 1, 2, 3, 4, 5].filter(k => w[k]))); } } catch(e){}
   function proGate(id){ const k = proOf(id); if (k < 0 || proOpen(k) || done(load(), id)) return;
     const g = document.createElement("div"); g.className = "progate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true");
     g.innerHTML = `<div class="pgc"><div class="pga">${art("pk_plankton")}</div><h2>🔒 ${t("Profi-Pfad", "Pro path")}</h2><p>${t(`Diese Vertiefung gehört zu <b>Welt ${k + 1}</b> und wird frei, sobald du ${seen(k) ? "<b>" + BOSSES[k][1] + "</b>" : "den Boss dieser Welt"} besiegt hast.`, `This deep dive belongs to <b>World ${k + 1}</b> and unlocks once you have defeated ${seen(k) ? "<b>" + BOSSES[k][1] + "</b>" : "this world's boss"}.`)}</p><a class="btn" href="../">${t("Zum Lernpfad →", "To the learning path →")}</a></div>`;

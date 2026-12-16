@@ -759,3 +759,4 @@ html.calm .bslot.ok .bh,html.calm .hold .bslot{animation:none}
 .jwh{transform-box:fill-box;transform-origin:center;animation:jwh 4s ease-in-out infinite} @keyframes jwh{50%{transform:scale(1.12);opacity:.65}}
 .jws{transform-box:fill-box;transform-origin:center;animation:jws 3.2s ease-in-out infinite} @keyframes jws{0%,70%,100%{transform:scale(.6) rotate(0);opacity:.25}82%{transform:scale(1.25) rotate(45deg);opacity:1}}
 html.calm .jwh,html.calm .jws{animation:none} @media (prefers-reduced-motion:reduce){.jwh,.jws{animation:none}}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}   /* Knopf-Reihen: immer mit Abstand, brechen auf dem Handy um */
