@@ -13,12 +13,12 @@ window.BV_EN = {
     ["Act wisely", "Buy the right way, a savings plan instead of gut feeling, no leverage, and see through the myths."]
   ],
   titles: {extraschutz: "Extra Protection", einrichten: "Wallet Workshop", notfall: "Emergency Plan", geld: "Barter Island", geldgeschichte: "Money Time Travel", geldschoepfung: "Money Machine", cantillon: "Money Flow", knappheit: "Scarcity Meter", doppelt: "Copy Problem", wert: "Value Scale", risiken: "Risk Radar", reise: "Journey of a Payment", eigenschaften: "Money Duel", inflation: "Money & Inflation", halving: "Scarcity & Halving", geschichte: "Time Travel", wallets: "Wallet Check", seed: "Seed Trainer", senden: "Send & Receive", betrug: "Spot the Scam", krypto: "Coin Check", sparplan: "Savings Plan", fomo: "Emotion Coaster", hebel: "Leverage Trap", utxo: "Change Register", bahnhof: "Mempool Station", lightning: "Lightning", hashing: "Fingerprint Machine", schluessel: "Key Lab", blockchain: "Blockchain", mining: "Mining Workshop", nodes: "Node Watch", entropie: "Dice Seed", ableitung: "Seed Factory", sha256: "SHA-256 Inside", kurven: "Curve Lab", signaturen: "Signature Duel", adressen: "Address Zoo", merkle: "Merkle Tree", blockbau: "Build Your Block", hyperinflation: "Hyperinflation Files", goldstandard: "From Gold to Paper", vorlaeufer: "The Precursors", krimis: "Bitcoin Crime Files", satoshi: "Who Is Satoshi?", offline: "Bitcoin Without Internet", psycho: "Psychology Lab", lnnetz: "Lightning Under the Hood", quanten: "Quantum Check", kaufen: "First Purchase", mythen: "Myth Check", kritik: "Criticism Check", privatsphaere: "Trace Detective", script: "Script Lab", zyklen: "Price Roller Coaster", besitzer: "Who Owns Bitcoin?", start: "Bitcoin in 5 Minutes", konsens: "Agreement Lab", whitepaper: "Whitepaper Tour"},
-  levels: ["Plankton", "Shrimp", "Crab", "Fish", "Dolphin", "Shark", "Whale", "Humpback whale"],
+  levels: ["Grain of sand", "Shell", "Mother-of-pearl", "Small pearl", "Pearl", "Black pearl", "Pearl necklace", "Pearl of the deep"],
   praise: ["Strong! 💪", "Exactly!", "You've got it!", "Correct! Keep going."],
   oops: ["Close! Read the explanation.", "No problem, that's how you learn.", "Just missed. Now you know!"],
   tips: {
     notfall: "A plan instead of panic: how your family can reach your bitcoin in an emergency.",
-    "": "Follow the path level by level. With every level your rank rises, from plankton to humpback whale. I'll be with you!",
+    "": "Follow the path level by level. Like a pearl, your knowledge grows layer by layer, from a grain of sand to the pearl of the deep. I'll be with you!",
     whitepaper: "Nine pages that changed the world. Read along with me!",
     start: "Welcome! In 6 scenes I'll show you the big picture.",
     konsens: "Thousands of strangers, one ledger. How does that work without a boss?",
@@ -184,7 +184,7 @@ window.BV_EN = {
     ["Explorer", "Visited every world at least once"], ["Flawless", "Finished a world quiz without mistakes"], ["Perfectionist", "All world quizzes without mistakes"],
     ["Pizza connoisseur", "Finished the time travel"], ["Spark", "Daily challenge 3 days in a row"], ["Evergreen", "Daily challenge 7 days in a row"],
     ["Boss hunter", "Defeated the first boss"], ["Shine collector", "3 shiny boss cards"], ["Conqueror", "Defeated all world bosses"],
-    ["Satoshi's heir", "Defeated the final boss"], ["Humpback whale", "Finished all worlds"], ["Vocabulary", "Looked up 10 terms in the glossary"],
+    ["Satoshi's heir", "Defeated the final boss"], ["Globetrotter", "Finished all worlds"], ["Vocabulary", "Looked up 10 terms in the glossary"],
     ["Tinkerer", "Finished the first pro deep dive"], ["Cypherpunk", "Finished all pro deep dives"], ["Whitepaper reader", "Read all 13 sections of the whitepaper"],
     ["Night owl", "Studied between midnight and 4 a.m."]
   ],
@@ -587,7 +587,7 @@ window.BV_EN = {
 "🎣 Da ist ein Haken!": "🎣 There's a catch!",
 "🪞 Dein Spiegelbild ist besiegt! Die goldene Karte gehört dir.": "🪞 Your mirror image is defeated! The golden card is yours.",
 "Höchster Rang": "Highest rank",
-"Planki ist schon ein Buckelwal. Stark!": "Planki is already a humpback whale. Strong!",
+
 "Planki glaubt an dich. Gleich nochmal!": "Planki believes in you. Try again!",
 "Hier landen deine Quizfragen aus den Leveln. Sie kommen nach 1, 3, 7 und 21 Tagen zurück, damit das Wissen hängen bleibt.": "Your quiz questions from the levels land here. They come back after 1, 3, 7 and 21 days so the knowledge sticks.",
 "Finale · der letzte Schlag": "Finale · the final blow",
