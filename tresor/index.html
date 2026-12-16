@@ -119,6 +119,7 @@
 .ost .oq{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:8%;text-align:center}
 .ost .oq p{margin:0;font:900 clamp(20px,6vw,34px)/1.2 var(--f-display);color:#fff;opacity:0;animation:oQ .9s forwards} @keyframes oQ{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}} .ost .oq p + p{color:#ffc94d;animation-delay:1.8s} .ost .oq p:first-child{animation-delay:.4s}
 .ost .opk{left:50%;bottom:-4%;width:24%;aspect-ratio:1;transform:translateX(-50%);opacity:0;animation:oFade .8s 3.2s forwards,oBob 1.6s ease-in-out 3.2s infinite} @keyframes oBob{50%{translate:0 -6px}}
+.outro .odon{max-width:440px;margin:12px auto 0;font:600 14px/1.45 var(--f-body);color:#aab2d8;opacity:0;animation:oFade .6s 4.6s forwards} .outro .odon a{color:#ffc94d;font-weight:800;white-space:nowrap}
 .outro .oend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;opacity:0;animation:oFade .6s 3.6s forwards}
 @media (prefers-reduced-motion:reduce){ .outro *,.outro{animation-duration:.01s!important;animation-delay:0s!important} .ost .odraw{stroke-dashoffset:0} }
 </style>
@@ -316,8 +317,8 @@ function outro(done){
     const m = st.querySelector("#oPk"); if (m && m.beginElement) setTimeout(() => m.beginElement(), 300);
     st.querySelectorAll("[data-to]").forEach((b, j) => { const to = +b.dataset.to, t0 = performance.now() + 400 + j * 500; (function f(t){ const q = Math.max(0, Math.min(1, (t - t0) / 1100)); b.textContent = Math.round(to * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(f); })(t0); });
     if (i === 4){ const hl = st.querySelector("#oHl"), txt = "Chancellor on brink of second bailout for banks"; let c = 0; setTimeout(() => { typ = setInterval(() => { hl.textContent = txt.slice(0, ++c); if (c >= txt.length){ clearInterval(typ); hl.classList.add("dn"); const tr = st.querySelector("#oTr"); if (tr.textContent) tr.classList.add("on"); } }, 62); }, 500); }
-    if (i === S.length - 1){ cp.innerHTML = `<div class="oend"><button type="button" class="btn" id="oCert">🏅 ${T("Zur Urkunde", "To the certificate")}</button><button type="button" class="btn ghost" id="oAgain">↺ ${T("Nochmal ansehen", "Watch again")}</button></div>`;
-      o.querySelector("#oCert").onclick = close; o.querySelector("#oAgain").onclick = () => go(0); setTimeout(() => Lern.confetti && Lern.confetti(), 2200); return; }
+    if (i === S.length - 1){ cp.innerHTML = `<div class="oend"><button type="button" class="btn" id="oCert">🏅 ${T("Zur Urkunde", "To the certificate")}</button><button type="button" class="btn ghost" id="oAgain">↺ ${T("Nochmal ansehen", "Watch again")}</button></div><p class="odon">${T("Bitcoin Voyage ist kostenlos, ohne Werbung und ohne Konto. Wenn dir die Reise gefallen hat, freue ich mich über ein paar Sats.", "Bitcoin Voyage is free, with no ads and no account. If you enjoyed the voyage, I'd be happy about a few sats.")} <a href="#" id="oDon">${T("Unterstützen ⚡", "Support ⚡")}</a></p>`;
+      o.querySelector("#oCert").onclick = close; o.querySelector("#oAgain").onclick = () => go(0); o.querySelector("#oDon").onclick = e => { e.preventDefault(); close(); setTimeout(() => { const d = document.querySelector("#cert [data-spende]"); d && d.scrollIntoView({behavior: "smooth", block: "start"}); }, 500); }; setTimeout(() => Lern.confetti && Lern.confetti(), 2200); return; }
     tm = setTimeout(() => go(i + 1), sc.d); }
   o.querySelector("#ost").onclick = () => { if (i < S.length - 1) go(i + 1); };
   o.querySelector(".osk").onclick = () => i < S.length - 1 ? go(S.length - 1) : close();
