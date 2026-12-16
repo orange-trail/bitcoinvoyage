@@ -623,7 +623,7 @@ html.noscroll{overflow:hidden}
       if (cel < 5) g += fogBand(cel + 1, "lift");
       g += `<g id="cflow" aria-hidden="true" pointer-events="none" style="transition:opacity 1s"><path class="cseg" d="${d}" fill="none" stroke="#7ff6ff" stroke-width="${nar ? 14 : 16}" stroke-linecap="round" filter="url(#gl)"/><path class="cseg" d="${d}" fill="none" stroke="#e6fdff" stroke-width="5" stroke-linecap="round"/>
         <g class="cpk"><g>${art("pk_plankton", 0, 0, 50)}</g><animateMotion id="cmo" dur="2.4s" begin="indefinite" fill="freeze" path="${d}" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .3 1"/></g>
-        <g class="cmsg">${chip(W / 2, q(bi + 1)[1] - R - 62, cel < 5 ? Lern.t(`✨ Welt ${cel + 2} ist frei!`, `✨ World ${cel + 2} is open!`) : Lern.t("✨ Auf zur Schatzinsel!", "✨ On to treasure island!"), 0, "#0a0d26", "#7ff6ff", 15)}</g></g>`;
+        <g class="cmsg">${chip(W / 2, cel < 5 ? q(bi + 1)[1] - R - 62 : SURF + 46, cel < 5 ? Lern.t(`✨ Welt ${cel + 2} ist frei!`, `✨ World ${cel + 2} is open!`) : Lern.t("✨ Auf zur Schatzinsel!", "✨ On to treasure island!"), 0, "#0a0d26", "#7ff6ff", 15)}</g></g>`;
     }
     g += bubble;
     const fw = Lern.bossWon().f, finReady = [0, 1, 2, 3, 4, 5].every(k => won[k]), sx = W / 2, sy = peakY;
