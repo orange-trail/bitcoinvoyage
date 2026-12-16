@@ -755,3 +755,7 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 html.calm .bslot.ok .bh,html.calm .hold .bslot{animation:none}
 @media (max-width:560px){ .bslot{font-size:12px;padding:8px 6px 10px} .bslot .bh{width:46px;height:46px} .bpart{flex:1 1 100%} }
 @keyframes p-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* Rang-Abzeichen leben leicht: Lichthof atmet, Funkeln blinkt (dezent, abschaltbar über „Bewegung reduzieren“) */
+.jwh{transform-box:fill-box;transform-origin:center;animation:jwh 4s ease-in-out infinite} @keyframes jwh{50%{transform:scale(1.12);opacity:.65}}
+.jws{transform-box:fill-box;transform-origin:center;animation:jws 3.2s ease-in-out infinite} @keyframes jws{0%,70%,100%{transform:scale(.6) rotate(0);opacity:.25}82%{transform:scale(1.25) rotate(45deg);opacity:1}}
+html.calm .jwh,html.calm .jws{animation:none} @media (prefers-reduced-motion:reduce){.jwh,.jws{animation:none}}
