@@ -142,7 +142,7 @@ const Lern = (() => {
       if (new Date().getHours() < 4){ const tt = tget(); tt.owl = 1; tset(tt); }
       badge(); renderNext(id, root); titles(); if (first && done(load(), id) && typeof bvCount !== "undefined") bvCount.quiz(id, right, QUIZ.length);
       setTimeout(() => lvDone(right, QUIZ.length, first, after.name !== before.name ? after : null, after), 700);
-      if (after.name !== before.name) setTimeout(() => { const g = document.querySelector(".guide .gs"); if (g) g.innerHTML = art("pk_" + after.art); hop(); }, 900);
+      if (after.name !== before.name) setTimeout(() => { const g = document.querySelector(".guide .gs"); hop(); }, 900);
     }
   }
   // "Weiter mit …"-Karte am Seitenende
@@ -347,9 +347,9 @@ const Lern = (() => {
     };
   }
 
-  // ---------- Planki als Begleiter: entwickelt sich mit deinem Rang (Plankton → Buckelwal), erkennbar an der ₿-Mütze ----------
+  // ---------- Planki als Begleiter: bleibt immer Planki (Plankton mit ₿-Mütze). Dein Rang (Plankton → Buckelwal) ist davon getrennt ----------
   const TIPS = {
-    "": "Folge dem Pfad Level für Level. Mit jedem Level wachse ich ein Stück, bis ich ein Buckelwal bin!",
+    "": "Folge dem Pfad Level für Level. Mit jedem Level steigt dein Rang, vom Plankton bis zum Buckelwal. Ich begleite dich!",
     whitepaper: "Neun Seiten, die die Welt verändert haben. Lies mit mir!",
     start: "Willkommen! In 6 Szenen zeige ich dir das große Bild.",
     konsens: "Tausende Fremde, ein Kassenbuch. Wie geht das ohne Chef?",
@@ -422,7 +422,7 @@ const Lern = (() => {
     let off = false; try { off = localStorage.getItem(GK) === "1"; } catch(e){}
     if (off || !(here in TIPS) && here) return;
     const g = document.createElement("div"); g.className = "guide";
-    g.innerHTML = `<div class="gb"><span></span><button type="button" class="gx" aria-label="${t("Sprechblase schließen", "Close speech bubble")}">×</button></div><button type="button" class="gs" aria-label="${t("Planki fragen", "Ask Planki")}">${art("pk_" + level(count(load())).art)}</button>`;
+    g.innerHTML = `<div class="gb"><span></span><button type="button" class="gx" aria-label="${t("Sprechblase schließen", "Close speech bubble")}">×</button></div><button type="button" class="gs" aria-label="${t("Planki fragen", "Ask Planki")}">${art("pk_plankton")}</button>`;
     document.body.appendChild(g);
     const tip = () => !here && !count(load()) && document.getElementById("resume") ? "Willkommen! Ich bin Planki, noch ganz klein. Tipp oben auf den gelben Knopf, dann geht's mit Level 1 los." : TIPS[here] || TIPS[""];
     g.querySelector(".gs").onclick = () => { say(tip()); mood("wink", 3000); };
@@ -438,7 +438,7 @@ const Lern = (() => {
   let mTimer = 0, idleT = 0;
   const MOODS = {joy: "✨", wow: "💡", hmm: "❓", det: "💪", sleep: "Zz", wink: "👍", cool: "🏆"};
   function mood(m, ms = 2600){ const g = document.querySelector(".guide"), s = g && g.querySelector(".gs"); if (!s || window.__sweep) return;
-    const L = level(count(load())).art; clearTimeout(mTimer); g.dataset.mood = m || "";
+    const L = "plankton"; clearTimeout(mTimer); g.dataset.mood = m || "";
     s.innerHTML = art(m && L === "plankton" && ART["pk_plankton_" + m] ? "pk_plankton_" + m : "pk_" + L);
     const b = document.createElement("span"); b.className = "gmood"; b.setAttribute("aria-hidden", "true"); s.appendChild(b);
     b.textContent = m && L !== "plankton" ? MOODS[m] : ""; b.classList.toggle("on", !!(m && L !== "plankton"));
@@ -1030,9 +1030,9 @@ const Lern = (() => {
       <b class="sc">${t(`${right} von ${total} richtig`, `${right} of ${total} correct`)}</b><p>${msg}</p>${(() => { const q = document.getElementById("quiz"), sec = q && q.closest("section"), can = fail || !sec ? [] : [...sec.querySelectorAll(".learn > div > b:first-of-type")].slice(0, 3).map(b => b.textContent.trim());
         return can.length > 1 ? `<div class="can"><small>${t("Das weißt du jetzt", "Now you know")}</small><ul>${can.map((x, i) => `<li style="animation-delay:${.9 + i*.15}s">${x}</li>`).join("")}</ul></div>` : ""; })()}${(() => { const nx2 = LEVELS.find(l => l[0] > L.n);
         const RN = {Plankton: "plankton", Garnele: "shrimp", Krabbe: "crab", Fisch: "fish", Delfin: "dolphin", Hai: "shark", Wal: "whale", Buckelwal: "humpback whale"}, rn = n => EN ? RN[n] || n : n;
-        const tx = rankUp ? (rankUp.art === "whale" ? t("<b>Planki ist ein Buckelwal!</b> Danke, dass du ihn bis hierher gebracht hast.", "<b>Planki is a humpback whale!</b> Thank you for bringing him this far.") : t(`<b>Planki ist gewachsen!</b> Jetzt: ${rankUp.ico} ${rankUp.name}.`, `<b>Planki has grown!</b> Now: ${rankUp.ico} ${rn(rankUp.name)}.`))
-          : fail ? t("Planki glaubt an dich. Gleich nochmal!", "Planki believes in you. Try again!") : nx2 ? t(`Noch ${nx2[0] - L.n} Level, dann wird Planki ${/^(Garnele|Krabbe)$/.test(nx2[2]) ? "zur" : "zum"} ${nx2[1]} ${nx2[2]}.`, `${nx2[0] - L.n} more level${nx2[0] - L.n > 1 ? "s" : ""}, then Planki becomes a ${nx2[1]} ${rn(nx2[2])}.`) : t("Planki ist schon ein Buckelwal. Stark!", "Planki is already a humpback whale. Strong!");
-        return `<div class="pk${rankUp ? " up" : ""}"><span class="pka">${art("pk_" + L.art)}</span><p>${tx}<small>${t(`${L.n} von ${PATH.length} Level geschafft`, `${L.n} of ${PATH.length} levels done`)}</small></p></div>`; })()}
+        const tx = rankUp ? (rankUp.art === "whale" ? t("<b>Höchster Rang: Buckelwal!</b> Planki ist mächtig stolz auf dich.", "<b>Highest rank: humpback whale!</b> Planki is super proud of you.") : t(`<b>Neuer Rang!</b> Du bist jetzt: ${rankUp.ico} ${rankUp.name}.`, `<b>New rank!</b> You are now: ${rankUp.ico} ${rn(rankUp.name)}.`))
+          : fail ? t("Planki glaubt an dich. Gleich nochmal!", "Planki believes in you. Try again!") : nx2 ? t(`Noch ${nx2[0] - L.n} Level bis zum nächsten Rang: ${nx2[1]} ${nx2[2]}.`, `${nx2[0] - L.n} more level${nx2[0] - L.n > 1 ? "s" : ""} to the next rank: ${nx2[1]} ${rn(nx2[2])}.`) : t("Du hast den höchsten Rang: Buckelwal. Stark!", "You have the highest rank: humpback whale. Strong!");
+        return `<div class="pk${rankUp ? " up" : ""}"><span class="pka">${art(L.art)}</span><p>${tx}<small>${t(`${L.n} von ${PATH.length} Level geschafft`, `${L.n} of ${PATH.length} levels done`)}</small></p></div>`; })()}
       <div class="acts">${st < 3 ? `<button class="btn${fail ? "" : " ghost"}" type="button" data-again>🔄 ${t("Quiz nochmal", "Quiz again")}</button>` : ""}${nx && !fail ? `<a class="btn" href="${nx.getAttribute("href")}">${t("Weiter", "Next")}: ${nb ? nb.textContent : t("nächstes Level", "next level")} →</a>` : ""}<button class="btn ghost" type="button" data-stay>${t("Hier bleiben", "Stay here")}</button></div></div>`;
     document.body.appendChild(o);
     const close = () => o.remove(), again = o.querySelector("[data-again]");
@@ -1043,13 +1043,13 @@ const Lern = (() => {
     (o.querySelector("a.btn") || again || o.querySelector("button")).focus();
   }
 
-  // Rang-Aufstieg: Vollbild-Verwandlung von Planki (altes → neues Tier), danach geht es im Level-Dialog weiter
+  // Rang-Aufstieg: Vollbild mit altem → neuem Rang-Tier, danach geht es im Level-Dialog weiter
   function evo(up){
     const i = LEVELS.findIndex(l => l[3] === up.art); if (i < 1) return; const old = LEVELS[i - 1];
     const RN = {Plankton: "Plankton", Garnele: "Shrimp", Krabbe: "Crab", Fisch: "Fish", Delfin: "Dolphin", Hai: "Shark", Wal: "Whale", Buckelwal: "Humpback whale"}, nm = n => EN ? RN[n] || n : n;
-    const e = document.createElement("div"); e.className = "evo"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", t("Planki ist gewachsen", "Planki has grown"));
-    e.innerHTML = `<div class="evb"><div class="evr" aria-hidden="true"></div><div class="evs"><span class="evo1">${art("pk_" + old[3])}</span><span class="evo2">${art("pk_" + up.art)}</span><i class="evf"></i></div>
-      <small>${t("Rang-Aufstieg!", "Rank up!")}</small><h2>${t("Planki ist gewachsen!", "Planki has grown!")}</h2><p>${old[1]} ${nm(old[2])} <b>→</b> ${up.ico} <b>${nm(up.name)}</b></p>
+    const e = document.createElement("div"); e.className = "evo"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", t("Neuer Rang", "New rank"));
+    e.innerHTML = `<div class="evb"><div class="evr" aria-hidden="true"></div><div class="evs"><span class="evo1">${art(old[3])}</span><span class="evo2">${art(up.art)}</span><i class="evf"></i></div>
+      <small>${t("Rang-Aufstieg!", "Rank up!")}</small><h2>${t("Neuer Rang:", "New rank:")} ${nm(up.name)}</h2><p>${old[1]} ${nm(old[2])} <b>→</b> ${up.ico} <b>${nm(up.name)}</b></p>
       <button class="btn" type="button">${t("Weiter", "Continue")} ✨</button></div>`;
     document.body.appendChild(e); const b = e.querySelector("button"), close = () => { e.classList.add("out"); setTimeout(() => e.remove(), 300); };
     b.onclick = close; e.onclick = x => { if (x.target === e) close(); }; setTimeout(() => b.focus(), 50);
@@ -1063,7 +1063,7 @@ const Lern = (() => {
   function badge(){
     const L = level(count(load())), el = document.querySelector(".lvl") || document.createElement("a");
     el.className = "lvl"; el.href = here ? "../" : "#pth"; el.title = t("Dein Rang: mehr Level schaffen, um aufzusteigen", "Your rank: complete more levels to rise");
-    el.innerHTML = `<span class="li">${art("pk_" + L.art)}</span><span><b>${L.name}</b><small>${L.n} von ${PATH.length} Level</small></span><i><u style="width:${L.n/PATH.length*100}%"></u></i>`;
+    el.innerHTML = `<span class="li">${art(L.art)}</span><span><b>${L.name}</b><small>${L.n} von ${PATH.length} Level</small></span><i><u style="width:${L.n/PATH.length*100}%"></u></i>`;
     if (!el.parentNode){ const top = document.querySelector(".top"), back = document.querySelector(".wrap > .back");
       if (top) top.insertBefore(el, top.children[1] || null); else if (back) back.after(el); }
   }

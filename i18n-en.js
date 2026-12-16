@@ -18,7 +18,7 @@ window.BV_EN = {
   oops: ["Close! Read the explanation.", "No problem, that's how you learn.", "Just missed. Now you know!"],
   tips: {
     notfall: "A plan instead of panic: how your family can reach your bitcoin in an emergency.",
-    "": "Follow the path level by level. With every level I grow a bit, until I'm a humpback whale!",
+    "": "Follow the path level by level. With every level your rank rises, from plankton to humpback whale. I'll be with you!",
     whitepaper: "Nine pages that changed the world. Read along with me!",
     start: "Welcome! In 6 scenes I'll show you the big picture.",
     konsens: "Thousands of strangers, one ledger. How does that work without a boss?",
