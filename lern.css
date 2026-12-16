@@ -760,3 +760,16 @@ html.calm .bslot.ok .bh,html.calm .hold .bslot{animation:none}
 .jws{transform-box:fill-box;transform-origin:center;animation:jws 3.2s ease-in-out infinite} @keyframes jws{0%,70%,100%{transform:scale(.6) rotate(0);opacity:.25}82%{transform:scale(1.25) rotate(45deg);opacity:1}}
 html.calm .jwh,html.calm .jws{animation:none} @media (prefers-reduced-motion:reduce){.jwh,.jws{animation:none}}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}   /* Knopf-Reihen: immer mit Abstand, brechen auf dem Handy um */
+/* Reihenfolge-Spiel mit Weg und laufender Münze (kaufen, verkaufen) */
+.order{display:grid;gap:8px;margin-top:12px}
+.order button{text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 16px var(--f-body);cursor:pointer;transition:border-color .2s,background .2s}
+.order button:hover{border-color:var(--gold)} .order button.ok{border-color:var(--bull);background:rgba(52,217,130,.12);cursor:default} .order button.no{animation:p-shake .35s;border-color:var(--bear)}
+.order button i{font-style:normal;display:inline-grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--bull);color:#04240f;font:900 14px var(--f-num);margin-right:8px}
+.road{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center;margin-top:12px;padding:34px 6px 12px;border-radius:16px;background:#0b0f2a;border:2px solid #0d1230;box-shadow:inset 0 3px 10px rgba(0,0,0,.45)}
+.road:before{content:"";position:absolute;left:8%;right:8%;top:50px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 8px,transparent 8px 14px)}
+.road .st{position:relative;justify-self:center;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#060918;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.08);font:900 13px var(--f-num);color:rgba(255,255,255,.3)}
+.road .st.on{background:radial-gradient(circle at 30% 25%,#ffc94d,#f7931a);box-shadow:0 0 12px rgba(247,147,26,.5);animation:bSnap .45s cubic-bezier(.3,1.6,.5,1)} .road .st .em{width:20px;height:20px;margin:0}
+.road .st.end{width:40px;height:40px;border-radius:12px;box-shadow:0 0 0 2px rgba(255,201,77,.4)} .road .st.end.on{background:radial-gradient(circle at 30% 25%,#7df0b0,#34d982);box-shadow:0 0 22px rgba(52,217,130,.7)}
+.road .wk{position:absolute;top:4px;left:calc(6px + (100% - 12px) * var(--x));width:26px;height:26px;margin-left:-13px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0b0f2a;font:900 13px var(--f-num);box-shadow:0 3px 0 #0d1230;transition:left .55s cubic-bezier(.3,1.3,.5,1),background .3s;z-index:2}
+.road .wk.btc{background:#f7931a;color:#fff}
+html.calm .road .st.on,html.calm .road .wk{animation:none;transition:none}
