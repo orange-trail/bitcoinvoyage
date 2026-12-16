@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=133">
+<link rel="stylesheet" href="../lern.css?v=134">
 <style>
 /* Lernwelt "Bitcoin in 5 Minuten": nur seitenspezifische Teile, der Rest kommt aus lern.css */
 .idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:16px;line-height:1.5}
@@ -38,29 +38,13 @@
 .story.in{animation:slidein .35s} @keyframes slidein{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 .snav{display:flex;align-items:center;gap:8px;margin-top:10px} .snav .dots{flex:1;display:flex;gap:5px;justify-content:center} .snav .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer} .snav .dots i.on{background:var(--gold);transform:scale(1.25)}
 .match{margin-top:12px}
-.bld{position:relative;padding:12px;border-radius:20px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),#0b0f2a;border:2px solid #0d1230;box-shadow:inset 0 3px 10px rgba(0,0,0,.45)}
 .bslots{display:grid;grid-template-columns:1fr 1fr;gap:64px 70px}
-.bslot{position:relative;display:grid;gap:8px;align-content:start;justify-items:center;text-align:center;padding:10px 8px 12px;border-radius:16px;border:2px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);color:var(--muted);font:700 13px/1.3 var(--f-body);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
-.bslot .bh{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#060918;box-shadow:inset 0 3px 8px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.06);font:900 22px var(--f-num);color:rgba(255,255,255,.25)}
-.bslot .bh img.em{width:30px;height:30px;margin:0}
-.match.hold .bslot:not(.ok){border-color:rgba(255,201,77,.7);animation:bPulse 1s infinite} @keyframes bPulse{50%{background:rgba(255,201,77,.08)}}
-.bslot.ok{border-style:solid;border-color:rgba(52,217,130,.6);background:rgba(52,217,130,.08);color:var(--ink);cursor:default}
-.bslot.ok .bh{background:radial-gradient(circle at 30% 25%,#ffc94d,#f7931a);box-shadow:0 0 18px rgba(247,147,26,.6);animation:bSnap .45s cubic-bezier(.3,1.6,.5,1)} @keyframes bSnap{from{transform:scale(1.6) rotate(-20deg);opacity:.2}}
-.bslot.ok .bs{display:block;font-size:12px;color:var(--bull);font-weight:800}
-.bslot .bs{display:none}
-.bslot.no{animation:p-shake .35s;border-color:var(--bear)}
 .bcore{position:absolute;left:50%;top:50%;width:96px;height:96px;transform:translate(-50%,-50%);pointer-events:none}
 .bcore svg{width:100%;height:100%;overflow:visible} .bcore .q{fill:#1c2350;stroke:#0d1230;stroke-width:3;transition:fill .5s}
 .bcore .q.on{fill:#f7931a} .bcore .wire{stroke:rgba(255,255,255,.12);stroke-width:4;stroke-dasharray:5 6;transition:stroke .4s} .bcore .wire.on{stroke:#ffc94d;animation:bFlow .8s linear infinite} @keyframes bFlow{to{stroke-dashoffset:-22}}
 .bcore .b{font:900 40px Arial Black,Arial;fill:#fff;opacity:.15;transition:opacity .4s} .bcore.done .b{opacity:1}
 .bcore.done svg{animation:bSpin 1.2s cubic-bezier(.3,1.4,.5,1)} .bcore.done{filter:drop-shadow(0 0 18px rgba(247,147,26,.8))} @keyframes bSpin{from{transform:rotateY(0)}to{transform:rotateY(720deg)}}
 html.calm .bcore.done svg,html.calm .bslot.ok .bh,html.calm .match.hold .bslot{animation:none}
-.btrh{margin:14px 0 8px;font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.03em}
-.btray{display:flex;flex-wrap:wrap;gap:8px}
-.bpart{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:14px;border:2px solid rgba(255,201,77,.35);background:linear-gradient(180deg,#2a2f63,#1b2050);box-shadow:0 4px 0 #0d1230;color:var(--ink);font:700 14px/1.25 var(--f-body);text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.bpart i{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:radial-gradient(circle at 30% 25%,#ffc94d,#f7931a);font-style:normal;font-size:20px} .bpart i img.em{width:22px;height:22px;margin:0}
-.bpart:hover{transform:translateY(-2px)} .bpart.sel{transform:translateY(-4px) scale(1.03);border-color:var(--gold);box-shadow:0 8px 0 #0d1230,0 0 18px rgba(255,201,77,.45)}
-.btray.nudge{animation:shake .4s}
 @media (max-width:560px){ .bslots{gap:58px 36px} .bcore{width:78px;height:78px} .bslot{font-size:12px;padding:8px 6px 10px} .bslot .bh{width:46px;height:46px} .bpart{flex:1 1 100%} }
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{var bl=localStorage.getItem("bv-lang");if(!bl){bl=/^de/i.test(navigator.language||"")?"de":"en";localStorage.setItem("bv-lang",bl)}if(bl==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=19"><\/script>')}}catch(e){}</script>
@@ -150,7 +134,7 @@ $("match").onclick = e => { const b = e.target.closest("button"); if (!b || b.cl
     Lern.sfx("coin"); pick = -1; $("match").classList.remove("hold"); solved++;
     if (solved === PR.length){ $("bTrH").textContent = ""; setTimeout(() => { $("bCore").classList.add("done"); Lern.sfx("lvl"); }, 250);
       $("mRes").innerHTML = Lern.t(`<div class="res ${err ? "warn" : "ok"}"><strong>${err ? "Geschafft!" : "Perfekt, du hast Bitcoin verstanden!"}</strong>Genau diese vier Bausteine machen Bitcoin aus. Jetzt geht es in die Details. <button class="btn" type="button" id="mA" style="margin-top:8px">↺ Nochmal</button></div>`, `<div class="res ${err ? "warn" : "ok"}"><strong>${err ? "Done!" : "Perfect, you've understood Bitcoin!"}</strong>These exact four building blocks make up Bitcoin. Now on to the details. <button class="btn" type="button" id="mA" style="margin-top:8px">↺ Again</button></div>`); $("mA").onclick = match; Lern.confetti && Lern.confetti();} }
-  else { err++; Lern.sfx("no"); b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); } };
+  else { err++; Lern.sfx("no"); b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 600); } };
 match();
 
 const QUIZ = [[Lern.t("Wer hat eine Kopie der Bitcoin-Blockchain?", "Who has a copy of the Bitcoin blockchain?"), [Lern.t("Nur Satoshi, der Erfinder", "Only Satoshi, the inventor"), Lern.t("Tausende Nodes auf der ganzen Welt", "Thousands of nodes all over the world"), Lern.t("Eine einzige Bank in der Schweiz", "One single bank in Switzerland"), Lern.t("Niemand, sie ist geheim", "Nobody, it is kept secret")], 1, Lern.t("Jeder kann eine Node betreiben. Tausende tun es und prüfen jede Zahlung selbst.", "Anyone can run a node. Thousands do, and check every payment themselves.")], [Lern.t("Wie oft wird im Schnitt ein neuer Block angehängt?", "How often is a new block attached on average?"), [Lern.t("Etwa jede Sekunde", "About every second"), Lern.t("Etwa alle 10 Minuten", "About every 10 minutes"), Lern.t("Etwa einmal im Jahr", "About once a year"), Lern.t("Nie, sie ist fertig", "Never, it is finished")], 1, Lern.t("Im Schnitt alle 10 Minuten, dafür sorgt die Difficulty-Anpassung.", "Every 10 minutes on average, the difficulty adjustment makes sure of that.")], [Lern.t("Was beweist, dass dir Bitcoin gehören?", "What proves that bitcoin belong to you?"), [Lern.t("Dein Name, der im öffentlichen Kassenbuch eingetragen ist", "Your name, entered in the public ledger"), Lern.t("Dein privater Schlüssel, mit dem du unterschreiben kannst", "Your private key, which you can sign with"), Lern.t("Dein Personalausweis, den du bei der Wallet hinterlegst", "Your ID card, which you deposit with the wallet"), Lern.t("Ein Kaufvertrag mit einer anerkannten Bitcoin-Firma", "A purchase contract with a recognised Bitcoin company")], 1, Lern.t("Bitcoin kennt keine Namen. Wer den Schlüssel hat, kann ausgeben. (Bei Multisig-Wallets braucht es mehrere Schlüssel.)", "Bitcoin knows no names. Whoever has the key can spend. (Multisig wallets need several keys.)")]];
