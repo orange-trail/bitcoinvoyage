@@ -65,6 +65,62 @@
 @keyframes p-pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
 @media (max-width:520px){ .chain{grid-template-columns:1fr 1fr} .lock h3{font-size:16px} .lock h3>span:first-child{flex-basis:100%} }
 @media (prefers-reduced-motion:reduce){ .vault .door,.dial{transition:none} }
+
+/* ---------- Outro-Film nach dem Öffnen des Tresors ---------- */
+.outro{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:radial-gradient(ellipse at 50% 30%,#14204f,#03050f 75%);animation:oIn .6s both}
+@keyframes oIn{from{opacity:0}} .outro.out{animation:oOut .5s both} @keyframes oOut{to{opacity:0}}
+.outro .otop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.outro .odots{display:flex;gap:5px} .outro .odots i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden} .outro .odots i.on{background:#ffc94d} .outro .odots i.now{background:rgba(255,201,77,.35)}
+.outro .osk{font:800 14px var(--f-body);color:#dfe3ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;cursor:pointer}
+.ost{position:relative;width:min(560px,100%);aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.06);cursor:pointer;background:#060a1e}
+.ost > *{position:absolute}
+.ost svg.bg{inset:0;width:100%;height:100%}
+.ocap{max-width:560px;min-height:3.2em;margin:0;text-align:center;font:800 clamp(17px,4.6vw,22px)/1.35 var(--f-body);color:#fff;animation:oCap .6s both} .ocap b{color:#ffc94d} @keyframes oCap{from{opacity:0;transform:translateY(8px)}}
+.ohint{font-size:13px;color:#8a92c0;margin:-6px 0 0}
+/* Szene 1: Strömung durch die Welten */
+.ost .odraw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:oDraw 4.6s cubic-bezier(.4,0,.3,1) .3s forwards} @keyframes oDraw{to{stroke-dashoffset:0}}
+.ost .owd{width:13%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);border-radius:50%;display:grid;place-items:center;font-size:clamp(16px,4.4vw,24px);box-shadow:0 0 0 4px #0d1230,0 0 24px var(--c);background:var(--c);animation:oPop .5s cubic-bezier(.3,1.7,.5,1) forwards}
+.ost .owd .em{width:62%;height:62%;margin:0}
+@keyframes oPop{to{transform:translate(-50%,-50%) scale(1)}}
+/* Szene 2: Zahlen */
+.ost .onum{inset:8% 7%;display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.ost .onum > div{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);opacity:0;animation:oTile .5s cubic-bezier(.3,1.5,.5,1) forwards}
+.ost .onum b{font:900 clamp(30px,9vw,52px)/1 var(--f-display);color:#ffc94d;text-shadow:0 0 18px rgba(255,201,77,.5)} .ost .onum small{font:800 clamp(12px,3.2vw,15px) var(--f-body);color:#cfd5ff;margin-top:6px;text-align:center}
+.ost .onum i{display:block;width:clamp(44px,13vw,70px);aspect-ratio:1}
+@keyframes oTile{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+/* Szene 3: Tür */
+.ost .orays{inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,214,110,.0) 0 8deg,rgba(255,214,110,.32) 8deg 14deg);opacity:0;animation:oRay 3s linear 2.3s forwards} @keyframes oRay{to{opacity:1;transform:rotate(40deg)}}
+.ost .ovt{left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);perspective:900px}
+.ost .ovt .fr{position:absolute;inset:0;border-radius:22px;background:radial-gradient(circle at 50% 55%,#fff3c4,#ffb347 40%,#5a3a08 80%);border:6px solid #0d1230;box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+.ost .ovt .dr{position:absolute;inset:0;border-radius:22px;background:linear-gradient(145deg,#6a72a8,#30365e);border:6px solid #0d1230;transform-origin:3% 50%;display:grid;place-items:center;animation:oDoor 1.6s cubic-bezier(.6,0,.2,1) 1.4s forwards;box-shadow:inset 0 0 0 10px rgba(255,255,255,.06)}
+.ost .ovt .dl{width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#8a92c8 0 18%,#3c4373 19% 62%,#262b52 63%);border:5px solid #0d1230;animation:oDial 1.2s cubic-bezier(.3,1.3,.5,1) forwards}
+.ost .ovt .dl::after{content:"";position:absolute;left:50%;top:8%;width:6%;height:20%;margin-left:-3%;background:#ffc94d;border-radius:3px}
+.ost .ovt .dl{position:relative}
+@keyframes oDial{to{transform:rotate(-540deg)}} @keyframes oDoor{to{transform:rotateY(-112deg)}}
+.ost .oflash{inset:0;background:#fff;opacity:0;animation:oFlash 1.4s ease-out 2.5s forwards} @keyframes oFlash{15%{opacity:.95}to{opacity:0}}
+/* Szene 4: Schatz */
+.ost .ogod{inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(127,246,255,0) 0 9deg,rgba(127,246,255,.16) 9deg 15deg);animation:oSpin 24s linear infinite} @keyframes oSpin{to{transform:rotate(360deg)}}
+.ost .opearl{left:50%;top:42%;width:46%;aspect-ratio:1;transform:translate(-50%,60%) scale(.2);opacity:0;animation:oRise 2.2s cubic-bezier(.2,1.2,.3,1) .3s forwards;filter:drop-shadow(0 0 30px rgba(127,246,255,.8))}
+@keyframes oRise{to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.ost .oorb{left:50%;top:42%;width:0;height:0;animation:oSpin 7s linear infinite;opacity:0;animation:oSpin 7s linear infinite,oFade .8s 1.8s forwards} @keyframes oFade{to{opacity:1}}
+.ost .oorb i{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c),0 0 0 3px #0d1230}
+.ost .okey{left:50%;top:80%;width:62%;transform:translate(-50%,-50%) translateY(40px);opacity:0;animation:oKey .9s cubic-bezier(.3,1.5,.5,1) 2.9s forwards} @keyframes oKey{to{transform:translate(-50%,-50%);opacity:1}}
+/* Szene 5: Schlagzeile */
+.ost .opaper{left:50%;top:50%;width:84%;transform:translate(-50%,-50%) rotate(-2.5deg);background:#f1e6c8;color:#2a2217;border-radius:6px;padding:5% 6%;box-shadow:0 14px 30px rgba(0,0,0,.5);font-family:Georgia,"Times New Roman",serif;animation:oPaper .8s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes oPaper{from{transform:translate(-50%,-30%) rotate(8deg) scale(.6);opacity:0}}
+.ost .opaper .ms{font:900 clamp(18px,5.6vw,30px)/1 "Times New Roman",Georgia,serif;text-align:center;border-bottom:3px double #2a2217;padding-bottom:6px;letter-spacing:.06em}
+.ost .opaper .dt{font-size:clamp(11px,3vw,14px);text-align:center;margin:5px 0 8px;font-style:italic}
+.ost .opaper .hl{font-weight:900;font-size:clamp(17px,5vw,28px);line-height:1.15;min-height:2.4em}
+.ost .opaper .hl::after{content:"▍";animation:oBlink .7s steps(1) infinite;color:#8a5a2a} .ost .opaper .hl.dn::after{content:""}
+@keyframes oBlink{50%{opacity:0}}
+.ost .opaper .tr{font:italic clamp(12px,3.4vw,16px)/1.3 Georgia,serif;margin-top:8px;color:#5a4a33;opacity:0;transition:opacity .6s} .ost .opaper .tr.on{opacity:1}
+.ost .oblk{right:6%;bottom:6%;font:800 clamp(10px,2.8vw,13px) var(--f-body);color:#ffc94d;background:#0b0f2a;border:2px solid #ffc94d;border-radius:8px;padding:4px 8px;opacity:0;animation:oFade .6s 3.8s forwards}
+/* Szene 6: Finale */
+.ost .oq{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:8%;text-align:center}
+.ost .oq p{margin:0;font:900 clamp(20px,6vw,34px)/1.2 var(--f-display);color:#fff;opacity:0;animation:oQ .9s forwards} @keyframes oQ{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}} .ost .oq p + p{color:#ffc94d;animation-delay:1.8s} .ost .oq p:first-child{animation-delay:.4s}
+.ost .opk{left:50%;bottom:-4%;width:24%;aspect-ratio:1;transform:translateX(-50%);opacity:0;animation:oFade .8s 3.2s forwards,oBob 1.6s ease-in-out 3.2s infinite} @keyframes oBob{50%{translate:0 -6px}}
+.outro .oend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;opacity:0;animation:oFade .6s 3.6s forwards}
+@media (prefers-reduced-motion:reduce){ .outro *,.outro{animation-duration:.01s!important;animation-delay:0s!important} .ost .odraw{stroke-dashoffset:0} }
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{var bl=localStorage.getItem("bv-lang");if(!bl){bl=/^de/i.test(navigator.language||"")?"de":"en";localStorage.setItem("bv-lang",bl)}if(bl==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=21"><\/script>')}}catch(e){}</script>
 </head>
@@ -95,7 +151,7 @@
       <p data-i="k13" class="muted" style="font-size:14px;text-align:center;margin:10px 0 0">Wie bei echten Tresoren: abwechselnd drehen. Erste Ziffer <b>rechts</b>, zweite <b>links</b>, dritte <b>rechts</b>, vierte <b>links</b>. Ein Fehler, und alles springt zurück.</p>
     </div>
     <div class="cert" id="cert"><label class="cname"><span data-i="k41">✍️ Dein Name auf der Urkunde <small>(optional, wird nirgends gespeichert)</small></span><input data-i="k42" id="cn" maxlength="28" autocomplete="off" spellcheck="false" placeholder="z. B. Alex"></label><canvas data-i="k38" id="cv" width="1080" height="1080" aria-label="Deine Urkunde"></canvas>
-      <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-i="k14" class="btn" id="dl" type="button">⬇ Urkunde speichern</button><button data-i="k15" class="btn ghost" id="sh" type="button" hidden>Teilen</button></div>
+      <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-i="k14" class="btn" id="dl" type="button">⬇ Urkunde speichern</button><button class="btn ghost" id="oRe" type="button" data-i="k43">✨ Abspann ansehen</button><button data-i="k15" class="btn ghost" id="sh" type="button" hidden>Teilen</button></div>
       <section data-spende="kurz" style="margin-top:14px;text-align:left"></section></div>
   </section>
 
@@ -125,8 +181,8 @@
   <p data-i="k37" class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
 </div>
 
-<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "The <span class=\"btc\">Vault<\/span>", "k4": "The finale: <b>Satoshi's vault<\/b>. Four locks test what you've learned on your voyage. Every lock you crack reveals a digit. At the end you set the code yourself on the dial, like on a real safe.", "k5": "Still locked", "k6": "The vault only opens once you've defeated the <b>final boss<\/b> on Treasure Island.", "k7": "To the map", "k8": "The code", "k9": "🔒 4 locks to go", "k10": "⟲ Left", "k10@aria-label": "Turn left", "k11": "⟳ Right", "k11@aria-label": "Turn right", "k12": "🔐 Lock in", "k13": "Like with real safes: turn alternately. First digit <b>right<\/b>, second <b>left<\/b>, third <b>right<\/b>, fourth <b>left<\/b>. One mistake and everything jumps back.", "k14": "⬇ Save certificate", "k15": "Share", "k16": "The four locks", "k17": "🔑 1 · The fingerprint", "k18": "open", "k19": "Satoshi secured the first lock with a SHA-256 fingerprint. We're looking for the <b>food<\/b> that was bought for 10,000 bitcoin in 2010. Type the word; your device really calculates along with every letter.", "k20": "Digit found:<b>7<\/b>", "k21": "⛓️ 2 · The forger", "k22": "open", "k23": "Every block stores the fingerprint of its predecessor. A forger changed an amount. Compare each block's <b>own<\/b> fingerprint with the one the <b>next<\/b> block stored. Which block is forged?", "k24": "<b>Exposed!<\/b> Now the forger wants to make his block valid. Show how much work that is: re-mine the block until its fingerprint starts with <b>000<\/b>.", "k25": "⛏ Re-mine", "k26": "Digit found:<b>6<\/b>", "k27": "✂️ 3 · The halvings", "k28": "open", "k29": "The third lock is a timeline. Tap the reward per block in the <b>right order<\/b>, from 2009 until today. One wrong tap and the lock jumps back.", "k30": "Digit found:<b>1<\/b>", "k31": "📰 4 · The secret message", "k32": "open", "k33": "The very first block contains a newspaper headline: “Chancellor on brink of second ______ for banks.” The missing word is stored in the block as <b>hex code<\/b>. Decode it with the table.", "k34": "Digit found:<b>4<\/b>", "k35": "Sources", "k36": "All fingerprints are calculated with real SHA-256 directly in your browser. Halving: Bitcoin rules (reward 3.125 BTC since April 2024). Genesis block: coinbase message of block 0. The certificate is created only on your device.", "k37": "Entertainment and learning, not investment advice.", "k38@aria-label": "Your certificate", "k39@aria-label": "Word for lock 1", "k39@placeholder": "Type the word …", "k41": "✍️ Your name on the certificate <small>(optional, never stored anywhere)<\/small>", "k42@placeholder": "e.g. Alex", "k40@aria-label": "Word for lock 4", "k40@placeholder": "Decoded word …", "_title": "The Vault · Bitcoin Voyage", "_desc": "The finale of Bitcoin Voyage: four locks from everything you have learned. Crack the vault and get your certificate."}</script>
-<script src="../lern.js?v=224"></script>
+<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "The <span class=\"btc\">Vault<\/span>", "k4": "The finale: <b>Satoshi's vault<\/b>. Four locks test what you've learned on your voyage. Every lock you crack reveals a digit. At the end you set the code yourself on the dial, like on a real safe.", "k5": "Still locked", "k6": "The vault only opens once you've defeated the <b>final boss<\/b> on Treasure Island.", "k7": "To the map", "k8": "The code", "k9": "🔒 4 locks to go", "k10": "⟲ Left", "k10@aria-label": "Turn left", "k11": "⟳ Right", "k11@aria-label": "Turn right", "k12": "🔐 Lock in", "k13": "Like with real safes: turn alternately. First digit <b>right<\/b>, second <b>left<\/b>, third <b>right<\/b>, fourth <b>left<\/b>. One mistake and everything jumps back.", "k14": "⬇ Save certificate", "k15": "Share", "k16": "The four locks", "k17": "🔑 1 · The fingerprint", "k18": "open", "k19": "Satoshi secured the first lock with a SHA-256 fingerprint. We're looking for the <b>food<\/b> that was bought for 10,000 bitcoin in 2010. Type the word; your device really calculates along with every letter.", "k20": "Digit found:<b>7<\/b>", "k21": "⛓️ 2 · The forger", "k22": "open", "k23": "Every block stores the fingerprint of its predecessor. A forger changed an amount. Compare each block's <b>own<\/b> fingerprint with the one the <b>next<\/b> block stored. Which block is forged?", "k24": "<b>Exposed!<\/b> Now the forger wants to make his block valid. Show how much work that is: re-mine the block until its fingerprint starts with <b>000<\/b>.", "k25": "⛏ Re-mine", "k26": "Digit found:<b>6<\/b>", "k27": "✂️ 3 · The halvings", "k28": "open", "k29": "The third lock is a timeline. Tap the reward per block in the <b>right order<\/b>, from 2009 until today. One wrong tap and the lock jumps back.", "k30": "Digit found:<b>1<\/b>", "k31": "📰 4 · The secret message", "k32": "open", "k33": "The very first block contains a newspaper headline: “Chancellor on brink of second ______ for banks.” The missing word is stored in the block as <b>hex code<\/b>. Decode it with the table.", "k34": "Digit found:<b>4<\/b>", "k35": "Sources", "k36": "All fingerprints are calculated with real SHA-256 directly in your browser. Halving: Bitcoin rules (reward 3.125 BTC since April 2024). Genesis block: coinbase message of block 0. The certificate is created only on your device.", "k37": "Entertainment and learning, not investment advice.", "k38@aria-label": "Your certificate", "k39@aria-label": "Word for lock 1", "k39@placeholder": "Type the word …", "k41": "✍️ Your name on the certificate <small>(optional, never stored anywhere)<\/small>", "k42@placeholder": "e.g. Alex", "k40@aria-label": "Word for lock 4", "k40@placeholder": "Decoded word …", "_title": "The Vault · Bitcoin Voyage", "_desc": "The finale of Bitcoin Voyage: four locks from everything you have learned. Crack the vault and get your certificate.", "k43": "✨ Watch the outro"}</script>
+<script src="../lern.js?v=225"></script>
 <script>
 /* =====================================================================
    DER TRESOR – Abschluss-Rätsel von Bitcoin Voyage
@@ -222,19 +278,66 @@ function cert(){
   t("bitcoinvoyage.de", 905, 38, "#f7931a");
   t(Lern.t("Lernspiel · kein anerkannter Abschluss", "Learning game · not an accredited qualification"), 975, 24, "#9aa2d6", 700);
 }
+
+// ---------- Outro-Film: Rückblick, deine Zahlen, die Tür, der Schatz, Satoshis Schlagzeile, der Satz zum Mitnehmen ----------
+function outro(done){
+  const T = Lern.t, s = Lern.load(), n = Lern.count(s), lv = Lern.level(n), won = Lern.bossWon(), boss = [0, 1, 2, 3, 4, 5].filter(k => won[k]).length + (won.f ? 1 : 0);
+  const seen = Object.values(s).map(x => x && x.seen).filter(Boolean), days = seen.length ? Math.max(1, Math.round((Date.now() - Math.min(...seen)) / 864e5)) : 1;
+  const who = ($("cn") ? $("cn").value : "").replace(/\s+/g, " ").trim().slice(0, 16);
+  const CH = ["#ffc94d", "#34d982", "#7cc4ff", "#ff9a6a", "#b26bff", "#ff5c73"], IC = ["🏦", "🌱", "⚙️", "🛡️", "💸", "🧠"];
+  const deep = id => `<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="none"><defs><radialGradient id="${id}" cx=".5" cy=".1" r="1"><stop offset="0" stop-color="#1f4f9a"/><stop offset=".6" stop-color="#0a1c46"/><stop offset="1" stop-color="#030714"/></radialGradient></defs><rect width="400" height="300" fill="url(#${id})"/>${Array.from({length: 26}, (_, i) => `<circle cx="${(i * 97) % 400}" cy="${(i * 61) % 300}" r="${.8 + (i % 3) * .6}" fill="#bfe8ff" opacity="${.2 + (i % 4) * .15}"/>`).join("")}</svg>`;
+  const P = [[70, 270], [300, 232], [96, 178], [306, 128], [104, 80], [330, 30]];
+  const cv = pts => { let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 0; i < pts.length - 1; i++){ const a = pts[i - 1] || pts[i], b = pts[i], c = pts[i + 1], e = pts[i + 2] || c; d += ` C${b[0] + (c[0] - a[0]) / 5} ${b[1] + (c[1] - a[1]) / 5} ${c[0] - (e[0] - b[0]) / 5} ${c[1] - (e[1] - b[1]) / 5} ${c[0]} ${c[1]}`; } return d; };
+  const D = cv(P), pk = Lern.art("pk_plankton").replace("<svg", '<svg x="-24" y="-24" width="48" height="48"');
+  const key = `<svg viewBox="0 0 300 90"><defs><linearGradient id="oKg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".5" stop-color="#ffc94d"/><stop offset="1" stop-color="#c98a00"/></linearGradient></defs><g stroke="#0d1230" stroke-width="5" stroke-linejoin="round"><circle cx="48" cy="45" r="36" fill="url(#oKg)"/><circle cx="48" cy="45" r="14" fill="#0b0f2a"/><path d="M84 36H270V54H250V72H232V54H212V68H194V54H84Z" fill="url(#oKg)"/></g><text x="48" y="54" text-anchor="middle" font-family="Arial Black,Arial" font-size="24" font-weight="900" fill="#ffc94d">₿</text><text x="150" y="50" text-anchor="middle" font-family="Arial Black,Arial" font-size="${who.length > 10 ? 11 : 13}" font-weight="900" fill="#7a4f00" letter-spacing="1">${who ? who.toUpperCase().replace(/[<&]/g, "") : T("DEIN SCHLÜSSEL", "YOUR KEY")}</text></svg>`;
+  const S = [
+    {d: 6400, cap: T("Sechs Welten. <b>Eine Strömung.</b>", "Six worlds. <b>One current.</b>"),
+     h: deep("oG1") + `<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="${D}" fill="none" stroke="#06143a" stroke-width="22" stroke-linecap="round" opacity=".9"/><path class="odraw" d="${D}" fill="none" stroke="#7ff6ff" stroke-width="12" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #7ff6ff)"/><path class="odraw" d="${D}" fill="none" stroke="#e6fdff" stroke-width="4" stroke-linecap="round"/><g>${pk}<animateMotion id="oPk" dur="4.6s" begin="indefinite" fill="freeze" path="${D}" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .3 1"/></g></svg>`
+       + P.map(([x, y], i) => `<span class="owd" style="left:${x / 4}%;top:${y / 3}%;--c:${CH[i]};animation-delay:${.6 + i * .7}s">${IC[i]}</span>`).join("")},
+    {d: 6200, cap: T("Das hast <b>du</b> geschafft.", "<b>You</b> did this."),
+     h: deep("oG2") + `<div class="onum"><div style="animation-delay:.2s"><b data-to="${n}">0</b><small>${T("Level", "levels")}</small></div><div style="animation-delay:.7s"><b data-to="${boss}">0</b><small>${T("Bosse besiegt", "bosses beaten")}</small></div><div style="animation-delay:1.2s"><i>${Lern.art(lv.art)}</i><small>${lv.name}</small></div><div style="animation-delay:1.7s"><b data-to="${days}">0</b><small>${days === 1 ? T("Tag Reise", "day of travel") : T("Tage Reise", "days of travel")}</small></div></div>`},
+    {d: 4600, cap: T("Und jetzt: <b>der Schatz.</b>", "And now: <b>the treasure.</b>"),
+     h: deep("oG3") + `<div class="orays"></div><div class="ovt"><div class="fr"></div><div class="dr"><div class="dl"></div></div></div><div class="oflash"></div>`},
+    {d: 7400, cap: T("Die <b>Perle der Tiefsee</b> und der <b>Schlüssel zu deinem eigenen Geld.</b>", "The <b>pearl of the deep</b> and the <b>key to your own money.</b>"),
+     h: `<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="none"><defs><radialGradient id="oG4" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#2a6fb8"/><stop offset=".55" stop-color="#0c2660"/><stop offset="1" stop-color="#02061a"/></radialGradient></defs><rect width="400" height="300" fill="url(#oG4)"/></svg><div class="ogod"></div><div class="oorb">${CH.map((c, i) => `<i style="--c:${c};transform:rotate(${i * 60}deg) translateX(min(130px,26vw)) rotate(${-i * 60}deg)"></i>`).join("")}</div><div class="opearl">${Lern.art("r_deep")}</div><div class="okey">${key}</div>`},
+    {d: 8200, cap: T("Diese Schlagzeile schrieb Satoshi in den <b>allerersten Block</b>. Bitcoin begann als Antwort auf eine Bankenkrise.", "Satoshi wrote this headline into the <b>very first block</b>. Bitcoin began as an answer to a banking crisis."),
+     h: deep("oG5") + `<div class="opaper"><div class="ms">THE TIMES</div><div class="dt">${T("3. Januar 2009", "3 January 2009")}</div><div class="hl" id="oHl"></div><div class="tr" id="oTr">${T("„Finanzminister kurz vor zweiter Rettung der Banken“", "")}</div></div><span class="oblk">${T("Block 0 · der Genesis-Block", "Block 0 · the genesis block")}</span>`},
+    {d: 0, cap: "", h: `<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="none"><defs><linearGradient id="oG6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1446"/><stop offset=".65" stop-color="#5a2a7a"/><stop offset="1" stop-color="#f06a5a"/></linearGradient></defs><rect width="400" height="300" fill="url(#oG6)"/></svg><div class="oq"><p>${T("Der Schatz war nie das Geld.", "The treasure was never the money.")}</p><p>${T("Es war, es zu verstehen.", "It was understanding it.")}</p></div><div class="opk">${Lern.art("pk_plankton_joy")}</div>`}];
+  const o = document.createElement("div"); o.className = "outro"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", T("Abspann", "Outro"));
+  o.innerHTML = `<div class="otop"><div class="odots">${S.map(() => "<i></i>").join("")}</div><button type="button" class="osk">${T("Überspringen ›", "Skip ›")}</button></div><div class="ost" id="ost"></div><p class="ocap" id="ocap"></p><p class="ohint">${T("Tippen für weiter", "Tap to continue")}</p>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = "hidden";
+  let i = -1, tm = 0, typ = 0;
+  const close = () => { clearTimeout(tm); clearInterval(typ); o.classList.add("out"); document.documentElement.style.overflow = ""; setTimeout(() => o.remove(), 450); done && done(); };
+  function go(k){ clearTimeout(tm); clearInterval(typ); i = k; const sc = S[i], st = o.querySelector("#ost"), cp = o.querySelector("#ocap");
+    o.querySelectorAll(".odots i").forEach((d, j) => { d.className = j < i ? "on" : j === i ? "now" : ""; });
+    st.innerHTML = sc.h; cp.innerHTML = sc.cap; cp.style.animation = "none"; void cp.offsetWidth; cp.style.animation = "";
+    o.querySelector(".ohint").hidden = i === S.length - 1; Lern.film(10 + i);
+    st.querySelectorAll(".odraw").forEach(p => p.style.setProperty("--l", p.getTotalLength()));
+    const m = st.querySelector("#oPk"); if (m && m.beginElement) setTimeout(() => m.beginElement(), 300);
+    st.querySelectorAll("[data-to]").forEach((b, j) => { const to = +b.dataset.to, t0 = performance.now() + 400 + j * 500; (function f(t){ const q = Math.max(0, Math.min(1, (t - t0) / 1100)); b.textContent = Math.round(to * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(f); })(t0); });
+    if (i === 4){ const hl = st.querySelector("#oHl"), txt = "Chancellor on brink of second bailout for banks"; let c = 0; setTimeout(() => { typ = setInterval(() => { hl.textContent = txt.slice(0, ++c); if (c >= txt.length){ clearInterval(typ); hl.classList.add("dn"); const tr = st.querySelector("#oTr"); if (tr.textContent) tr.classList.add("on"); } }, 62); }, 500); }
+    if (i === S.length - 1){ cp.innerHTML = `<div class="oend"><button type="button" class="btn" id="oCert">🏅 ${T("Zur Urkunde", "To the certificate")}</button><button type="button" class="btn ghost" id="oAgain">↺ ${T("Nochmal ansehen", "Watch again")}</button></div>`;
+      o.querySelector("#oCert").onclick = close; o.querySelector("#oAgain").onclick = () => go(0); setTimeout(() => Lern.confetti && Lern.confetti(), 2200); return; }
+    tm = setTimeout(() => go(i + 1), sc.d); }
+  o.querySelector("#ost").onclick = () => { if (i < S.length - 1) go(i + 1); };
+  o.querySelector(".osk").onclick = () => i < S.length - 1 ? go(S.length - 1) : close();
+  addEventListener("keydown", function esc(e){ if (!document.body.contains(o)) return removeEventListener("keydown", esc); if (e.key === "Escape") close(); if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); i < S.length - 1 && go(i + 1); } });
+  go(0);
+}
 function opened(anim){
   st.open = 1; save(); $("dstat").textContent = Lern.t("✓ Geöffnet", "✓ Opened"); $("dctl").hidden = true;
   const v = $("vault"); cert();
   if (!anim){ v.classList.add("open"); $("cert").classList.add("on"); return; }
   document.querySelector("#vault .dial").style.transform = ""; v.classList.add("spin"); Lern.sfx("click");
   setTimeout(() => { v.classList.add("open"); Lern.sfx("win"); Lern.confetti && Lern.confetti(); }, 1250);
-  setTimeout(() => { $("cert").classList.add("on"); $("cert").scrollIntoView({behavior: "smooth", block: "center"}); }, 2500);
+  setTimeout(() => outro(() => { $("cert").classList.add("on"); setTimeout(() => $("cert").scrollIntoView({behavior: "smooth", block: "center"}), 300); }), 2300);
 }
 $("dR").onclick = () => turn(1); $("dL").onclick = () => turn(-1);
 $("dOk").onclick = () => { if (+CODE[dstep] === pos && dir === NEED[dstep]){ dstep++; Lern.sfx("ok"); if (dstep === 4) return opened(true); dir = 0; dial(); }
   else { Lern.sfx("no"); const v = $("vault"); v.classList.remove("alarm"); void v.offsetWidth; v.classList.add("alarm"); $("dhint").textContent = Lern.t("⚠️ Falsch! Das Schloss springt zurück.", "⚠️ Wrong! The lock jumps back."); dstep = 0; dir = 0; setTimeout(() => dial(), 1300); } };
 if (st.open) opened(false);
 $("cn").addEventListener("input", () => cert());
+$("oRe").onclick = () => outro();
 $("dl").onclick = () => { const a = document.createElement("a"); a.download = "bitcoin-voyage-urkunde.png"; a.href = $("cv").toDataURL("image/png"); a.click(); };
 if (navigator.canShare){ $("sh").hidden = false; $("sh").onclick = () => $("cv").toBlob(async b => { const f = new File([b], "bitcoin-voyage-urkunde.png", {type: "image/png"}); try { if (navigator.canShare({files: [f]})) await navigator.share({files: [f], text: Lern.t("Ich habe den Tresor von Bitcoin Voyage geknackt! 🏆", "I cracked the Bitcoin Voyage vault! 🏆")}); } catch(e){} }); }
 })();

@@ -974,6 +974,19 @@ const Lern = (() => {
     () => { tone(95, 1.1, "sine", .2, 0, 32); noise(1.2, .12, 0, 1800, 120, "lowpass", .9, .01); [110, 116.5, 164.8].forEach(f => tone(f, 1.8, "sawtooth", .03, .35, f * .97)); tone(1760, .12, "square", .025, 1.05); tone(1760, .12, "square", .025, 1.25); },
     () => { [523, 659, 784, 988].forEach((f, i) => { tone(f, .14, "triangle", .07, .3 + i * .45, f * 1.5); bubbles(2, .32 + i * .45, .03); }); whale(2.15, .1); noise(.6, .08, 2.6, 2500, 600, "bandpass", .8, .02); },
     () => { noise(1.4, .06, 0, 200, 2400, "lowpass", .6, 1); [523, 659, 784, 1047].forEach((f, i) => tone(f, .32, "triangle", .1, .5 + i * .12)); [523, 659, 784, 1047].forEach(f => tone(f, 1.6, "triangle", .05, 1.05)); [2093, 2637, 3136].forEach((f, i) => tone(f, .25, "sine", .03, 1.2 + i * .07)); }];
+  // Outro-Film (Tresor): Index 10–15
+  Object.assign(FILM, {
+    10: () => { noise(6, .06, 0, 250, 700, "lowpass", .5, 1.4); [523, 587, 659, 784, 880, 1047].forEach((f, i) => { tone(f, .9, "sine", .06, .7 + i * .62); tone(f * 2, .4, "sine", .02, .72 + i * .62); bubbles(2, .75 + i * .62, .025); }); whale(4.6, .08); },
+    11: () => { [262, 330, 392].forEach(f => tone(f, 4.5, "sine", .035, 0)); tone(1319, .6, "sine", .06, 3.4); tone(1760, .5, "sine", .04, 3.5); },
+    12: () => { tone(55, 2.6, "sawtooth", .05, 0, 38); [.25, .55, .85].forEach(d => { noise(.08, .22, d, 3000, 1200, "bandpass", 2, .002); tone(2200, .3, "sine", .04, d); });
+      tone(170, 1.3, "sawtooth", .03, 1.2, 110, 7); noise(1.8, .16, 2.3, 300, 7000, "bandpass", .8, .7); [262, 330, 392, 523].forEach(f => tone(f, 2.4, "triangle", .06, 2.7)); },
+    13: () => { [262, 392, 523, 659].forEach(f => tone(f, 6, "sine", .04, 0)); [523, 659, 784, 988, 1175, 1319, 1568, 1976, 2349].forEach((f, i) => tone(f, .7, "triangle", .045, .3 + i * .28));
+      for (let i = 0; i < 12; i++) tone(2400 + Math.random() * 1800, .25, "sine", .02, 1 + Math.random() * 4); whale(3.4, .06); },
+    14: () => { for (let i = 0; i < 34; i++) noise(.03, .14, .5 + i * .085 + Math.random() * .03, 3500, 0, "highpass", .7, .002); tone(1568, 1.2, "sine", .06, 3.6); tone(2093, 1, "sine", .04, 3.62); },
+    15: () => { [349, 440, 523].forEach(f => tone(f, 1.4, "triangle", .06, 0)); [392, 494, 587].forEach(f => tone(f, 1.4, "triangle", .06, 1.3)); [523, 659, 784, 1047].forEach(f => tone(f, 4, "triangle", .07, 2.6));
+      [2093, 2637, 3136, 4186].forEach((f, i) => tone(f, .6, "sine", .03, 2.8 + i * .12)); whale(3.2, .07); }
+  });
+
   const VIB = {ok: 15, no: [40, 40, 40], hit: 30, ko: [60, 40, 140], lose: [150], lvl: [20, 40, 20]};
   const SFX = {click: () => tone(700, .05, "triangle", .04),
     ok: () => { tone(660, .12, "triangle", .12); tone(990, .2, "triangle", .12, .08); },
