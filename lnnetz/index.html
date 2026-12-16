@@ -143,7 +143,7 @@ function draw(badHop){
     s += `<g class="n${path.includes(k) ? " on" : ""}${nxt ? " next" : ""}${k === "cafe" ? " end" : ""}" data-n="${k}" tabindex="0" role="button" aria-label="${nm}"><circle cx="${x}" cy="${y}" r="24"/><text class="e" x="${x}" y="${y + 6}">${e}</text><text x="${x}" y="${y < 100 ? y - 32 : y + 40}">${nm}${N[k][4] ? " · " + N[k][4] + " sat" : ""}</text></g>`; });
   $("map").innerHTML = s + "</svg>";
   const amt = TASKS[T].amt, fl = flows(path, amt);
-  $("hops").innerHTML = path.length < 2 ? Lern.t(`<div class="hop"><span>Start bei <b style="font-family:var(--f-body)">Du</b>. Tipp eine gestrichelte Station an.</span></div>`, `<div class="hop"><span>Start at <b style="font-family:var(--f-body)">You</b>. Tap a dashed stop.</span></div>`) :
+  $("hops").innerHTML = path.length < 2 ? Lern.t(`<div class="hop"><span>Start: <b style="font-family:var(--f-body)">Du</b>. Tipp eine gestrichelte Station an.</span></div>`, `<div class="hop"><span>Start at <b style="font-family:var(--f-body)">You</b>. Tap a dashed stop.</span></div>`) :
     fl.map((f, i) => { const a = path[i], b = path[i + 1], av = bal[a + ">" + b], ok = av >= f;
       return Lern.t(`<div class="hop${badHop === i ? " bad" : badHop !== undefined && i < badHop ? " good" : ""}"><span>${N[a][0]} → ${N[b][0]}<small>muss ${nf(f)} sats weiterleiten</small></span><b>${nf(av)} sats ${a === "du" ? "bei dir" : "bei " + N[a][0]}</b></div>`, `<div class="hop${badHop === i ? " bad" : badHop !== undefined && i < badHop ? " good" : ""}"><span>${N[a][0]} → ${N[b][0]}<small>must forward ${nf(f)} sats</small></span><b>${nf(av)} sats ${a === "du" ? "with you" : "with " + N[a][0]}</b></div>`); }).join("");
   $("fee").textContent = nf(feeOf(path.length > 2 ? path : ["du"])) + " sat";

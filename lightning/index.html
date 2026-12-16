@@ -119,8 +119,8 @@
     </div>
     <div class="pxroute" aria-hidden="true">
       <div data-i="k33" class="nd" id="pxN0"><span>🧑</span>Du</div><div class="ln"><i id="pxL0"></i></div>
-      <div data-i="k34" class="nd" id="pxN1"><span>🐢</span>Knoten A</div><div class="ln"><i id="pxL1"></i></div>
-      <div data-i="k35" class="nd" id="pxN2"><span>🦀</span>Knoten B</div><div class="ln"><i id="pxL2"></i></div>
+      <div data-i="k34" class="nd" id="pxN1"><span>🐢</span>Node A</div><div class="ln"><i id="pxL1"></i></div>
+      <div data-i="k35" class="nd" id="pxN2"><span>🦀</span>Node B</div><div class="ln"><i id="pxL2"></i></div>
       <div data-i="k36" class="nd" id="pxN3"><span id="pxN3i"></span>Sepi</div>
     </div>
     <p data-i="k37" class="note pxmsg" id="pxMsg" aria-live="polite">Wähle oben einen Snack, dann bekommst du Sepis Rechnung.</p>
@@ -131,10 +131,10 @@
     <div class="kv">
       <div><small data-i="k39">Kapazität</small><b class="num" id="cap">–</b></div>
       <div><small data-i="k40">Kanäle</small><b class="num" id="chs">–</b></div>
-      <div><small data-i="k41">Knoten</small><b class="num" id="nds">–</b></div>
+      <div><small data-i="k41">Nodes</small><b class="num" id="nds">–</b></div>
     </div>
     <p data-i="k42" class="note">Kanäle sind wie Straßen: Hat Anna keinen Kanal zu Carla, läuft die Zahlung über Ben, der mit beiden verbunden ist. Ben kann das Geld dabei <b>nicht abzweigen</b>.</p>
-    <p data-i="k43" class="note"><b>Grenzen:</b> Auf jeder Straße muss genug Geld in die richtige Richtung liegen (<b>Liquidität</b>). Fehlt es oder ist ein Knoten offline, findet die Wallet manchmal keinen Weg, und die Zahlung scheitert (das Geld bleibt dann bei dir). Lightning ist privater als die Blockchain, aber <b>nicht anonym</b>.</p>
+    <p data-i="k43" class="note"><b>Grenzen:</b> Auf jeder Straße muss genug Geld in die richtige Richtung liegen (<b>Liquidität</b>). Fehlt es oder ist eine Node offline, findet die Wallet manchmal keinen Weg, und die Zahlung scheitert (das Geld bleibt dann bei dir). Lightning ist privater als die Blockchain, aber <b>nicht anonym</b>.</p>
   </section>
 
   <section class="card" aria-labelledby="h5a">
@@ -261,9 +261,9 @@ $("pxPay").addEventListener("click", () => {
   $("pxMsg").innerHTML = Lern.t("Deine Wallet sucht einen <b>Weg</b> durchs Netz …", "Your wallet is looking for a <b>route</b> through the network …");
   const step = () => {
     k++; pxRoute(k, true);
-    if (k < 3){ $("pxMsg").innerHTML = k === 1 ? Lern.t("Knoten A leitet weiter. Er sieht nicht, wer am Ende bezahlt wird.", "Node A forwards it. It can't see who gets paid at the end.") : Lern.t("Knoten B leitet weiter zu Sepi …", "Node B forwards it to Sepi …"); return setTimeout(step, 450); }
+    if (k < 3){ $("pxMsg").innerHTML = k === 1 ? Lern.t("Node A leitet weiter. Er sieht nicht, wer am Ende bezahlt wird.", "Node A forwards it. It can't see who gets paid at the end.") : Lern.t("Node B leitet weiter zu Sepi …", "Node B forwards it to Sepi …"); return setTimeout(step, 450); }
     me -= inv.a + PXFEE; pl += inv.a; pxShow(); busy = false;
-    $("pxMsg").innerHTML = Lern.t(`<b>Bezahlt in unter 2 Sekunden!</b> Sepi hat ${fmt(inv.a)} sats bekommen, die Knoten zusammen <b>${PXFEE} sat</b> Gebühr. Kein Block, keine Wartezeit.`, `<b>Paid in under 2 seconds!</b> Sepi received ${fmt(inv.a)} sats, the nodes together <b>${PXFEE} sat</b> in fees. No block, no waiting.`);
+    $("pxMsg").innerHTML = Lern.t(`<b>Bezahlt in unter 2 Sekunden!</b> Sepi hat ${fmt(inv.a)} sats bekommen, die Nodes zusammen <b>${PXFEE} sat</b> Gebühr. Kein Block, keine Wartezeit.`, `<b>Paid in under 2 seconds!</b> Sepi received ${fmt(inv.a)} sats, the nodes together <b>${PXFEE} sat</b> in fees. No block, no waiting.`);
     Lern.sfx("coin"); inv = null; $("pxInv").hidden = true;
   };
   setTimeout(step, 450);
