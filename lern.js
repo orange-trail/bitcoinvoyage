@@ -1329,14 +1329,14 @@ document.addEventListener("DOMContentLoaded", () => { try { if (HTMLScriptElemen
 
 // Partnerlinks: hier eintragen, sobald die Programme freigegeben sind. Dann wird automatisch als Werbung gekennzeichnet.
 // PBIS: Ablaufdatum eines Angebots; danach zeigt der Knopf automatisch wieder auf die normale Herstellerseite.
-const PARTNER = {bitbox: "", bitbox02: "", trezor: "", trezor5: "", trezor7: "", seedor: "", bbsteel: "", bbbags: ""}, PBIS = {trezor: "2028-01-02", trezor5: "2028-01-02", trezor7: "2028-01-02"};
+const PARTNER = {bitbox: "https://shop.bitbox.swiss/products/bitbox02-nova-79/?ref=wkgjfals", bitbox02: "https://shop.bitbox.swiss/products/bitbox02-80/?ref=wkgjfals", trezor: "https://affil.trezor.io/aff_c?offer_id=239&aff_id=847096", trezor5: "https://affil.trezor.io/aff_c?offer_id=238&aff_id=847096", trezor7: "", seedor: "https://www.seedor.io/discount/VOYAGE", bbsteel: "https://shop.bitbox.swiss/en/products/steelwallet-13/?ref=wkgjfals", bbbags: "https://shop.bitbox.swiss/en/products/tamper-evident-bags-27/?ref=wkgjfals"}, PBIS = {trezor: "2028-01-02", trezor5: "2028-01-02", trezor7: "2028-01-02"};
 addEventListener("DOMContentLoaded", () => {
   let any = false; const now = new Date(), t = Lern.t;
   document.querySelectorAll("a[data-hw]").forEach(a => { const k = a.dataset.hw, u = PARTNER[k];
     if (!u || (PBIS[k] && now > new Date(PBIS[k] + "T23:59:59"))) return;
-    a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:13px">' + t("Werbung · Partnerlink", "Ad · Partner link") + '</small>'); any = true; });
+    a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:13px">' + (k === "seedor" ? t("🎁 5 % Rabatt mit Code <b>VOYAGE</b><br>", "🎁 5 % off with code <b>VOYAGE</b><br>") : "") + t("Werbung · Partnerlink", "Ad · Partner link") + '</small>'); any = true; });
   const both = document.querySelector('a[data-hw="bitbox"]') && document.querySelector('a[data-hw="trezor"]') && !document.querySelector('a[data-hw="seedor"]');
-  if (any) document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich ändert sich am Preis nichts, und meine Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". Your price doesn't change, and my assessment doesn't depend on it."));
+  if (any) setTimeout(() => document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich wird es dadurch nicht teurer, und meine Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". It doesn't cost you more, and my assessment doesn't depend on it.")), 60);
 });
 
 // Erklär-Grafiken (.fig) laufen nur, solange sie zu sehen sind: spart Akku, und man sieht die Animation von Anfang an
