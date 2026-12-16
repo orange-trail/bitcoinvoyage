@@ -967,6 +967,8 @@ const Lern = (() => {
     lose: () => [392, 330, 262, 196].forEach((f, i) => tone(f, .28, "triangle", .1, i*.15)),
     lvl: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .2, "triangle", .1, i*.08)),
     star: () => tone(1100 + Math.random()*300, .18, "sine", .1),
+    clank: () => { noise(.09, .28, 0, 3200, 1400, "bandpass", 2, .002); tone(2350, .38, "sine", .05); tone(3150, .26, "sine", .03, .01); tone(130, .09, "square", .08, 0, 55); },
+    fire: () => { noise(2.2, .13, 0, 700, 260, "lowpass", .7, .3); for (let i = 0; i < 14; i++) noise(.035, .16, Math.random()*2, 2600, 0, "highpass", .7, .002); },
     lure: () => [784, 988, 1175, 988, 1319].forEach((f, i) => tone(f, .32, "sine", .07, i*.16)),
     sour: () => { tone(622, .3, "sine", .06, 0, 560); tone(659, .3, "sine", .05, 0, 520); }};
   function film(i){ if (window.__sweep || !sndOn() || (i === 0 && (!AC || AC.state !== "running"))) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); (FILM[i] || (() => {}))(); } catch(e){} }
