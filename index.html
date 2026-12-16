@@ -91,6 +91,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .mapw .fogd{animation:fogd 14s ease-in-out infinite alternate} @keyframes fogd{to{transform:translateX(18px)}}
 .mapw .fog.lift{animation:fogup 2.4s ease-in 1.1s forwards} @keyframes fogup{to{opacity:0;transform:translateY(-30px)}}
 .mapw .cseg{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:cseg 2.4s cubic-bezier(.5,0,.3,1) .4s forwards} @keyframes cseg{to{stroke-dashoffset:0}}
+.mapw .cwait .cseg,.mapw .cwait .cpk,.mapw .cwait .cmsg,.mapw .cwait .fog.lift{animation-play-state:paused}
 .mapw .cmsg{opacity:0;animation:cpk .5s 2.8s forwards} .mapw .cpk{opacity:0;animation:cpk .3s .4s forwards} @keyframes cpk{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){ .mapw .fogd{animation:none} }
 .mapw .bob{animation:mbob 1.4s ease-in-out infinite} @keyframes mbob{50%{transform:translateY(-5px)}}
@@ -643,10 +644,15 @@ html.noscroll{overflow:hidden}
     g += celG;
     document.getElementById("map").innerHTML = `<svg${first ? ' class="min"' : ""} viewBox="0 0 ${W} ${H}" role="img" aria-label="${Lern.t("Lernpfad als Meer", "Learning path as a sea")}">${g}</svg>`;
     if (cel != null){ const sv = document.querySelector("#map svg"); sv.querySelectorAll(".cseg").forEach(p => p.style.setProperty("--l", p.getTotalLength()));
-      const bi2 = nodes.findIndex(n => n.t === "b" && n.k === cel); setTimeout(() => { const ny = P[bi2 + 1] ? P[bi2 + 1][1] : peakY; mapw.scrollTo({top: Math.max(0, ((P[bi2][1] + ny - R - 80) / 2) * (mapw.clientWidth / W) - mapw.clientHeight * .5), behavior: "smooth"}); }, 50);
-      setTimeout(() => { const m = document.getElementById("cmo"); m && m.beginElement && m.beginElement(); Lern.sfx("star"); setTimeout(() => Lern.sfx("star"), 500); setTimeout(() => Lern.sfx("star"), 1000); }, 400);
-      setTimeout(() => Lern.sfx("lvl"), 2800);
-      setTimeout(() => { const f = document.getElementById("cflow"); if (f) f.style.opacity = 0; }, 6200); }
+      // Erst Seite und Karte zum Boss fahren, dann die Strömung starten (vorher pausiert), damit man sie sicher sieht
+      sv.classList.add("cwait"); history.scrollRestoration = "manual";
+      const bi2 = nodes.findIndex(n => n.t === "b" && n.k === cel), ny = P[bi2 + 1] ? P[bi2 + 1][1] : peakY;
+      setTimeout(() => { scrollTo({top: Math.max(0, mapw.getBoundingClientRect().top + scrollY - 64), behavior: "smooth"});
+        mapw.scrollTo({top: Math.max(0, ((P[bi2][1] + ny - R - 80) / 2) * (mapw.clientWidth / W) - mapw.clientHeight * .5), behavior: "smooth"}); }, 120);
+      const go = 1100;
+      setTimeout(() => { sv.classList.remove("cwait"); const m = document.getElementById("cmo"); m && m.beginElement && setTimeout(() => m.beginElement(), 400); Lern.sfx("star"); setTimeout(() => Lern.sfx("star"), 500); setTimeout(() => Lern.sfx("star"), 1000); }, go);
+      setTimeout(() => Lern.sfx("lvl"), go + 2800);
+      setTimeout(() => { const f = document.getElementById("cflow"); if (f) f.style.opacity = 0; }, go + 6200); }
     const gp = document.getElementById("mgold"); if (gp && first){ gp.style.setProperty("--len", gp.getTotalLength()); gp.style.strokeDasharray = gp.getTotalLength(); }
     const ty = (cur >= N ? peakY : P[cur][1]) * (mapw.clientWidth / W);
     mapw.style.scrollBehavior = "auto"; mapw.scrollTop = Math.max(0, ty - mapw.clientHeight * .55); mapw.style.scrollBehavior = "";
