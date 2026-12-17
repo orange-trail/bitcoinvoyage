@@ -67,7 +67,7 @@
 @media (prefers-reduced-motion:reduce){ .vault .door,.dial{transition:none} }
 
 /* ---------- Outro-Film nach dem Öffnen des Tresors ---------- */
-.outro{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:radial-gradient(ellipse at 50% 30%,#14204f,#03050f 75%);animation:oIn .6s both}
+.outro{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:radial-gradient(ellipse at 50% 30%,#14204f,#03050f 75%);animation:oIn .6s both;cursor:pointer;touch-action:manipulation}
 @keyframes oIn{from{opacity:0}} .outro.out{animation:oOut .5s both} @keyframes oOut{to{opacity:0}}
 .outro .otop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .outro .odots{display:flex;gap:5px} .outro .odots i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden} .outro .odots i.on{background:#ffc94d} .outro .odots i.now{background:rgba(255,201,77,.35)}
@@ -320,7 +320,8 @@ function outro(done){
     if (i === S.length - 1){ cp.innerHTML = `<div class="oend"><button type="button" class="btn" id="oCert">🏅 ${T("Zur Urkunde", "To the certificate")}</button><button type="button" class="btn ghost" id="oAgain">↺ ${T("Nochmal ansehen", "Watch again")}</button></div><p class="odon">${T("Bitcoin Voyage ist kostenlos, ohne Werbung und ohne Konto. Wenn dir die Reise gefallen hat, freue ich mich über ein paar Sats.", "Bitcoin Voyage is free, with no ads and no account. If you enjoyed the voyage, I'd be happy about a few sats.")} <a href="#" id="oDon">${T("Unterstützen ⚡", "Support ⚡")}</a></p>`;
       o.querySelector("#oCert").onclick = close; o.querySelector("#oAgain").onclick = () => go(0); o.querySelector("#oDon").onclick = e => { e.preventDefault(); close(); setTimeout(() => { const d = document.querySelector("#cert [data-spende]"); d && d.scrollIntoView({behavior: "smooth", block: "start"}); }, 500); }; setTimeout(() => Lern.confetti && Lern.confetti(), 2200); return; }
     tm = setTimeout(() => go(i + 1), sc.d); }
-  o.querySelector("#ost").onclick = () => { if (i < S.length - 1) go(i + 1); };
+  // überall tippen = weiter (nicht nur auf das Bild), außer auf Knöpfe und Links
+  o.addEventListener("click", e => { if (!e.target.closest("button,a,input") && i < S.length - 1) go(i + 1); });
   o.querySelector(".osk").onclick = () => i < S.length - 1 ? go(S.length - 1) : close();
   addEventListener("keydown", function esc(e){ if (!document.body.contains(o)) return removeEventListener("keydown", esc); if (e.key === "Escape") close(); if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); i < S.length - 1 && go(i + 1); } });
   go(0);
