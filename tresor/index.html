@@ -263,21 +263,49 @@ $("i1").addEventListener("change", () => { if (st[1]) return; t1++; if (t1 >= 3)
 [1, 2, 3, 4].forEach(n => st[n] && solve(n, true));
 
 // Tresor öffnen + Urkunde (nur lokal gezeichnet)
+// Urkunde: Tiefsee-Look mit Goldrahmen, Rang-Perle als Siegel, Namensband, Sepi und Zahlen-Plaketten (alles im Canvas, ohne Fremddateien)
+const CIMG = {};
+function cimg(k){   // SVG-Art einmal als Bild laden; sobald fertig, Urkunde neu zeichnen
+  if (!CIMG[k]){ const i = new Image(); i.onload = () => cert(); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(Lern.art(k).replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"').replace('width="100%" height="100%"', 'width="400" height="400"')); CIMG[k] = i; }
+  return CIMG[k].complete && CIMG[k].naturalWidth ? CIMG[k] : null;
+}
 function cert(){
-  const c = $("cv"), g = c.getContext("2d"), S = 1080, s = Lern.load(), lv = Lern.level(Lern.count(s));
-  const bg = g.createLinearGradient(0, 0, 0, S); bg.addColorStop(0, "#3a2a08"); bg.addColorStop(1, "#0b0f2a"); g.fillStyle = bg; g.fillRect(0, 0, S, S);
-  g.strokeStyle = "#ffc94d"; g.lineWidth = 14; g.strokeRect(40, 40, S - 80, S - 80); g.lineWidth = 3; g.strokeRect(66, 66, S - 132, S - 132);
-  const t = (x, y, size, col, w = 900) => { g.font = `${w} ${size}px "Arial Black", Arial, sans-serif`; g.fillStyle = col; g.textAlign = "center"; g.fillText(x, S/2, y); };
-  t("BITCOIN VOYAGE", 170, 44, "#f7931a"); t(Lern.t("URKUNDE", "CERTIFICATE"), 270, 92, "#ffd36b");
-  const who = ($("cn") ? $("cn").value : "").replace(/\s+/g, " ").trim();
-  const fit = (x, y, size, col) => { let z = size; g.font = `900 ${z}px "Arial Black", Arial, sans-serif`; while (z > 30 && g.measureText(x).width > S - 200){ z -= 2; g.font = `900 ${z}px "Arial Black", Arial, sans-serif`; } t(x, y, z, col); };
-  if (who){ fit(who, 390, 72, "#ffffff"); t(Lern.t("hat den Tresor geknackt", "has cracked the vault"), 460, 40, "#ffffff", 700); }
-  else t(Lern.t("Tresor geknackt", "Vault cracked"), 430, 60, "#ffffff");
-  t(Lern.t("Alle Level, alle Bosse, der Endboss", "All levels, all bosses, the final boss"), 545, 36, "#dfe3ff", 700); t(Lern.t("und das letzte Rätsel.", "and the last puzzle."), 595, 36, "#dfe3ff", 700);
-  t(Lern.t("Rang: ", "Rank: ") + (lv && lv.name ? lv.name : Lern.t("Perle der Tiefsee", "Pearl of the deep")), 705, 50, "#ffc94d");
-  t(new Date().toLocaleDateString(Lern.EN ? "en-GB" : "de-DE", {day: "numeric", month: "long", year: "numeric"}), 800, 34, "#dfe3ff", 700);
-  t("bitcoinvoyage.de", 905, 38, "#f7931a");
-  t(Lern.t("Lernspiel · kein anerkannter Abschluss", "Learning game · not an accredited qualification"), 975, 24, "#9aa2d6", 700);
+  const c = $("cv"), g = c.getContext("2d"), S = 1080, s = Lern.load(), lv = Lern.level(Lern.count(s)), T = Lern.t, F = '"Arial Black","Segoe UI Black",Arial,sans-serif';
+  const won = Lern.bossWon(), boss = [0, 1, 2, 3, 4, 5].filter(k => won[k]).length, lvl = Lern.PATH ? Lern.PATH.length : 40;
+  // Tiefsee: Verlauf, Lichtstrahlen, Blasen
+  const bg = g.createRadialGradient(S/2, 80, 40, S/2, 300, 1000); bg.addColorStop(0, "#2a6cc0"); bg.addColorStop(.45, "#0c2456"); bg.addColorStop(1, "#030714"); g.fillStyle = bg; g.fillRect(0, 0, S, S);
+  g.save(); g.globalAlpha = .07; g.fillStyle = "#bfe8ff"; [[220, 90], [430, 70], [640, 110], [860, 80]].forEach(([x, w]) => { g.beginPath(); g.moveTo(x - w/2, 0); g.lineTo(x + w/2, 0); g.lineTo(x + w * 2.2 - 160, S); g.lineTo(x - w * 1.4 - 160, S); g.fill(); }); g.restore();
+  for (let i = 0; i < 34; i++){ const x = (i * 137) % (S - 160) + 80, y = (i * 211) % (S - 160) + 80, r = 2 + (i % 4) * 2; g.beginPath(); g.arc(x, y, r, 0, 7); g.strokeStyle = `rgba(191,232,255,${.12 + (i % 3) * .08})`; g.lineWidth = 2; g.stroke(); }
+  // Goldrahmen mit Eck-Perlen
+  const gold = g.createLinearGradient(0, 0, S, S); gold.addColorStop(0, "#ffe7a8"); gold.addColorStop(.5, "#ffc94d"); gold.addColorStop(1, "#c98a00");
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  g.strokeStyle = gold; g.lineWidth = 12; rr(34, 34, S - 68, S - 68, 34); g.stroke(); g.lineWidth = 2.5; g.setLineDash([2, 10]); g.lineCap = "round"; rr(64, 64, S - 128, S - 128, 20); g.stroke(); g.setLineDash([]);
+  [[64, 64], [S - 64, 64], [64, S - 64], [S - 64, S - 64]].forEach(([x, y]) => { const pg = g.createRadialGradient(x - 5, y - 6, 2, x, y, 17); pg.addColorStop(0, "#ffffff"); pg.addColorStop(.5, "#d9f3ff"); pg.addColorStop(1, "#7aa7c9"); g.beginPath(); g.arc(x, y, 16, 0, 7); g.fillStyle = pg; g.fill(); g.lineWidth = 3; g.strokeStyle = "#c98a00"; g.stroke(); });
+  const t = (x, y, size, col, w = 900, ls = 0) => { g.font = `${w} ${size}px ${F}`; g.fillStyle = col; g.textAlign = "center"; if ("letterSpacing" in g) g.letterSpacing = ls + "px"; g.fillText(x, S/2, y); if ("letterSpacing" in g) g.letterSpacing = "0px"; };
+  // Kopf
+  t("BITCOIN VOYAGE", 142, 30, "#f7931a", 900, 10);
+  g.save(); g.shadowColor = "rgba(255,201,77,.55)"; g.shadowBlur = 30; t(T("URKUNDE", "CERTIFICATE"), 232, T(96, 84), gold); g.restore();
+  // Rang-Perle als Siegel mit Strahlenkranz
+  const cx = S/2, cy = 380; g.save(); g.translate(cx, cy); for (let i = 0; i < 24; i++){ g.rotate(Math.PI / 12); g.fillStyle = i % 2 ? "rgba(255,201,77,.22)" : "rgba(127,246,255,.18)"; g.beginPath(); g.moveTo(0, -78); g.lineTo(10, -128); g.lineTo(-10, -128); g.fill(); } g.restore();
+  const halo = g.createRadialGradient(cx, cy, 10, cx, cy, 96); halo.addColorStop(0, "rgba(127,246,255,.45)"); halo.addColorStop(1, "rgba(127,246,255,0)"); g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, 96, 0, 7); g.fill();
+  g.beginPath(); g.arc(cx, cy, 82, 0, 7); g.fillStyle = "#0b1a40"; g.fill(); g.lineWidth = 8; g.strokeStyle = gold; g.stroke();
+  const ra = cimg(lv && lv.art ? lv.art : "r_deep"); if (ra) g.drawImage(ra, cx - 74, cy - 74, 148, 148);
+  // Namensband
+  const who = ($("cn") ? $("cn").value : "").replace(/\s+/g, " ").trim(), by = 540;
+  g.fillStyle = "#b07800"; [[-1, 1]].forEach(() => { [-1, 1].forEach(d => { g.beginPath(); g.moveTo(cx + d * 330, by - 34); g.lineTo(cx + d * 420, by - 34); g.lineTo(cx + d * 390, by + 6); g.lineTo(cx + d * 420, by + 46); g.lineTo(cx + d * 330, by + 46); g.fill(); }); });
+  g.save(); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 18; g.shadowOffsetY = 8; g.fillStyle = gold; rr(cx - 360, by - 50, 720, 92, 14); g.fill(); g.restore();
+  let z = 62; const nm = who || T("Tresor geknackt", "Vault cracked"); g.font = `900 ${z}px ${F}`; while (z > 28 && g.measureText(nm).width > 640){ z -= 2; g.font = `900 ${z}px ${F}`; }
+  g.textBaseline = "middle"; t(nm, by - 3, z, "#3a2400"); g.textBaseline = "alphabetic";
+  t(who ? T("hat den Tresor geknackt", "has cracked the vault") : T("Alle Rätsel gelöst", "All puzzles solved"), 650, 40, "#ffffff", 800);
+  // Plaketten: Level, Bosse, Endboss
+  const pills = [[lvl, T("Level", "levels")], [boss, T("Bosse", "bosses")], ["✓", T("Endboss", "Final boss")]];
+  pills.forEach(([v, l], i) => { const x = cx + (i - 1) * 250, y = 740; g.fillStyle = "rgba(255,255,255,.07)"; rr(x - 105, y - 52, 210, 104, 24); g.fill(); g.lineWidth = 2.5; g.strokeStyle = "rgba(255,201,77,.6)"; g.stroke();
+    g.textAlign = "center"; g.fillStyle = "#ffc94d"; g.font = `900 48px ${F}`; g.fillText(String(v), x, y + 6); g.fillStyle = "#dfe3ff"; g.font = `800 22px ${F}`; g.fillText(l, x, y + 38); });
+  t(T("Rang: ", "Rank: ") + (lv && lv.name ? lv.name : T("Perle der Tiefsee", "Pearl of the deep")), 862, 42, "#7ff6ff", 900);
+  t(new Date().toLocaleDateString(Lern.EN ? "en-GB" : "de-DE", {day: "numeric", month: "long", year: "numeric"}) + "  ·  bitcoinvoyage.de", 930, 28, "#dfe3ff", 800);
+  t(T("Lernspiel · kein anerkannter Abschluss", "Learning game · not an accredited qualification"), 990, 20, "#9aa2d6", 700);
+  // Sepi gratuliert unten rechts
+  const pk = cimg("pk_plankton_joy"); if (pk) g.drawImage(pk, S - 250, S - 300, 190, 190);
 }
 
 // ---------- Outro-Film: Rückblick, deine Zahlen, die Tür, der Schatz, Satoshis Schlagzeile, der Satz zum Mitnehmen ----------
