@@ -1029,6 +1029,7 @@ const Lern = (() => {
     const mp = document.createElement("div"); mp.className = "tmenu"; mp.hidden = true;
     top.querySelectorAll(":scope > a.back").forEach(a => { if (!/^(\.\.\/)+(index\.html)?$/.test(a.getAttribute("href"))) mp.appendChild(a); });
     if (!mp.querySelector('a[href*="ausruestung"]') && !/\/ausruestung\//.test(location.pathname)){ const ar = document.createElement("a"); ar.className = "back"; ar.href = base + "ausruestung/"; ar.textContent = "🛠️ " + t("Ausrüstung", "Equipment"); mp.appendChild(ar); }   // überall gleiches Menü
+    if (!/\/faq\//.test(location.pathname)){ const fq = document.createElement("a"); fq.className = "back"; fq.href = base + "faq/"; fq.textContent = "❓ " + t("Häufige Fragen", "FAQ"); mp.appendChild(fq); }
     mp.appendChild(r.querySelector(".don")); mp.appendChild(b);
     const lr = document.createElement("div"); lr.className = "tml"; lr.innerHTML = `<span>🌍 ${t("Sprache", "Language")}</span>`; lr.appendChild(r.querySelector(".lng")); mp.appendChild(lr);
     // Einstellungen direkt im Menü (auf allen Seiten); Kurzfilm und Zurücksetzen nur auf der Startseite
@@ -1552,7 +1553,7 @@ const bvCount = (function(){
   const me = document.currentScript, base = me && me.src ? me.src.replace(/lern\.js.*$/, "") : "/";
   const add = () => { if (document.querySelector('a[href*="impressum/"]')) return;
     const EN = typeof Lern !== "undefined" && Lern.EN, p = document.createElement("p"); p.className = "legal";
-    p.innerHTML = `<a href="${base}impressum/">${EN ? "Legal notice" : "Impressum"}</a> · <a href="${base}datenschutz/">${EN ? "Privacy" : "Datenschutz"}</a> · <a href="${base}ueber/">${EN ? "About" : "Über"}</a>`;
+    p.innerHTML = `<a href="${base}impressum/">${EN ? "Legal notice" : "Impressum"}</a> · <a href="${base}datenschutz/">${EN ? "Privacy" : "Datenschutz"}</a> · <a href="${base}ueber/">${EN ? "About" : "Über"}</a> · <a href="${base}faq/">${EN ? "FAQ" : "Häufige Fragen"}</a>`;
     (document.querySelector("main, .wrap") || document.body).appendChild(p); };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", add) : add();
 })();
