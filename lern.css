@@ -494,8 +494,20 @@ img.em{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em;margi
 @media (max-width:620px){ .hwg{grid-template-columns:1fr} }
 .con{color:#ffb3a6}
 .bo{display:inline-block;vertical-align:2px;margin-left:4px;padding:2px 7px;border-radius:99px;font:800 11px var(--f-num,inherit);letter-spacing:.04em;color:#ffc94d;background:rgba(247,147,26,.14);border:1px solid rgba(247,147,26,.4);white-space:nowrap}
-.hw3{grid-template-columns:repeat(3,minmax(0,1fr))} @media (max-width:820px){ .hw3{grid-template-columns:1fr} }
 .kh3{margin:18px 0 6px;font-size:18px}
+.cmpw{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:16px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35;table-layout:fixed}
+.cmp th,.cmp td{padding:10px 8px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--line)}
+.cmp thead th{font:800 15px var(--f-body);color:var(--gold);background:rgba(255,201,77,.06)}
+.cmp tbody th{text-align:left;font-weight:700;color:var(--muted);font-size:14px} .cmp col.l{width:28%}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0} .cmp tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.cmp .cy{color:var(--bull);font-weight:900;font-size:18px} .cmp .cn{color:var(--bear);font-weight:900;font-size:18px}
+.cmp .cb .btn{height:36px;padding:0 6px;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%}
+@media (max-width:480px){ /* Handy: Zeilen-Titel als kleine Überschrift über den drei Werten, damit jede Spalte ein Drittel der Breite bekommt */
+  .cmp,.cmp thead,.cmp tbody{display:block} .cmp colgroup{display:none} .cmp tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .cmp th,.cmp td{border:0;padding:6px 4px;font-size:14px} .cmp thead th:first-child,.cmp .cb th{display:none}
+  .cmp tbody th{grid-column:1/-1;padding:8px 8px 0;font-size:12px;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+  .cmp thead th{font-size:14px;padding:10px 4px} .cmp .cb td{padding:10px 4px} .cmp .cb .btn{font-size:13px;padding:0 6px} }
 .hwc.on{border-color:rgba(255,201,77,.7);box-shadow:0 10px 30px -18px rgba(255,201,77,.7)}
 
 /* Unterstützung */
