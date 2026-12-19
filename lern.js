@@ -1366,7 +1366,7 @@ const PARTNER = {bitbox: "https://shop.bitbox.swiss/products/bitbox02-nova-79/?r
 addEventListener("DOMContentLoaded", () => {
   let any = false; const now = new Date(), t = Lern.t;
   document.querySelectorAll("a[data-hw]").forEach(a => { const k = a.dataset.hw, u = PARTNER[k];
-    if (!u || (PBIS[k] && now > new Date(PBIS[k] + "T23:59:59"))) return;
+    if (!u || (PBIS[k] && now > new Date(PBIS[k] + "T23:59:59"))) { a.rel = "noopener"; return; }
     a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:13px">' + (k === "seedor" ? t("🎁 5 % Rabatt mit Code <b>VOYAGE</b><br>", "🎁 5 % off with code <b>VOYAGE</b><br>") : "") + t("Werbung · Partnerlink", "Ad · Partner link") + '</small>'); any = true; });
   const both = document.querySelector('a[data-hw="bitbox"]') && document.querySelector('a[data-hw="trezor"]') && !document.querySelector('a[data-hw="seedor"]');
   if (any) setTimeout(() => document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich wird es dadurch nicht teurer, und meine Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". It doesn't cost you more, and my assessment doesn't depend on it.")), 60);
