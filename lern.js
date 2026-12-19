@@ -1494,7 +1494,7 @@ ${HOOK}<p class="splegal muted">${LEGAL}${v === "home" ? ` <button type="button"
 // 12) Besucherzählung (GoatCounter): kein fremdes Skript, keine Cookies, nichts im Browser gespeichert.
 //     Pfade bekommen die Welt vorangestellt (/w3-technik/mining/), Profi-Seiten zusätzlich /profi/. Im Dashboard filtert "w3" die ganze Welt.
 //     Ereignisse: erstes geschafftes Quiz je Level (quiz/w3-technik/mining) und erster Boss-Sieg je Welt (boss/w3-technik, boss/finale).
-//     Nicht gezählt: lokal, DEV-Gerät, "Do Not Track"/GPC. Gesendet: Pfad, Titel, Herkunfts-Domain.
+//     Nicht gezählt: lokal, DEV-Gerät, "Do Not Track"/GPC und wer bei der Frage "Nein" wählt (dann gar nichts). Gesendet: Pfad, Titel, Herkunfts-Domain.
 const bvCount = (function(){
   const W = ["w1-geld", "w2-warum", "w3-technik", "w4-sicher", "w5-bezahlen", "w6-handeln"];
   let on = false; try { on = /(^|\.)bitcoinvoyage\.de$/.test(location.hostname) && localStorage.getItem("bv-dev") !== "1"
@@ -1502,7 +1502,8 @@ const bvCount = (function(){
   const world = id => { const L = typeof Lern !== "undefined" ? Lern : null; if (!L) return -1;
     const c = L.CHAPTERS.findIndex(c => c[3].includes(id)); return c >= 0 ? c : L.PRO.findIndex(c => c.includes(id)); };
   const isPro = id => typeof Lern !== "undefined" && Lern.PRO.some(c => c.includes(id));
-  const send = (p, t, ev) => { if (!on) return; try {
+  const send = (p, t, ev) => { if (!on) return; try { if (localStorage.getItem("bv-zaehlen") === "nein") return; } catch(e){}
+    try {
     const q = {p, t}; if (ev) q.e = "true"; else { let r = ""; try { const u = new URL(document.referrer); if (u.hostname !== location.hostname) r = u.hostname; } catch(e){} q.r = r; }
     q.rnd = Math.random().toString(36).slice(2); new Image().src = "https://bitcoinvoyage.goatcounter.com/count?" + new URLSearchParams(q); } catch(e){} };
   const id = location.pathname.split("/").filter(Boolean)[0] || "", w = world(id);
@@ -1538,7 +1539,7 @@ const bvCount = (function(){
   setTimeout(ask, 5000);
   // Auf der Datenschutz-Seite: Entscheidung jederzeit ändern
   const opt = () => { const box = document.getElementById("zaehlOpt"); if (!box) return;
-    const draw = () => { const ja = get(ZK) === "ja"; box.innerHTML = `<b>${T("Deine Einstellung:", "Your setting:")}</b> ${ja ? T("Du wirst anonym mitgezählt.", "You are counted anonymously.") : T("Du wirst nicht als Nutzer mitgezählt.", "You are not counted as a user.")} <button type="button" class="zt">${ja ? T("Nicht mehr mitzählen", "Stop counting me") : T("Mitzählen erlauben", "Allow counting")}</button>`;
+    const draw = () => { const ja = get(ZK) === "ja"; box.innerHTML = `<b>${T("Deine Einstellung:", "Your setting:")}</b> ${ja ? T("Du wirst anonym mitgezählt.", "You are counted anonymously.") : (get(ZK) === "nein" ? T("Du wirst gar nicht mitgezählt, auch keine Seitenaufrufe.", "You are not counted at all, not even page views.") : T("Du wirst nicht als Nutzer mitgezählt.", "You are not counted as a user."))} <button type="button" class="zt">${ja ? T("Nicht mehr mitzählen", "Stop counting me") : T("Mitzählen erlauben", "Allow counting")}</button>`;
       box.querySelector("button").onclick = () => { choose(ja ? "nein" : "ja"); draw(); }; };
     draw(); };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", opt) : opt();
