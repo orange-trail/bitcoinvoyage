@@ -1494,7 +1494,7 @@ ${HOOK}<p class="splegal muted">${LEGAL}${v === "home" ? ` <button type="button"
 // 12) Besucherzählung (eigener Zähler auf stats.bitcoinvoyage.de, netcup): kein fremdes Skript, keine Cookies, nur Tagessummen, keine IP.
 //     Pfade bekommen die Welt vorangestellt (/w3-technik/mining/), Profi-Seiten zusätzlich /profi/. Im Dashboard filtert "w3" die ganze Welt.
 //     Ereignisse: erstes geschafftes Quiz je Level (quiz/w3-technik/mining) und erster Boss-Sieg je Welt (boss/w3-technik, boss/finale).
-//     Nicht gezählt: lokal, DEV-Gerät, "Do Not Track"/GPC und wer bei der Frage "Nein" wählt (dann gar nichts). Gesendet: Pfad, Titel, Herkunfts-Domain, Geräteart (m/t/d aus Bildschirmbreite), Sprache.
+//     Nicht gezählt: lokal, DEV-Gerät, "Do Not Track"/GPC und wer bei der Frage "Nein" wählt (dann gar nichts). Gesendet: Pfad, Titel, Herkunfts-Domain, Einstieg von außen (Besuch), Geräteart (m/t/d aus Bildschirmbreite), Sprache.
 const bvCount = (function(){
   const W = ["w1-geld", "w2-warum", "w3-technik", "w4-sicher", "w5-bezahlen", "w6-handeln"];
   let on = false; try { on = /(^|\.)bitcoinvoyage\.de$/.test(location.hostname) && localStorage.getItem("bv-dev") !== "1"
@@ -1504,7 +1504,7 @@ const bvCount = (function(){
   const isPro = id => typeof Lern !== "undefined" && Lern.PRO.some(c => c.includes(id));
   const send = (p, t, ev) => { if (!on) return; try { if (localStorage.getItem("bv-zaehlen") === "nein") return; } catch(e){}
     try {
-    const q = {p, t}; if (ev) q.e = "true"; else { let r = ""; try { const u = new URL(document.referrer); if (u.hostname !== location.hostname) r = u.hostname; } catch(e){} q.r = r;
+    const q = {p, t}; if (ev) q.e = "true"; else { let r = "", ext = true; try { const u = new URL(document.referrer); ext = u.hostname !== location.hostname; if (ext) r = u.hostname; } catch(e){} q.r = r; if (ext) q.v = 1; // Einstieg von außen = Besuch
       const w = Math.min(screen.width || innerWidth, screen.height || innerHeight); q.d = matchMedia("(pointer:fine)").matches ? "d" : w < 600 ? "m" : "t";
       q.l = typeof Lern !== "undefined" && Lern.EN ? "en" : "de"; }
     q.rnd = Math.random().toString(36).slice(2); new Image().src = "https://stats.bitcoinvoyage.de/count.php?" + new URLSearchParams(q); } catch(e){} };
