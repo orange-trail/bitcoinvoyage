@@ -1509,7 +1509,9 @@ const bvCount = (function(){
       q.l = typeof Lern !== "undefined" && Lern.EN ? "en" : "de"; }
     q.rnd = Math.random().toString(36).slice(2); new Image().src = "https://stats.bitcoinvoyage.de/count.php?" + new URLSearchParams(q); } catch(e){} };
   const id = location.pathname.split("/").filter(Boolean)[0] || "", w = world(id);
-  send(w >= 0 ? "/" + W[w] + (isPro(id) ? "/profi" : "") + location.pathname : location.pathname, document.title);
+  // Neu laden und Vor/Zurück zählen nicht (weder Aufruf noch Besuch)
+  let nav = ""; try { nav = (performance.getEntriesByType("navigation")[0] || {}).type || ""; } catch(e){}
+  if (nav !== "reload" && nav !== "back_forward") send(w >= 0 ? "/" + W[w] + (isPro(id) ? "/profi" : "") + location.pathname : location.pathname, document.title);
   // Verschiedene Nutzer: nur mit Einwilligung (§ 25 Abs. 1 TDDDG). Einmalige Frage; bei "Ja" je Browser höchstens einmal
   // pro Tag/Woche/Monat ein Signal mit festem Namen (nutzer/aktiv-tag …). Das Dashboard zeigt so aktive Nutzer als Verlauf.
   // Dazu einmalig nutzer/neu und pro Tag nutzer/wiederkehrend (wer schon an einem früheren Tag da war). Keine ID.
