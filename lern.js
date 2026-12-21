@@ -1491,27 +1491,27 @@ ${HOOK}<p class="splegal muted">${LEGAL}${v === "home" ? ` <button type="button"
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run();
 })();
 
-// 12) Besucherzählung (eigener Zähler auf stats.bitcoinvoyage.de, netcup): kein fremdes Skript, keine Cookies, nur Tagessummen, keine IP.
+// 12) Besucherzählung (eigener Zähler auf stats.bitcoinvoyage.de, netcup): NUR nach Einwilligung ("Ja"), kein fremdes Skript, keine Cookies, nur Tagessummen, keine IP.
 //     Pfade bekommen die Welt vorangestellt (/w3-technik/mining/), Profi-Seiten zusätzlich /profi/. Im Dashboard filtert "w3" die ganze Welt.
 //     Ereignisse: erstes geschafftes Quiz je Level (quiz/w3-technik/mining) und erster Boss-Sieg je Welt (boss/w3-technik, boss/finale).
-//     Nicht gezählt: lokal, DEV-Gerät, "Do Not Track"/GPC und wer bei der Frage "Nein" wählt (dann gar nichts). Gesendet: Pfad, Titel, Herkunfts-Domain, Einstieg von außen (Besuch), Geräteart (m/t/d aus Bildschirmbreite), Sprache.
+//     Gezählt wird nur nach "Ja" (Einwilligung, § 25 TDDDG). Vorher, bei "Nein", lokal und auf dem DEV-Gerät wird nichts gesendet. Gesendet: Pfad, Titel, Herkunfts-Domain, Einstieg von außen (Besuch), Geräteart (m/t/d aus Bildschirmbreite), Sprache.
 const bvCount = (function(){
   const W = ["w1-geld", "w2-warum", "w3-technik", "w4-sicher", "w5-bezahlen", "w6-handeln"];
-  let on = false; try { on = /(^|\.)bitcoinvoyage\.de$/.test(location.hostname) && localStorage.getItem("bv-dev") !== "1"
-    && navigator.doNotTrack !== "1" && window.doNotTrack !== "1" && !navigator.globalPrivacyControl; } catch(e){}
+  let on = false; try { on = /(^|\.)bitcoinvoyage\.de$/.test(location.hostname) && localStorage.getItem("bv-dev") !== "1"; } catch(e){}
   const world = id => { const L = typeof Lern !== "undefined" ? Lern : null; if (!L) return -1;
     const c = L.CHAPTERS.findIndex(c => c[3].includes(id)); return c >= 0 ? c : L.PRO.findIndex(c => c.includes(id)); };
   const isPro = id => typeof Lern !== "undefined" && Lern.PRO.some(c => c.includes(id));
-  const send = (p, t, ev) => { if (!on) return; try { if (localStorage.getItem("bv-zaehlen") === "nein") return; } catch(e){}
+  const send = (p, t, ev, vis) => { if (!on) return; try { if (localStorage.getItem("bv-zaehlen") !== "ja") return; } catch(e){ return; }
     try {
-    const q = {p, t}; if (ev) q.e = "true"; else { let r = "", ext = true; try { const u = new URL(document.referrer); ext = u.hostname !== location.hostname; if (ext) r = u.hostname; } catch(e){} q.r = r; if (ext) q.v = 1; // Einstieg von außen = Besuch
+    const q = {p, t}; if (ev) q.e = "true"; else { let r = "", ext = true; try { const u = new URL(document.referrer); ext = u.hostname !== location.hostname; if (ext) r = u.hostname; } catch(e){} q.r = r; if (ext || vis) q.v = 1; // Einstieg von außen (oder gerade zugestimmt) = Besuch
       const w = Math.min(screen.width || innerWidth, screen.height || innerHeight); q.d = matchMedia("(pointer:fine)").matches ? "d" : w < 600 ? "m" : "t";
       q.l = typeof Lern !== "undefined" && Lern.EN ? "en" : "de"; }
     q.rnd = Math.random().toString(36).slice(2); new Image().src = "https://stats.bitcoinvoyage.de/count.php?" + new URLSearchParams(q); } catch(e){} };
   const id = location.pathname.split("/").filter(Boolean)[0] || "", w = world(id);
-  // Neu laden und Vor/Zurück zählen nicht (weder Aufruf noch Besuch)
-  let nav = ""; try { nav = (performance.getEntriesByType("navigation")[0] || {}).type || ""; } catch(e){}
-  if (nav !== "reload" && nav !== "back_forward") send(w >= 0 ? "/" + W[w] + (isPro(id) ? "/profi" : "") + location.pathname : location.pathname, document.title);
+  // Neu laden und Vor/Zurück zählen nicht (weder Aufruf noch Besuch). Nach "Ja" wird die aktuelle Seite als Besuch nachgezählt.
+  let nav = "", sent = false; try { nav = (performance.getEntriesByType("navigation")[0] || {}).type || ""; } catch(e){}
+  const page = vis => { let ok = false; try { ok = localStorage.getItem("bv-zaehlen") === "ja"; } catch(e){} if (sent || !ok) return; sent = true; send(w >= 0 ? "/" + W[w] + (isPro(id) ? "/profi" : "") + location.pathname : location.pathname, document.title, false, vis); };
+  if (nav !== "reload" && nav !== "back_forward") page();
   // Verschiedene Nutzer: nur mit Einwilligung (§ 25 Abs. 1 TDDDG). Einmalige Frage; bei "Ja" je Browser höchstens einmal
   // pro Tag/Woche/Monat ein Signal mit festem Namen (nutzer/aktiv-tag …). Das Dashboard zeigt so aktive Nutzer als Verlauf.
   // Dazu einmalig nutzer/neu und pro Tag nutzer/wiederkehrend (wer schon an einem früheren Tag da war). Keine ID.
@@ -1526,7 +1526,7 @@ const bvCount = (function(){
     if (get(ZK + "-tag") !== day){ if (!neu && get(ZK + "-neu") !== day) send("nutzer/wiederkehrend", "Wiederkehrende Nutzer", true); put(ZK + "-tag", day); send("nutzer/aktiv-tag", "Aktive Nutzer pro Tag", true); }
     if (get(ZK + "-woche") !== wk){ put(ZK + "-woche", wk); send("nutzer/aktiv-woche", "Aktive Nutzer pro Woche", true); }
     if (get(ZK + "-monat") !== mon){ put(ZK + "-monat", mon); send("nutzer/aktiv-monat", "Aktive Nutzer pro Monat", true); } };
-  const choose = v => { put(ZK, v); if (v === "nein") ["-neu", "-tag", "-woche", "-monat"].forEach(k => put(ZK + k, null)); users(); };
+  const choose = v => { put(ZK, v); if (v === "ja") page(true); if (v === "nein") ["-neu", "-tag", "-woche", "-monat"].forEach(k => put(ZK + k, null)); users(); };
   users();
   const ask = () => { if (!on || get(ZK) || /^\/(datenschutz|impressum)\//.test(location.pathname)) return;
     if ([...document.querySelectorAll('[role="dialog"], [aria-modal="true"]')].some(x => x.getClientRects().length)) return setTimeout(ask, 3000); // erst nach Film, Boss-Kampf o. Ä.
@@ -1535,7 +1535,7 @@ const bvCount = (function(){
     const pk = document.querySelector(".guide .gs"), g = pk && pk.parentElement;
     const d = document.createElement("div"); d.className = g ? "zq zqp" : "zq"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", T("Anonym mitzählen?", "Count you anonymously?"));
     const txt = g ? T("Psst! Darf ich dich <b>anonym mitzählen</b>? Dann weiß ich, wie viele hier mit mir lernen. Keine Cookies, keine ID, keine Werbung.", "Psst! May I <b>count you anonymously</b>? Then I know how many people learn here with me. No cookies, no ID, no ads.")
-                  : T("Darf ich dich <b>anonym als Nutzer mitzählen</b>? Dann sehe ich, wie viele Menschen hier lernen. Keine Cookies, keine ID, keine Werbung.", "May I <b>count you anonymously as a user</b>? Then I can see how many people learn here. No cookies, no ID, no ads.");
+                  : T("Darf ich dich <b>anonym mitzählen</b>? Dann sehe ich, wie viele Menschen hier lernen. Keine Cookies, keine ID, keine Werbung.", "May I <b>count you anonymously</b>? Then I can see how many people learn here. No cookies, no ID, no ads.");
     d.innerHTML = `<p><span class="zqi">📊</span> ${txt} <a href="${root}datenschutz/">${T("Details", "Details")}</a></p><div><button type="button" data-v="ja">${T("Ja, gern", "Yes, sure")}</button><button type="button" data-v="nein">${T("Nein", "No")}</button></div>`;
     d.querySelectorAll("button").forEach(b => b.onclick = () => { choose(b.dataset.v); d.remove();
       if (g){ g.classList.remove("ask"); Lern.say(b.dataset.v === "ja" ? T("Danke dir! 🎉", "Thank you! 🎉") : T("Alles klar, ich zähle dich nicht mit.", "Okay, I won't count you."), 3500); } });
@@ -1543,7 +1543,7 @@ const bvCount = (function(){
   setTimeout(ask, 5000);
   // Auf der Datenschutz-Seite: Entscheidung jederzeit ändern
   const opt = () => { const box = document.getElementById("zaehlOpt"); if (!box) return;
-    const draw = () => { const ja = get(ZK) === "ja"; box.innerHTML = `<b>${T("Deine Einstellung:", "Your setting:")}</b> ${ja ? T("Du wirst anonym mitgezählt.", "You are counted anonymously.") : (get(ZK) === "nein" ? T("Du wirst gar nicht mitgezählt, auch keine Seitenaufrufe.", "You are not counted at all, not even page views.") : T("Du wirst nicht als Nutzer mitgezählt.", "You are not counted as a user."))} <button type="button" class="zt">${ja ? T("Nicht mehr mitzählen", "Stop counting me") : T("Mitzählen erlauben", "Allow counting")}</button>`;
+    const draw = () => { const ja = get(ZK) === "ja"; box.innerHTML = `<b>${T("Deine Einstellung:", "Your setting:")}</b> ${ja ? T("Du wirst anonym mitgezählt.", "You are counted anonymously.") : T("Du wirst nicht mitgezählt, es wird nichts gesendet.", "You are not counted; nothing is sent.")} <button type="button" class="zt">${ja ? T("Nicht mehr mitzählen", "Stop counting me") : T("Mitzählen erlauben", "Allow counting")}</button>`;
       box.querySelector("button").onclick = () => { choose(ja ? "nein" : "ja"); draw(); }; };
     draw(); };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", opt) : opt();
