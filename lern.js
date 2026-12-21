@@ -441,13 +441,24 @@ const Lern = (() => {
     const g = document.createElement("div"); g.className = "guide";
     g.innerHTML = `<div class="gb"><span></span><button type="button" class="gx" aria-label="${t("Sprechblase schließen", "Close speech bubble")}">×</button></div><button type="button" class="gs" aria-label="${t("Sepi fragen", "Ask Sepi")}">${art("pk_plankton")}</button>`;
     document.body.appendChild(g);
-    const tip = () => !here && !count(load()) && document.getElementById("resume") ? "Willkommen! Ich bin Sepi, noch ganz klein. Tipp oben auf den gelben Knopf, dann geht's mit Level 1 los." : TIPS[here] || TIPS[""];
+    // Liegt unter Sepi ein Knopf, Feld oder Link, rutscht er zur Seite (antippbar bleibt er)
+    const gs = g.querySelector(".gs"); let gRaf = 0;
+    const dodge = () => { gRaf = 0; if (g.classList.contains("talk") || g.classList.contains("ask")) return g.classList.remove("peek");
+      const r = gs.getBoundingClientRect(); if (!r.width) return; g.style.visibility = "hidden";
+      const hit = [[.5, .5], [.2, .3], [.8, .3], [.2, .8], [.8, .8]].some(([x, y]) => { const e = document.elementFromPoint(r.left + r.width * x, r.top + r.height * y);
+        return e && e.closest("button, a, input, select, textarea, label, [role=button], [role=slider], summary, .ch, .opt"); });
+      g.style.visibility = ""; g.classList.toggle("peek", hit); };
+    const later = () => { if (!gRaf) gRaf = requestAnimationFrame(dodge); };
+    ["scroll", "resize"].forEach(ev => addEventListener(ev, later, {passive: true})); setInterval(later, 900);
+    const home = !location.pathname.split("/").filter(Boolean).length;   // Startseite; andere Seiten ohne Level (Ausrüstung, FAQ …) bekommen keinen Pfad-Tipp von selbst
+    const tip = () => home && !count(load()) && document.getElementById("resume") ? "Willkommen! Ich bin Sepi, noch ganz klein. Tipp oben auf den gelben Knopf, dann geht's mit Level 1 los."
+      : here || home ? TIPS[here] || TIPS[""] : t("Zurück zu deinem Lernpfad geht's oben über ← Voyage.", "Back to your learning path via ← Voyage at the top.");
     g.querySelector(".gs").onclick = () => { say(tip()); mood("wink", 3000); };
     g.querySelector(".gx").onclick = () => { clearTimeout(gTimer); g.classList.remove("talk"); };   // × schließt nur die Blase, Sepi bleibt
     g.querySelector(".gb span").onclick = () => g.classList.remove("talk");   // Antippen schließt die Blase
     // Jeder Tipp kommt nur beim ersten Besuch der Seite von selbst, danach nur auf Antippen
     let seen = []; try { seen = JSON.parse(localStorage.getItem("satsland-tipseen")) || []; } catch(e){}
-    if (!seen.includes(here)) setTimeout(() => { if (document.querySelector(".intro")) return; say(tip(), 5500); try { localStorage.setItem("satsland-tipseen", JSON.stringify(seen.concat(here))); } catch(e){} }, 900);
+    if ((here || home) && !seen.includes(here)) setTimeout(() => { if (document.querySelector(".intro")) return; say(tip(), 5500); try { localStorage.setItem("satsland-tipseen", JSON.stringify(seen.concat(here))); } catch(e){} }, 900);
   }
   // Sepi hüpft vor Freude: Rangaufstieg, Boss besiegt
   function hop(){ const g = document.querySelector(".guide .gs"); if (!g || window.__sweep) return; g.classList.remove("grow2"); void g.offsetWidth; g.classList.add("grow2"); }
@@ -1186,7 +1197,9 @@ const Lern = (() => {
     bigpic(); diet(); addEventListener("DOMContentLoaded", () => setTimeout(diet, 0));
     badge(); sndBtn(); intro(); stand(); glossify(); glueGl(); glue(); reveal(); guide(); setTimeout(titles, 1500);
     if (here && CARD[here]){ const h = document.querySelector("h1"); if (h && !h.previousElementSibling){ const i = document.createElement("span"); i.className = "wico"; i.setAttribute("aria-hidden", "true"); i.innerHTML = art(CARD[here]); h.before(i);
-      const pk = proOf(here), k = pk >= 0 ? pk : chapterOf(here), c = CHAPTERS[k], p = document.createElement("p"); p.className = "chap"; p.innerHTML = pk >= 0 ? `🔬 Profi-Pfad · Welt ${k + 1} · ${c[0]} ${c[1]} · Vertiefung ${PRO[k].indexOf(here) + 1} von ${PRO[k].length}` : `${t("Welt", "World")} ${k + 1} · ${c[0]} ${c[1]} · Level ${k + 1}-${c[3].indexOf(here) + 1} ${t("von", "of")} ${c[3].length}${MIN[here] ? " · " + t(`ca. ${MIN[here]} Min.`, `approx. ${MIN[here]} min`) : ""}`; i.after(p); } }
+      const pk = proOf(here), k = pk >= 0 ? pk : chapterOf(here), c = CHAPTERS[k], p = document.createElement("p"); p.className = "chap"; const mn = MIN[here] ? ` · ⏱ ${t(`ca. ${MIN[here]} Min.`, `approx. ${MIN[here]} min`)}` : "";
+      p.innerHTML = pk >= 0 ? `<span class="cw">🔬 ${t("Profi-Pfad", "Pro path")} · ${t("Welt", "World")} ${k + 1}</span><span class="cm">${t("Vertiefung", "Deep dive")} ${PRO[k].indexOf(here) + 1}/${PRO[k].length}</span>`
+        : `<span class="cw">${c[0]} ${t("Welt", "World")} ${k + 1} · ${c[1]}</span><span class="cm">Level ${c[3].indexOf(here) + 1}/${c[3].length}${mn}</span>`; i.after(p); } }
   }
 
   // SHA-256, synchron (für Blockchain und Mining: schnell genug für viele Versuche pro Bild)
