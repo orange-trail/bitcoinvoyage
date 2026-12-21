@@ -1,13 +1,13 @@
 # Bitcoin Voyage
 
-Kostenlose Lernwelt, die Geld und Bitcoin spielerisch erklärt. Statische Website ohne Server, Konto oder Cookies; nur eine datensparsame Besucherzählung (GoatCounter, siehe Datenschutz).
+Kostenlose Lernwelt, die Geld und Bitcoin spielerisch erklärt. Statische Website ohne Server, Konto oder Cookies; nur eine datensparsame Besucherzählung nach Einwilligung (eigener Zähler auf stats.bitcoinvoyage.de, siehe Datenschutz).
 
 ## Aufbau
 
 | Datei / Ordner | Inhalt |
 | --- | --- |
 | `index.html` | Startseite: Lernpfad-Karte, Tagesfrage, Wiederholen, Intro-Film, DEV-Menü (nur per Geheimlink, siehe `DEV_PUBLIC`) |
-| `lern.js` | Gemeinsame Logik aller Seiten: Lernpfad, Quiz, Bosse, Planki, Lexikon, Fortschritt (Inhaltsverzeichnis am Dateianfang) |
+| `lern.js` | Gemeinsame Logik aller Seiten: Lernpfad, Quiz, Bosse, Sepi, Lexikon, Fortschritt (Inhaltsverzeichnis am Dateianfang) |
 | `lern.css` | Gemeinsamer Stil, in Abschnitte gegliedert |
 | `<thema>/index.html` | Eine Lernwelt pro Ordner, jeweils mit eigenem `const QUIZ = [...]` |
 | `sw.js` | Service Worker für Offline-Betrieb (wird automatisch erzeugt) |
