@@ -1494,7 +1494,7 @@ ${HOOK}<p class="splegal muted">${LEGAL}${v === "home" ? ` <button type="button"
 // 12) Besucherzählung (eigener Zähler auf stats.bitcoinvoyage.de, netcup): NUR nach Einwilligung ("Ja"), kein fremdes Skript, keine Cookies, nur Tagessummen, keine IP.
 //     Pfade bekommen die Welt vorangestellt (/w3-technik/mining/), Profi-Seiten zusätzlich /profi/. Im Dashboard filtert "w3" die ganze Welt.
 //     Ereignisse: erstes geschafftes Quiz je Level (quiz/w3-technik/mining) und erster Boss-Sieg je Welt (boss/w3-technik, boss/finale).
-//     Gezählt wird nur nach "Ja" (Einwilligung, § 25 TDDDG). Vorher, bei "Nein", lokal und auf dem DEV-Gerät wird nichts gesendet. Gesendet: Pfad, Titel, Herkunfts-Domain, Einstieg von außen (Besuch), Geräteart (m/t/d aus Bildschirmbreite), Sprache.
+//     Gezählt wird nur nach "Ja" (Einwilligung, § 25 TDDDG). Vorher, bei "Nein", lokal und auf dem DEV-Gerät wird nichts gesendet. Gesendet: Pfad, Titel, Herkunfts-Domain, Einstieg von außen (Besuch) mit ?von=-Kennung, Klicks auf Herstellerlinks, Geräteart (m/t/d aus Bildschirmbreite), Sprache.
 const bvCount = (function(){
   const W = ["w1-geld", "w2-warum", "w3-technik", "w4-sicher", "w5-bezahlen", "w6-handeln"];
   let on = false; try { on = /(^|\.)bitcoinvoyage\.de$/.test(location.hostname) && localStorage.getItem("bv-dev") !== "1"; } catch(e){}
@@ -1503,15 +1503,19 @@ const bvCount = (function(){
   const isPro = id => typeof Lern !== "undefined" && Lern.PRO.some(c => c.includes(id));
   const send = (p, t, ev, vis) => { if (!on) return; try { if (localStorage.getItem("bv-zaehlen") !== "ja") return; } catch(e){ return; }
     try {
-    const q = {p, t}; if (ev) q.e = "true"; else { let r = "", ext = true; try { const u = new URL(document.referrer); ext = u.hostname !== location.hostname; if (ext) r = u.hostname; } catch(e){} q.r = r; if (ext || vis) q.v = 1; // Einstieg von außen (oder gerade zugestimmt) = Besuch
+    const q = {p, t}; if (ev) q.e = "true"; else { let r = "", ext = true; try { const u = new URL(document.referrer); ext = u.hostname !== location.hostname; if (ext) r = u.hostname; } catch(e){} q.r = r; if (ext || vis) { q.v = 1; // Einstieg von außen (oder gerade zugestimmt) = Besuch
+        const c = (new URLSearchParams(location.search).get("von") || "").toLowerCase(); if (/^[a-z0-9-]{1,30}$/.test(c)) q.c = c; } // Kampagne: ?von=insta
       const w = Math.min(screen.width || innerWidth, screen.height || innerHeight); q.d = matchMedia("(pointer:fine)").matches ? "d" : w < 600 ? "m" : "t";
       q.l = typeof Lern !== "undefined" && Lern.EN ? "en" : "de"; }
-    q.rnd = Math.random().toString(36).slice(2); new Image().src = "https://stats.bitcoinvoyage.de/count.php?" + new URLSearchParams(q); } catch(e){} };
+    q.rnd = Math.random().toString(36).slice(2); const url = "https://stats.bitcoinvoyage.de/count.php?" + new URLSearchParams(q);
+    if (!(ev && navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; } catch(e){} };
   const id = location.pathname.split("/").filter(Boolean)[0] || "", w = world(id);
   // Neu laden und Vor/Zurück zählen nicht (weder Aufruf noch Besuch). Nach "Ja" wird die aktuelle Seite als Besuch nachgezählt.
   let nav = "", sent = false; try { nav = (performance.getEntriesByType("navigation")[0] || {}).type || ""; } catch(e){}
   const page = vis => { let ok = false; try { ok = localStorage.getItem("bv-zaehlen") === "ja"; } catch(e){} if (sent || !ok) return; sent = true; send(w >= 0 ? "/" + W[w] + (isPro(id) ? "/profi" : "") + location.pathname : location.pathname, document.title, false, vis); };
   if (nav !== "reload" && nav !== "back_forward") page();
+  // Klicks auf Hersteller-/Partnerlinks (data-hw), per sendBeacon, damit sie auch beim Seitenwechsel ankommen
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[data-hw]"); if (a) send("klick/" + a.dataset.hw, (a.textContent || "").trim().slice(0, 60), true); }, true);
   // Verschiedene Nutzer: nur mit Einwilligung (§ 25 Abs. 1 TDDDG). Einmalige Frage; bei "Ja" je Browser höchstens einmal
   // pro Tag/Woche/Monat ein Signal mit festem Namen (nutzer/aktiv-tag …). Das Dashboard zeigt so aktive Nutzer als Verlauf.
   // Dazu einmalig nutzer/neu und pro Tag nutzer/wiederkehrend (wer schon an einem früheren Tag da war). Keine ID.
