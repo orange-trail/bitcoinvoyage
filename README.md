@@ -2,6 +2,8 @@
 
 Kostenlose Lernwelt, die Geld und Bitcoin spielerisch erklärt. Statische Website ohne Server, Konto oder Cookies; nur eine datensparsame Besucherzählung nach Einwilligung (eigener Zähler auf stats.bitcoinvoyage.de, siehe Datenschutz).
 
+**Ausführliche Erklärung für Entwickler und KI-Assistenten: [AGENTS.md](AGENTS.md).**
+
 ## Aufbau
 
 | Datei / Ordner | Inhalt |
