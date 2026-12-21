@@ -367,67 +367,67 @@ const Lern = (() => {
 
   // ---------- Sepi als Begleiter: das Seepferdchen bleibt immer gleich. Dein Rang (Sandkorn → Perle der Tiefsee) ist davon getrennt ----------
   const TIPS = {
-    "": "Folge dem Pfad Level für Level. Wie eine Perle wächst dein Wissen Schicht für Schicht, vom Sandkorn bis zur Perle der Tiefsee. Ich begleite dich!",
-    whitepaper: "Neun Seiten, die die Welt verändert haben. Lies mit mir!",
-    start: "Willkommen! In 6 Szenen zeige ich dir das große Bild.",
-    konsens: "Tausende Fremde, ein Kassenbuch. Wie geht das ohne Chef?",
-    zyklen: "Anschnallen! Bitcoin fährt Achterbahn, seit es ihn gibt.",
-    besitzer: "21 Millionen Bitcoin, aber wer hat sie eigentlich?",
-    kaufen: "Bitcoin kaufen ist leicht. Richtig kaufen lernst du hier!",
-    verkaufen: "Der Rückweg hat eigene Fallen. Ich zeig sie dir!",
-    verbot: "Was kann ein Staat wirklich abschalten? Finden wir es raus!",
-    mythen: "Kriminalität, Strom, Schneeball? Prüfen wir die Gerüchte!",
-    kritik: "Jetzt die Gegenseite: Was spricht wirklich gegen Bitcoin?",
-    privatsphaere: "Psst! Jede Zahlung ist öffentlich. Werde zum Spuren-Detektiv.",
-    script: "Jede Zahlung hat ein kleines Programm. Lass uns den Stapel füttern!",
-    entropie: "Zufall ist dein bester Bodyguard. Wirf mal ein paar Würfel!",
-    ableitung: "Hier siehst du, was deine Wallet heimlich rechnet: von 12 Wörtern bis zur Adresse.",
+    "": "Ein Level nach dem anderen. Dein Wissen wächst Schicht für Schicht, vom Sandkorn zur Perle der Tiefsee. Tipp mich an, wenn du einen Hinweis willst.",
+    whitepaper: "Neun Seiten, die eine Billionen-Idee gestartet haben. Wir lesen sie zusammen.",
+    start: "In 6 Szenen das große Bild. Danach ergibt der Rest Sinn.",
+    konsens: "Tausende Fremde, ein Kassenbuch, kein Chef. Wie geht das?",
+    zyklen: "Bitcoin fährt Achterbahn, seit es ihn gibt. Hier siehst du das Muster.",
+    besitzer: "21 Millionen Bitcoin. Wer hat sie eigentlich?",
+    kaufen: "Bitcoin kaufen ist leicht. Richtig kaufen ist der Teil, der zählt.",
+    verkaufen: "Der Rückweg hat eigene Fallen. Besser, du kennst sie vorher.",
+    verbot: "Was kann ein Staat wirklich abschalten? Wir prüfen es nüchtern.",
+    mythen: "Kriminalität, Strom, Schneeball: Wir prüfen die Gerüchte an Zahlen.",
+    kritik: "Jetzt die Gegenseite. Wer Bitcoin versteht, kennt auch die echten Schwächen.",
+    privatsphaere: "Jede Zahlung ist öffentlich. Lerne, welche Spuren du hinterlässt.",
+    script: "Jede Zahlung trägt ein kleines Programm. Hier siehst du, wie es rechnet.",
+    entropie: "Echter Zufall ist dein bester Schutz. Würfel entscheiden mit.",
+    ableitung: "So rechnet deine Wallet: von 12 Wörtern bis zur Adresse.",
     extraschutz: "Mehr Wörter, ein 25. Wort oder drei Schlüssel: Was bringt welcher Extra-Schutz?",
-    sha256: "Wir schrauben die Hash-Maschine auf. Keine Angst, Runde für Runde!",
-    kurven: "Punkte addieren auf einer Kurve? Klingt verrückt, schützt aber alle Bitcoin.",
-    signaturen: "Zwei Unterschriften treten gegeneinander an. Wer gewinnt?",
-    adressen: "1…, 3…, bc1q…, bc1p…: Willkommen im Adress-Zoo!",
-    merkle: "Wie passen tausende Zahlungen in einen Hash? Mit einem Baum!",
-    blockbau: "Jetzt bist du Miner! Welche Zahlungen packst du ein?",
-    hyperinflation: "Ein Brot für 201 Milliarden Mark? Das ist wirklich passiert!",
-    goldstandard: "Gold war mal Geld. Bis die Regeln geändert wurden …",
-    vorlaeufer: "Bitcoin hatte Vorfahren. Bau es aus ihren Teilen zusammen!",
-    krimis: "Sechs Akten, sechs echte Fälle. Kannst du sie lösen?",
-    satoshi: "Wer ist Satoshi wirklich? Ermittle selbst!",
-    offline: "Internet weg? Bitcoin findet einen Weg, sogar per Brieftaube!",
-    psycho: "Drei Experimente, und du bist die Versuchsperson!",
-    lnnetz: "Finde den Weg durchs Blitz-Netz, ohne dass ein Kanal leerläuft!",
-    quanten: "Quantencomputer: Panik oder Popcorn? Schauen wir nüchtern hin.",
-    geld: "Hi, ich bin Sepi! Bevor es um Bitcoin geht: Was ist eigentlich Geld?",
+    sha256: "Wir öffnen die Hash-Maschine, Runde für Runde.",
+    kurven: "Punkte auf einer Kurve addieren. Klingt abstrakt, schützt aber jeden Bitcoin.",
+    signaturen: "Zwei Signaturverfahren im direkten Vergleich.",
+    adressen: "1…, 3…, bc1q…, bc1p…: Was hinter den Adressformaten steckt.",
+    merkle: "Tausende Zahlungen in einem einzigen Hash. Der Trick ist ein Baum.",
+    blockbau: "Du bist der Miner. Welche Zahlungen packst du in den Block?",
+    hyperinflation: "Ein Brot für 201 Milliarden Mark. Das ist 1923 wirklich passiert.",
+    goldstandard: "Gold war lange Geld. Bis jemand die Regeln geändert hat.",
+    vorlaeufer: "Bitcoin hatte Vorgänger. Setz es aus ihren Teilen zusammen.",
+    krimis: "Sechs echte Fälle. Mal sehen, ob du sie löst.",
+    satoshi: "Wer ist Satoshi? Sieh dir die Spuren selbst an.",
+    offline: "Kein Internet? Bitcoin kommt trotzdem durch, notfalls per Funk.",
+    psycho: "Drei Experimente. Die Versuchsperson bist du.",
+    lnnetz: "Finde einen Weg durchs Netz, ohne dass ein Kanal leerläuft.",
+    quanten: "Quantencomputer: echte Gefahr oder Schlagzeile? Wir schauen nüchtern hin.",
+    geld: "Ich bin Sepi und begleite dich. Bevor es um Bitcoin geht: Was ist eigentlich Geld?",
     geldgeschichte: "5.000 Jahre Geld in 9 Stationen. Achte darauf, was immer wieder schiefging.",
-    geldschoepfung: "Spiel Bank und vergib einen Kredit. Du wirst staunen, woher das Geld kommt.",
-    cantillon: "Wer bekommt neues Geld zuerst? Schau genau hin.",
-    knappheit: "Knapper als Gold? Schieb mal das Jahr nach vorne.",
-    doppelt: "Versuch mal, eine Münze zweimal auszugeben.",
-    wert: "Warum zahlen Menschen für Bitcoin? Kipp mal die Waage.",
+    geldschoepfung: "Spiel Bank und vergib einen Kredit. Dann siehst du, woher Geld kommt.",
+    cantillon: "Wer bekommt neues Geld zuerst? Das macht einen Unterschied.",
+    knappheit: "Knapper als Gold? Schieb das Jahr nach vorne und sieh selbst.",
+    doppelt: "Versuch, dieselbe Münze zweimal auszugeben.",
+    wert: "Warum zahlen Menschen für Bitcoin? Wir wiegen die Gründe ab.",
     risiken: "Was kann wirklich schiefgehen? Alle Risiken auf einen Blick.",
-    reise: "Begleite deine Zahlung durch alle 7 Stationen. Das ist das große Ganze!",
-    eigenschaften: "Rate, welches Geld gewinnt. Tipp: Gold ist ein harter Gegner.",
-    inflation: "Schau, wie dein Einkaufswagen schrumpft. Genau das ist Inflation.",
+    reise: "Eine Zahlung, 7 Stationen. Das ist das große Ganze.",
+    eigenschaften: "Welches Geld ist das beste? Gold ist ein harter Gegner.",
+    inflation: "Sieh zu, wie dein Einkaufswagen schrumpft. Das ist Inflation.",
     halving: "Alle 4 Jahre halbiert sich die Belohnung. Das macht Bitcoin knapp.",
-    geschichte: "Drück auf ▶ Abspielen, dann zeige ich dir die Geschichte von Bitcoin.",
-    wallets: "Nicht deine Schlüssel, nicht deine Bitcoin. Merk dir das!",
-    einrichten: "Echt ist nur, was dein Gerät selbst anzeigt. Nie vorgedruckte Wörter benutzen!",
+    geschichte: "Drück auf ▶ Abspielen für die Geschichte von Bitcoin.",
+    wallets: "Nicht deine Schlüssel, nicht deine Bitcoin. Der wichtigste Satz hier.",
+    einrichten: "Echt ist nur, was dein Gerät selbst anzeigt. Vorgedruckte Wörter niemals benutzen.",
     notfall: "Plan statt Panik: So kommt deine Familie im Ernstfall an deine Bitcoin.",
-    seed: "Deine Seed-Wörter sind alles. Nie abfotografieren, nie online speichern!",
-    senden: "Erst Anfang und Ende der Adresse prüfen, dann senden. Immer!",
-    betrug: "Satoshi schreibt dir nie. Wer sich als Satoshi ausgibt, ist ein Betrüger.",
-    krypto: "Es gibt Tausende Coins. Prüf jeden mit den sechs Fragen.",
-    sparplan: "Regelmäßig kaufen schlägt Timing. Probier verschiedene Startjahre.",
-    fomo: "Kannst du ruhig bleiben, wenn alle schreien? Ich bin gespannt.",
-    hebel: "Hebel ist wie eine Lupe. Auch für deine Verluste!",
-    utxo: "Bitcoin ist wie Bargeld: Du bekommst Wechselgeld zurück.",
+    seed: "Deine Seed-Wörter sind alles. Nie fotografieren, nie online speichern.",
+    senden: "Erst Anfang und Ende der Adresse prüfen, dann senden. Jedes Mal.",
+    betrug: "Satoshi schreibt dir nicht. Wer das behauptet, will dein Geld.",
+    krypto: "Es gibt Tausende Coins. Die sechs Fragen trennen Substanz von Werbung.",
+    sparplan: "Regelmäßig kaufen statt Zeitpunkt raten. Probier verschiedene Startjahre.",
+    fomo: "Ruhig bleiben, wenn alle schreien. Schwerer, als es klingt.",
+    hebel: "Hebel ist eine Lupe. Auch für deine Verluste.",
+    utxo: "Bitcoin funktioniert wie Bargeld: Es gibt Wechselgeld zurück.",
     bahnhof: "Wer mehr Gebühr zahlt, fährt im nächsten Zug mit.",
-    lightning: "Mit Lightning zahlst du meist in Sekunden und sehr günstig.",
-    hashing: "Ändere nur ein einziges Zeichen und staune.",
+    lightning: "Mit Lightning zahlst du meist in Sekunden und für Bruchteile eines Cents.",
+    hashing: "Ändere ein einziges Zeichen und sieh, was passiert.",
     schluessel: "Mit dem privaten Schlüssel unterschreibst du. Den kennt nur dein Gerät.",
-    blockchain: "Versuch mal, einen alten Block zu fälschen. Viel Glück!",
-    mining: "Probier selbst zu minen. Ganz schön viel Arbeit, oder?",
+    blockchain: "Versuch, einen alten Block zu fälschen. Dann siehst du, warum es nicht klappt.",
+    mining: "Probier selbst zu minen. Dann weißt du, was Arbeit heißt.",
     nodes: "Nodes gehorchen niemandem, nur den Regeln.",
   };
   if (X.tips) Object.assign(TIPS, X.tips);
@@ -454,7 +454,7 @@ const Lern = (() => {
     const later = () => { if (!gRaf) gRaf = requestAnimationFrame(dodge); };
     ["scroll", "resize"].forEach(ev => addEventListener(ev, later, {passive: true})); setInterval(later, 900);
     const home = !location.pathname.split("/").filter(Boolean).length;   // Startseite; andere Seiten ohne Level (Ausrüstung, FAQ …) bekommen keinen Pfad-Tipp von selbst
-    const tip = () => home && !count(load()) && document.getElementById("resume") ? "Willkommen! Ich bin Sepi, noch ganz klein. Tipp oben auf den gelben Knopf, dann geht's mit Level 1 los."
+    const tip = () => home && !count(load()) && document.getElementById("resume") ? "Ich bin Sepi und begleite dich. Tipp oben auf den gelben Knopf, dann startet Level 1."
       : here || home ? TIPS[here] || TIPS[""] : t("Zurück zu deinem Lernpfad geht's oben über ← Voyage.", "Back to your learning path via ← Voyage at the top.");
     g.querySelector(".gs").onclick = () => { say(tip()); mood("wink", 3000); };
     g.querySelector(".gx").onclick = () => { clearTimeout(gTimer); g.classList.remove("talk"); };   // × schließt nur die Blase, Sepi bleibt
@@ -668,7 +668,7 @@ const Lern = (() => {
       </div><div id="bq"></div></div>`;
     document.body.appendChild(bg);
     const B = bg.querySelector(".boss"), A = bg.querySelector(".arena"), im = bg.querySelector(".bimg"), bub = bg.querySelector(".bubble"), box = bg.querySelector("#bq"), fx = bg.querySelector(".fx");
-    const close = () => { gone = true; clearInterval(timer); const w = A.classList.contains("won"); bg.remove(); document.removeEventListener("keydown", esc); if (w) setTimeout(() => { mood("cool", 5000); say("Boss besiegt! Sepi ist begeistert! 🎉", 4000); }, 300); else setTimeout(() => mood("det", 4000), 300); };
+    const close = () => { gone = true; clearInterval(timer); const w = A.classList.contains("won"); bg.remove(); document.removeEventListener("keydown", esc); if (w) setTimeout(() => { mood("cool", 5000); say("Boss besiegt. Starke Leistung. 🎉", 4000); }, 300); else setTimeout(() => mood("det", 4000), 300); };
     const esc = e => { if (e.key === "Escape") close(); }; document.addEventListener("keydown", esc);
     bg.querySelector(".bx").onclick = close;
     const re = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
@@ -1075,8 +1075,8 @@ const Lern = (() => {
       <b class="sc">${t(`${right} von ${total} richtig`, `${right} of ${total} correct`)}</b><p>${msg}</p>${(() => { const q = document.getElementById("quiz"), sec = q && q.closest("section"), can = fail || !sec ? [] : [...sec.querySelectorAll(".learn > div > b:first-of-type")].slice(0, 3).map(b => b.textContent.trim());
         return can.length > 1 ? `<div class="can"><small>${t("Das weißt du jetzt", "Now you know")}</small><ul>${can.map((x, i) => `<li style="animation-delay:${.9 + i*.15}s">${x}</li>`).join("")}</ul></div>` : ""; })()}${(() => { const nx2 = LEVELS.find(l => l[0] > L.n);
         const RN = {}, rn = n => EN ? RN[n] || n : n;
-        const tx = rankUp ? (rankUp.art === "r_deep" ? t("<b>Höchster Rang: Perle der Tiefsee!</b> Sepi ist mächtig stolz auf dich.", "<b>Highest rank: pearl of the deep!</b> Sepi is super proud of you.") : t(`<b>Neuer Rang!</b> Du bist jetzt: ${rankUp.name}.`, `<b>New rank!</b> You are now: ${rn(rankUp.name)}.`))
-          : fail ? t("Sepi glaubt an dich. Gleich nochmal!", "Sepi believes in you. Try again!") : nx2 ? t(`Noch ${nx2[0] - L.n} Level bis zum nächsten Rang: ${nx2[2]}.`, `${nx2[0] - L.n} more level${nx2[0] - L.n > 1 ? "s" : ""} to the next rank: ${rn(nx2[2])}.`) : t("Du hast den höchsten Rang: Perle der Tiefsee. Stark!", "You have the highest rank: pearl of the deep. Strong!");
+        const tx = rankUp ? (rankUp.art === "r_deep" ? t("<b>Höchster Rang: Perle der Tiefsee.</b> Mehr gibt es nicht. Respekt.", "<b>Highest rank: pearl of the deep.</b> It doesn't get higher. Respect.") : t(`<b>Neuer Rang!</b> Du bist jetzt: ${rankUp.name}.`, `<b>New rank!</b> You are now: ${rn(rankUp.name)}.`))
+          : fail ? t("Knapp. Lies die Erklärungen und versuch es nochmal.", "Close. Read the explanations and try again.") : nx2 ? t(`Noch ${nx2[0] - L.n} Level bis zum nächsten Rang: ${nx2[2]}.`, `${nx2[0] - L.n} more level${nx2[0] - L.n > 1 ? "s" : ""} to the next rank: ${rn(nx2[2])}.`) : t("Du hast den höchsten Rang: Perle der Tiefsee. Stark!", "You have the highest rank: pearl of the deep. Strong!");
         return `<div class="pk${rankUp ? " up" : ""}"><span class="pka">${art(L.art)}</span><p>${tx}<small>${t(`${L.n} von ${PATH.length} Level geschafft`, `${L.n} of ${PATH.length} levels done`)}</small></p></div>`; })()}
       <div class="acts">${st < 3 ? `<button class="btn${fail ? "" : " ghost"}" type="button" data-again>🔄 ${t("Quiz nochmal", "Quiz again")}</button>` : ""}${nx && !fail ? `<a class="btn" href="${nx.getAttribute("href")}">${t("Weiter", "Next")}: ${nb ? nb.textContent : t("nächstes Level", "next level")} →</a>` : ""}<button class="btn ghost" type="button" data-stay>${t("Hier bleiben", "Stay here")}</button></div></div>`;
     document.body.appendChild(o);
