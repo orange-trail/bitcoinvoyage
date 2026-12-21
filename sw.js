@@ -1,8 +1,8 @@
 // Bitcoin Voyage: Offline-Betrieb und Installierbarkeit.
 // Seiten: zuerst das Netz (frisch), bei langsamem oder fehlendem Netz die zuletzt gespeicherte Version.
-const CACHE = "satsland-v499";
+const CACHE = "satsland-v500";
 const PAGES = ["./ableitung/", "./adressen/", "./ausruestung/", "./bahnhof/", "./besitzer/", "./betrug/", "./blockbau/", "./blockchain/", "./cantillon/", "./datenschutz/", "./doppelt/", "./eigenschaften/", "./einrichten/", "./entropie/", "./extraschutz/", "./faq/", "./fomo/", "./geld/", "./geldgeschichte/", "./geldschoepfung/", "./geschichte/", "./goldstandard/", "./halving/", "./hashing/", "./hebel/", "./hyperinflation/", "./impressum/", "./inflation/", "./kaufen/", "./verkaufen/", "./verbot/", "./knappheit/", "./konsens/", "./krimis/", "./kritik/", "./krypto/", "./kurven/", "./kurzweg/", "./lexikon/", "./lightning/", "./lnnetz/", "./merkle/", "./mining/", "./mythen/", "./nodes/", "./notfall/", "./offline/", "./privatsphaere/", "./psycho/", "./quanten/", "./reise/", "./risiken/", "./satoshi/", "./schluessel/", "./script/", "./seed/", "./senden/", "./sha256/", "./signaturen/", "./sparplan/", "./start/", "./tresor/", "./ueber/", "./utxo/", "./vorlaeufer/", "./wallets/", "./wert/", "./whitepaper/", "./zyklen/"];   // alle Level-Seiten: nach dem ersten Besuch im Hintergrund gespeichert
-const CORE = ["./", "./index.html", "./404.html", "./lern.js?v=242", "./lern.css?v=143", "./i18n-en.js?v=23", "./suche.js?v=3", "./bitlib.js?v=24", "./icon-192.png", "./icon-512.png", "./icon.svg", "./manifest.webmanifest"];
+const CORE = ["./", "./index.html", "./404.html", "./lern.js?v=243", "./lern.css?v=143", "./i18n-en.js?v=23", "./suche.js?v=3", "./bitlib.js?v=24", "./icon-192.png", "./icon-512.png", "./icon.svg", "./manifest.webmanifest"];
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))));

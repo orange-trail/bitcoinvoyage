@@ -1478,7 +1478,7 @@ ${HOOK}<p class="splegal muted">${LEGAL}${v === "home" ? ` <button type="button"
 
 // ---------- 11. Prüfdatum + „Fehler melden“ unter jeder Quellenbox ----------
 (() => {
-  const GEPRUEFT = "2026-12-01", MAIL = "bitcoinvoyagede@proton.me", EN = !!(typeof Lern !== "undefined" && Lern.EN);
+  const GEPRUEFT = "2026-12-01", MAIL = "kontakt@bitcoinvoyage.de", EN = !!(typeof Lern !== "undefined" && Lern.EN);
   const run = () => document.querySelectorAll("details.foot:not(.priv)").forEach(d => {
     if (d.querySelector(".chk")) return;
     const [y, m, t] = GEPRUEFT.split("-"), seite = location.pathname.replace(/\/index\.html$/, "/").split("/").filter(Boolean).pop() || "start";
