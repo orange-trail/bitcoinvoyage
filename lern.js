@@ -969,7 +969,7 @@ const Lern = (() => {
     const t0 = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0);
     if (slide) o.frequency.exponentialRampToValueAtTime(slide, t0 + d);
     if (vib){ const l = AC.createOscillator(), lg = AC.createGain(); l.frequency.value = 5.5; lg.gain.value = vib; l.connect(lg).connect(o.frequency); l.start(t0); l.stop(t0 + d + .05); }
-    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + Math.min(.08, d / 4)); g.gain.exponentialRampToValueAtTime(.001, t0 + d);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + Math.min(d < .5 ? .008 : .08, d / 4)); g.gain.exponentialRampToValueAtTime(.001, t0 + d);
     o.connect(g).connect(out()); o.start(t0); o.stop(t0 + d + .05); }
   // Rauschen durch einen Filter: Meer, Wusch, Platscher, Donner
   function noise(d, v = .1, delay = 0, f0 = 800, f1 = 0, type = "lowpass", q = .7, att = .05){
@@ -1015,12 +1015,16 @@ const Lern = (() => {
     fire: () => { noise(2.2, .13, 0, 700, 260, "lowpass", .7, .3); for (let i = 0; i < 14; i++) noise(.035, .16, Math.random()*2, 2600, 0, "highpass", .7, .002); },
     lure: () => [784, 988, 1175, 988, 1319].forEach((f, i) => tone(f, .32, "sine", .07, i*.16)),
     sour: () => { tone(622, .3, "sine", .06, 0, 560); tone(659, .3, "sine", .05, 0, 520); }};
-  function film(i){ if (window.__sweep || !sndOn() || (i === 0 && (!AC || AC.state !== "running"))) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); (FILM[i] || (() => {}))(); } catch(e){} }
+  // Audio sofort bereit: Kontext mit kurzer Latenz, beim ersten Antippen schon entsperrt; Klänge erst nach dem Aufwachen planen
+  const ctx = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)({latencyHint: "interactive"}));
+  const play = fn => { const a = ctx(); if (a.state === "running") fn(); else a.resume().then(fn, () => {}); };
+  addEventListener("pointerdown", () => { if (window.__sweep || !sndOn()) return; try { const a = ctx(); if (a.state !== "running"){ a.resume(); const s = a.createBufferSource(); s.buffer = a.createBuffer(1, 1, 22050); s.connect(a.destination); s.start(0); } } catch(e){} }, {capture: true, passive: true});
+  function film(i){ if (window.__sweep || !sndOn() || (i === 0 && (!AC || AC.state !== "running"))) return; try { play(FILM[i] || (() => {})); } catch(e){} }
   const setSnd = on => { try { localStorage.setItem(SND, on ? "1" : "0"); } catch(e){} document.querySelectorAll(".snd").forEach(b => b.dispatchEvent(new Event("sndsync"))); };
   function sfx(k){ if (window.__sweep) return;
     if (!sndOn()) return;
     try { if (navigator.vibrate && VIB[k]) navigator.vibrate(VIB[k]); } catch(e){}
-    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); (SFX[k] || (() => {}))(); } catch(e){}
+    try { play(SFX[k] || (() => {})); } catch(e){}
   }
   // Hinweis unter jeder Quellenangabe (Prüfdatum + „Fehler melden“ siehe Abschnitt 11)
   function stand(){ document.querySelectorAll("details.foot:not(.priv) > p:not(.chk)").forEach(p => p.insertAdjacentHTML("beforeend", `<br><span class="muted" style="font-size:13px">${t("Vereinfachungen für Einsteiger sind bewusst gewählt, Details in den Quellen.", "Simplifications for beginners are deliberate; details are in the sources.")}</span>`)); }
