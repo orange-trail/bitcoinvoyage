@@ -1018,12 +1018,16 @@ const Lern = (() => {
   // Audio sofort bereit: Kontext mit kurzer Latenz, beim ersten Antippen schon entsperrt; Klänge erst nach dem Aufwachen planen
   const ctx = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)({latencyHint: "interactive"}));
   const play = fn => { const a = ctx(); if (a.state === "running") fn(); else a.resume().then(fn, () => {}); };
-  addEventListener("pointerdown", () => { if (window.__sweep || !sndOn()) return; try { const a = ctx(); if (a.state !== "running"){ a.resume(); const s = a.createBufferSource(); s.buffer = a.createBuffer(1, 1, 22050); s.connect(a.destination); s.start(0); } } catch(e){} }, {capture: true, passive: true});
+  // Knöpfe klicken schon beim Berühren (nicht erst beim Loslassen); der Richtig/Falsch-Ton folgt wie gewohnt beim Antippen
+  let tick = -1e9;
+  addEventListener("pointerdown", e => { if (window.__sweep || !sndOn() || (e.button && e.button !== 0)) return; try { const a = ctx(); if (a.state !== "running"){ a.resume(); const s = a.createBufferSource(); s.buffer = a.createBuffer(1, 1, 22050); s.connect(a.destination); s.start(0); }
+    const k = e.target.closest && e.target.closest('button:not(:disabled), [role="button"], summary'); if (k && !k.closest('[aria-disabled="true"]')){ tick = performance.now(); play(SFX.click); } } catch(x){} }, {capture: true, passive: true});
   function film(i){ if (window.__sweep || !sndOn() || (i === 0 && (!AC || AC.state !== "running"))) return; try { play(FILM[i] || (() => {})); } catch(e){} }
   const setSnd = on => { try { localStorage.setItem(SND, on ? "1" : "0"); } catch(e){} document.querySelectorAll(".snd").forEach(b => b.dispatchEvent(new Event("sndsync"))); };
   function sfx(k){ if (window.__sweep) return;
     if (!sndOn()) return;
     try { if (navigator.vibrate && VIB[k]) navigator.vibrate(VIB[k]); } catch(e){}
+    if (k === "click" && window.event && window.event.type === "click" && performance.now() - tick < 600) return;   // schon beim Berühren geklickt
     try { play(SFX[k] || (() => {})); } catch(e){}
   }
   // Hinweis unter jeder Quellenangabe (Prüfdatum + „Fehler melden“ siehe Abschnitt 11)
