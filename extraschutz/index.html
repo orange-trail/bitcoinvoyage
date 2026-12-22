@@ -151,7 +151,7 @@ function words(n){
   const w = Bit.mnemonic(Bit.rand(n === 12 ? 16 : 32));
   $("wg").innerHTML = w.map((x, i) => `<span style="animation-delay:${i * 25}ms"><i>${i + 1}</i>${x}</span>`).join("");
   const [num, dig, bit] = N[n], full = dots(num), id = ++typing;
-  $("bigE").innerHTML = t(`Eine <b>${dig}-stellige</b> Zahl (2<sup>${bit}</sup>). Zum Vergleich: Die Erde hat etwa eine <b>19-stellige</b> Zahl an Sandkörnern.`, `A <b>${dig}-digit</b> number (2<sup>${bit}</sup>). For comparison: Earth has roughly a <b>19-digit</b> number of grains of sand.`);
+  $("bigE").innerHTML = t(`Eine <b>${dig}-stellige</b> Zahl (2<sup>${bit}</sup>). Zum Vergleich: Alle Strände der Erde haben zusammen etwa eine <b>19-stellige</b> Zahl an Sandkörnern.`, `A <b>${dig}-digit</b> number (2<sup>${bit}</sup>). For comparison: all the beaches on Earth together have roughly a <b>19-digit</b> number of grains of sand.`);
   let i = 0; const step = Math.max(1, Math.ceil(full.length / 40));
   const tick = () => { if (id !== typing) return; i = Math.min(full.length, i + step); $("bigN").textContent = full.slice(0, i); if (i < full.length) setTimeout(tick, 22); };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("bigN").textContent = full; else tick();
