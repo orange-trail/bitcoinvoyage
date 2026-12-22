@@ -26,6 +26,12 @@
   <div class="acts"><a class="btn" href="/">🗺️ Zum Lernpfad</a><a class="btn ghost" href="/lexikon/">📖 Lexikon</a></div>
 </div>
 <script>
+// Tote Links zählen (nur mit Einwilligung zur anonymen Besucherzählung, nur auf der echten Website, nicht im DEV-Modus)
+(function(){ try { if (location.hostname !== "bitcoinvoyage.de" || localStorage.getItem("bv-zaehlen") !== "ja" || localStorage.getItem("bv-dev") === "1") return;
+  var p = "404/" + (location.pathname.replace(/^\/+|\/+$/g, "").replace(/[^\w\-\/]/g, "-").slice(0, 80) || "start"), u = "https://stats.bitcoinvoyage.de/count.php?p=" + encodeURIComponent(p) + "&e=1";
+  navigator.sendBeacon ? navigator.sendBeacon(u) : (new Image()).src = u; } catch(e){} })();
+</script>
+<script>
 // Englisch, wenn gewählt (oder beim ersten Besuch ein nicht-deutscher Browser)
 (function(){ var l = ""; try { l = localStorage.getItem("bv-lang") || ""; } catch(e){}
   if (l ? l !== "en" : /^de/i.test(navigator.language || "de")) return;
