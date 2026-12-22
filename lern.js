@@ -1090,10 +1090,16 @@ const Lern = (() => {
         const RN = {}, rn = n => EN ? RN[n] || n : n;
         const tx = rankUp ? (rankUp.art === "r_deep" ? t("<b>Höchster Rang: Perle der Tiefsee.</b> Mehr gibt es nicht. Respekt.", "<b>Highest rank: pearl of the deep.</b> It doesn't get higher. Respect.") : t(`<b>Neuer Rang!</b> Du bist jetzt: ${rankUp.name}.`, `<b>New rank!</b> You are now: ${rn(rankUp.name)}.`))
           : fail ? t("Knapp. Lies die Erklärungen und versuch es nochmal.", "Close. Read the explanations and try again.") : nx2 ? t(`Noch ${nx2[0] - L.n} Level bis zum nächsten Rang: ${nx2[2]}.`, `${nx2[0] - L.n} more level${nx2[0] - L.n > 1 ? "s" : ""} to the next rank: ${rn(nx2[2])}.`) : t("Du hast den höchsten Rang: Perle der Tiefsee. Stark!", "You have the highest rank: pearl of the deep. Strong!");
-        return `<div class="pk${rankUp ? " up" : ""}"><span class="pka">${art(L.art)}</span><p>${tx}<small>${t(`${L.n} von ${PATH.length} Level geschafft`, `${L.n} of ${PATH.length} levels done`)}</small></p></div>`; })()}
+        return `<div class="pk${rankUp ? " up" : ""}"><span class="pka">${art(L.art)}</span><p>${tx}<small>${t(`${L.n} von ${PATH.length} Level geschafft`, `${L.n} of ${PATH.length} levels done`)}</small></p></div>`; })()}${(() => { let r = {}; try { r = JSON.parse(localStorage.getItem("bv-bew")) || {}; } catch(e){} return fail || r[here] != null ? "" :
+        `<div class="rate"><small>${t("Wie fandest du dieses Level?", "How did you like this level?")}</small><div><button type="button" data-rate="1" aria-label="${t("Gut", "Good")}">👍</button><button type="button" data-rate="0" aria-label="${t("Nicht so gut", "Not so good")}">👎</button></div></div>`; })()}
       <div class="acts">${st < 3 ? `<button class="btn${fail ? "" : " ghost"}" type="button" data-again>🔄 ${t("Quiz nochmal", "Quiz again")}</button>` : ""}${nx && !fail ? `<a class="btn" href="${nx.getAttribute("href")}">${t("Weiter", "Next")}: ${nb ? nb.textContent : t("nächstes Level", "next level")} →</a>` : ""}<button class="btn ghost" type="button" data-stay>${t("Hier bleiben", "Stay here")}</button></div></div>`;
     document.body.appendChild(o);
     const close = () => o.remove(), again = o.querySelector("[data-again]");
+    // Level-Bewertung: einmal je Level, wird nur mit Einwilligung (anonym) übertragen
+    o.querySelectorAll("[data-rate]").forEach(btn => btn.onclick = () => { const up = btn.dataset.rate === "1", box = btn.closest(".rate"); let r = {}, ok = false;
+      try { r = JSON.parse(localStorage.getItem("bv-bew")) || {}; r[here] = up ? 1 : 0; localStorage.setItem("bv-bew", JSON.stringify(r)); ok = localStorage.getItem("bv-zaehlen") === "ja"; } catch(e){}
+      if (typeof bvCount !== "undefined" && bvCount.rate) bvCount.rate(here, up);
+      box.innerHTML = `<small>${up ? t("Danke! 💛", "Thanks! 💛") : t("Danke! Ich mache es besser.", "Thanks! I'll make it better.")}</small>${ok ? "" : `<p class="muted">${t("Übertragen wird die Bewertung nur, wenn du das anonyme Mitzählen erlaubst (siehe Datenschutz).", "The rating is only sent if you allow anonymous counting (see privacy).")}</p>`}`; });
     o.querySelector("[data-stay]").onclick = close; if (again) again.onclick = () => { location.hash = "quiz"; location.reload(); }; o.onclick = e => { if (e.target === o) close(); }; const esc = e => { if (e.key === "Escape"){ close(); removeEventListener("keydown", esc); } }; addEventListener("keydown", esc);
     sfx(fail ? "no" : "lvl"); for (let i = 0; i < st; i++) setTimeout(() => sfx("star"), 300 + i*280);
     if (rankUp && !fail) evo(rankUp);
@@ -1527,7 +1533,7 @@ ${HOOK}<p class="splegal muted">${LEGAL}${v === "home" ? ` <button type="button"
 
 // 12) Besucherzählung (eigener Zähler auf stats.bitcoinvoyage.de, netcup): NUR nach Einwilligung ("Ja"), kein fremdes Skript, keine Cookies, nur Tagessummen, keine IP.
 //     Pfade bekommen die Welt vorangestellt (/w3-technik/mining/), Profi-Seiten zusätzlich /profi/. Im Dashboard filtert "w3" die ganze Welt.
-//     Ereignisse: erstes geschafftes Quiz je Level (quiz/w3-technik/mining) und erster Boss-Sieg je Welt (boss/w3-technik, boss/finale).
+//     Ereignisse: erstes geschafftes Quiz je Level (quiz/w3-technik/mining) und erster Boss-Sieg je Welt (boss/w3-technik, boss/finale). Level-Bewertung: bew/<level>/gut|schlecht.
 //     Gezählt wird nur nach "Ja" (Einwilligung, § 25 TDDDG). Vorher, bei "Nein", lokal und auf dem DEV-Gerät wird nichts gesendet. Gesendet: Pfad, Titel, Herkunfts-Domain, Einstieg von außen (Besuch) mit ?von=-Kennung, Klicks auf Herstellerlinks, Geräteart (m/t/d aus Bildschirmbreite), Sprache.
 const bvCount = (function(){
   const W = ["w1-geld", "w2-warum", "w3-technik", "w4-sicher", "w5-bezahlen", "w6-handeln"];
@@ -1587,7 +1593,8 @@ const bvCount = (function(){
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", opt) : opt();
   return {
     quiz(lid, right, total){ const k = world(lid); send("quiz/" + (k >= 0 ? W[k] + "/" : "") + (isPro(lid) ? "profi/" : "") + lid, `Quiz geschafft: ${lid} (${right}/${total})`, true); },
-    boss(k){ send("boss/" + (k === "f" ? "finale" : W[k] || k), k === "f" ? "Endboss besiegt" : `Boss besiegt: Welt ${+k + 1}`, true); }
+    boss(k){ send("boss/" + (k === "f" ? "finale" : W[k] || k), k === "f" ? "Endboss besiegt" : `Boss besiegt: Welt ${+k + 1}`, true); },
+    rate(lid, up){ send("bew/" + lid + "/" + (up ? "gut" : "schlecht"), (document.title || "").split(" · ")[0], true); }
   };
 })();
 

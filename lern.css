@@ -794,3 +794,7 @@ html.calm .road .st.on,html.calm .road .wk{animation:none;transition:none}
 
 /* Leuchtpunkte im Hintergrund nicht durch Überschrift und Einleitung schimmern lassen */
 .wrap > h1,.wrap > .lead,.wrap > p.lead,.chap{text-shadow:0 0 8px var(--night),0 0 3px var(--night)}
+
+/* Level-Bewertung im Abschluss-Fenster */
+.ldb .rate{margin:10px 0 2px;text-align:center}.ldb .rate small{display:block;font:800 13px var(--f-body);color:var(--muted)}.ldb .rate div{display:flex;justify-content:center;gap:12px;margin-top:6px}
+.ldb .rate button{width:56px;height:44px;border-radius:14px;border:2px solid #2c3470;background:rgba(255,255,255,.06);font-size:22px;cursor:pointer}.ldb .rate button:active{transform:scale(.92)} .ldb .rate p{font-size:12.5px;margin:6px 0 0}
