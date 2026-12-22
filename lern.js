@@ -1483,7 +1483,8 @@ addEventListener("DOMContentLoaded", () => {
   // lightning (Kapitel Lightning: echte Zahlung als Übung). Kein Druck, keine erfundenen Zahlen.
   const SK = "bv-sp", get = () => { try { return JSON.parse(localStorage.getItem(SK)) || {}; } catch(e){ return {}; } },
     put = o => { try { localStorage.setItem(SK, JSON.stringify(Object.assign(get(), o))); } catch(e){} }, DAY = 864e5;
-  const AMT = [["👍", 1000, T("kleines Danke", "small thanks")], ["☕", 5000, T("ein Kaffee", "a coffee")], ["❤️", 21000, T("großes Danke", "big thanks")]];
+  // Beträge = Stufen im Unterstützer-Riff (ab 5.000 sats Muschel, ab 21.000 Perle, ab 100.000 Perle der Tiefsee)
+  const AMT = [["🐚", 5000, T("Muschel im Riff", "Shell in the reef")], ["✨", 21000, T("Perle im Riff", "Pearl in the reef")], ["💎", 100000, T("Perle der Tiefsee", "Pearl of the deep")]];
   const fmt = n => n.toLocaleString(Lern.EN ? "en-US" : "de-DE");
   const run = () => document.querySelectorAll("[data-spende]").forEach(el => {
     const v = el.dataset.spende, s = get(), n = Lern.count(Lern.load()), M = Lern.PATH.length;
@@ -1506,7 +1507,7 @@ addEventListener("DOMContentLoaded", () => {
 <div class="spbox"><a class="spqr" href="lightning:${LNURL}" aria-label="${T("In Lightning-Wallet öffnen", "Open in Lightning wallet")}">${svg}</a>
 <div class="spinfo">${ADDR ? `<code>${ADDR}</code>` : ""}<div class="row sprow"><button class="btn spcp" type="button">${ADDR ? T("Adresse kopieren", "Copy address") : T("Code kopieren", "Copy code")}</button><a class="btn ghost spgo" href="lightning:${LNURL}">${T("Wallet öffnen", "Open wallet")}</a></div>
 <p class="spfx" aria-live="polite"></p><p class="muted">${T("QR-Code mit einer Lightning-Wallet scannen oder die Adresse kopieren.", "Scan the QR code with a Lightning wallet or copy the address.")}</p></div></div>
-${HOOK}<p class="spriff">🐚 ${T(`Auf Wunsch kommst du mit deinem Spitznamen ins ${RIFF_ON ? '<a href="/riff/">Unterstützer-Riff</a>' : "<b>Unterstützer-Riff</b>"}: Schreib ihn in den Kommentar der Zahlung oder an <a href="mailto:kontakt@bitcoinvoyage.de">kontakt@bitcoinvoyage.de</a>.`, `If you like, you get into the ${RIFF_ON ? '<a href="/riff/">supporter reef</a>' : "<b>supporter reef</b>"} with your nickname: write it in the payment comment or to <a href="mailto:kontakt@bitcoinvoyage.de">kontakt@bitcoinvoyage.de</a>.`)}</p><p class="splegal muted">${LEGAL}${v === "home" ? ` <button type="button" class="splater">${T("Später erinnern", "Remind me later")}</button>` : ""}</p>`;
+${HOOK}<p class="spriff">🐚 ${T(`Ab <b>5.000 sats</b> kommst du auf Wunsch mit deinem Spitznamen ins ${RIFF_ON ? '<a href="/riff/">Unterstützer-Riff</a>' : "<b>Unterstützer-Riff</b>"}: Schreib ihn in den Kommentar der Zahlung oder an <a href="mailto:kontakt@bitcoinvoyage.de">kontakt@bitcoinvoyage.de</a>.`, `From <b>5,000 sats</b> you can get into the ${RIFF_ON ? '<a href="/riff/">supporter reef</a>' : "<b>supporter reef</b>"} with your nickname if you like: write it in the payment comment or to <a href="mailto:kontakt@bitcoinvoyage.de">kontakt@bitcoinvoyage.de</a>.`)}</p><p class="splegal muted">${LEGAL}${v === "home" ? ` <button type="button" class="splater">${T("Später erinnern", "Remind me later")}</button>` : ""}</p>`;
     if (v === "home"){   // Startseite: eingeklappt, nur eine Zeile – Details erst beim Antippen
       const d = document.createElement("details"); d.className = "spd"; const sm = document.createElement("summary");
       sm.innerHTML = `<span><b>${H}</b><small>${T("Mit ein paar Sats unterstützen", "Support with a few sats")}</small></span><i aria-hidden="true">›</i>`; d.appendChild(sm);

@@ -42,7 +42,7 @@
 .pl:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
 .pl.on .sh{filter:drop-shadow(0 0 14px rgba(255,236,170,.9))}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:12px 0 0;font-size:13px;color:var(--muted)}
-.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.legend span{display:flex;align-items:center;gap:6px}.legend small{color:#9fd8e8;font-size:11.5px}.legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
 .cnt{font:900 15px var(--f-body);text-align:center;margin:0 0 14px;color:#bff3ff;position:relative;z-index:2}
 .sepi{position:absolute;right:8px;bottom:14px;width:96px;height:96px;z-index:3}
 .say{position:absolute;right:96px;bottom:70px;z-index:3;max-width:min(230px,calc(100% - 120px));background:#fff;color:#0d1230;border:3px solid #0d1230;border-radius:14px;box-shadow:3px 3px 0 #0d1230;padding:7px 10px;font:800 13px/1.3 var(--f-body)}
@@ -65,18 +65,18 @@
   </section>
 
   <section class="card txt"><h2 data-i="k5">Wie komme ich ins Riff?</h2>
-    <p data-i="k6">Unterstütze Bitcoin Voyage mit ein paar Sats und schreib deinen <b>Spitznamen</b> in den Kommentar der Zahlung oder an <a href="mailto:kontakt@bitcoinvoyage.de">kontakt@bitcoinvoyage.de</a>. Ich trage dich von Hand ein, darum kann es ein paar Tage dauern.</p>
-    <p data-i="k7">Es zählt jede Unterstützung, Beträge werden <b>nie angezeigt</b>. Bitte keine echten Namen anderer Personen. Du willst wieder raus? Eine kurze E-Mail genügt.</p></section>
+    <p data-i="k6">Unterstütze Bitcoin Voyage mit <b>mindestens 5.000 sats</b> (etwa 2 €) und schreib deinen <b>Spitznamen</b> in den Kommentar der Zahlung oder an <a href="mailto:kontakt@bitcoinvoyage.de">kontakt@bitcoinvoyage.de</a>. Ich trage dich von Hand ein, darum kann es ein paar Tage dauern.</p>
+    <p data-i="k7">Deine Stufe richtet sich nach dem Betrag: <b>Muschel</b> ab 5.000, <b>Perle</b> ab 21.000, <b>Perle der Tiefsee</b> ab 100.000 sats. Die Beträge selbst werden <b>nie angezeigt</b>. Bitte keine echten Namen anderer Personen. Du willst wieder raus? Eine kurze E-Mail genügt.</p></section>
 
   <section id="spenden" data-spende="kurz"></section>
 </div>
-<script type="application/json" id="i18n">{"_title": "The supporter reef · Bitcoin Voyage", "_desc": "Everyone who supports Bitcoin Voyage and keeps it free for all. Every pearl is a supporter.", "k1": "← Voyage", "k2": "📖 Glossary", "k3": "The supporter <span class=\"btc\">reef<\/span>", "k4": "Bitcoin Voyage is free, without ad banners and without an account. That's only possible thanks to the people here: <b>every pearl is a supporter.<\/b> Thank you for making the reef glow!", "k5": "How do I get into the reef?", "k6": "Support Bitcoin Voyage with a few sats and write your <b>nickname<\/b> in the payment comment or to <a href=\"mailto:kontakt@bitcoinvoyage.de\">kontakt@bitcoinvoyage.de<\/a>. I add you by hand, so it can take a few days.", "k7": "Every bit of support counts, amounts are <b>never shown<\/b>. Please no real names of other people. Want to be removed? A short email is enough."}</script>
-<script src="../lern.js?v=255"></script>
+<script type="application/json" id="i18n">{"_title": "The supporter reef · Bitcoin Voyage", "_desc": "Everyone who supports Bitcoin Voyage and keeps it free for all. Every pearl is a supporter.", "k1": "← Voyage", "k2": "📖 Glossary", "k3": "The supporter <span class=\"btc\">reef<\/span>", "k4": "Bitcoin Voyage is free, without ad banners and without an account. That's only possible thanks to the people here: <b>every pearl is a supporter.<\/b> Thank you for making the reef glow!", "k5": "How do I get into the reef?", "k6": "Support Bitcoin Voyage with <b>at least 5,000 sats<\/b> (about €2) and write your <b>nickname<\/b> in the payment comment or to <a href=\"mailto:kontakt@bitcoinvoyage.de\">kontakt@bitcoinvoyage.de<\/a>. I add you by hand, so it can take a few days.", "k7": "Your level depends on the amount: <b>shell<\/b> from 5,000, <b>pearl<\/b> from 21,000, <b>pearl of the deep<\/b> from 100,000 sats. The amounts themselves are <b>never shown<\/b>. Please no real names of other people. Want to be removed? A short email is enough."}</script>
+<script src="../lern.js?v=256"></script>
 <script>
 // Riff zeichnen: Perlen aus window.BV_RIFF (lern.js), Korallen-Boden, Blasen, Lichtstrahlen. Namen werden als Text gesetzt (kein HTML).
 (() => {
   const t = Lern.t, R = window.BV_RIFF || [], $ = id => document.getElementById(id), reef = $("reef");
-  const TIER = {muschel: ["#ff9fc2", t("Muschel", "Shell")], perle: ["#fff6e0", t("Perle", "Pearl")], tiefsee: ["#7ff6ff", t("Perle der Tiefsee", "Pearl of the deep")]};
+  const TIER = {muschel: ["#ff9fc2", t("Muschel", "Shell"), "5.000"], perle: ["#fff6e0", t("Perle", "Pearl"), "21.000"], tiefsee: ["#7ff6ff", t("Perle der Tiefsee", "Pearl of the deep"), "100.000"]};
   const shell = (c, glow) => `<svg class="sh" viewBox="0 0 100 80"><path d="M50 64 L12 38 Q14 8 50 6 Q86 8 88 38 Z" fill="#3b2a6b" stroke="#0d1230" stroke-width="4" stroke-linejoin="round"/>${[[18, 30], [26, 17], [38, 9], [50, 7], [62, 9], [74, 17], [82, 30]].map(([x, y]) => `<path d="M50 62 L${x} ${y}" stroke="#5c46a0" stroke-width="3" stroke-linecap="round"/>`).join("")}<path d="M14 58 Q50 84 86 58 Q50 70 14 58z" fill="#2a1d52" stroke="#0d1230" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="56" r="14" fill="${c}" stroke="#0d1230" stroke-width="3.5"${glow ? ` style="filter:drop-shadow(0 0 8px ${c})"` : ""}/><circle cx="45" cy="51" r="4.2" fill="#fff" opacity=".85"/></svg>`;
   // Hintergrund: Lichtstrahlen, Korallen, Blasen
   [12, 46, 78].forEach((x, i) => reef.insertAdjacentHTML("afterbegin", `<i class="ray" style="left:${x}%;opacity:${.5 + i * .2}"></i>`));
@@ -87,7 +87,7 @@
     <path d="M360 104 q-4 -22 6 -34 q8 14 2 34z" fill="#3fbf8f" stroke="#0d1230" stroke-width="3"/><circle cx="120" cy="112" r="9" fill="#ffc94d" stroke="#0d1230" stroke-width="3"/><circle cx="240" cy="114" r="7" fill="#b26bff" stroke="#0d1230" stroke-width="3"/></svg>`);
   for (let i = 0; i < 10; i++) reef.insertAdjacentHTML("beforeend", `<i class="bb" style="left:${(i * 37 + 5) % 100}%;--s:${5 + i % 4 * 3}px;animation-duration:${7 + i % 5 * 2}s;animation-delay:-${i * 1.3}s"></i>`);
   $("sepi").innerHTML = Lern.art("pk_sepi_hodl");
-  $("legend").innerHTML = Object.values(TIER).map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
+  $("legend").innerHTML = Object.values(TIER).map(([c, n, a]) => `<span><i style="background:${c}"></i>${n} <small>${t("ab", "from")} ${Lern.EN ? a.replace(/\./g, ",") : a} sats</small></span>`).join("");
   const box = $("pearls"), say = $("say");
   if (R.length){
     $("cnt").textContent = t(`${R.length} ${R.length === 1 ? "Perle leuchtet" : "Perlen leuchten"} im Riff`, `${R.length} ${R.length === 1 ? "pearl glows" : "pearls glow"} in the reef`);
