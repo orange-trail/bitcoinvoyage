@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/lern.css?v=151">
+<link rel="stylesheet" href="/lern.css?v=152">
 <style>
 .nf{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 .nf svg{width:150px;height:150px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))}
@@ -26,12 +26,6 @@
   <p>Diese Seite existiert nicht, oder sie ist umgezogen. Selbst Satoshi findet hier nichts.</p>
   <div class="acts"><a class="btn" href="/">🗺️ Zum Lernpfad</a><a class="btn ghost" href="/lexikon/">📖 Lexikon</a></div>
 </div>
-<script>
-// Tote Links zählen (nur mit Einwilligung zur anonymen Besucherzählung, nur auf der echten Website, nicht im DEV-Modus)
-(function(){ try { if (location.hostname !== "bitcoinvoyage.de" || localStorage.getItem("bv-zaehlen") !== "ja" || localStorage.getItem("bv-dev") === "1") return;
-  var p = "404/" + (location.pathname.replace(/^\/+|\/+$/g, "").replace(/[^\w\-\/]/g, "-").slice(0, 80) || "start"), u = "https://stats.bitcoinvoyage.de/count.php?p=" + encodeURIComponent(p) + "&e=1";
-  navigator.sendBeacon ? navigator.sendBeacon(u) : (new Image()).src = u; } catch(e){} })();
-</script>
 <script>
 // Englisch, wenn gewählt (oder beim ersten Besuch ein nicht-deutscher Browser)
 (function(){ var l = ""; try { l = localStorage.getItem("bv-lang") || ""; } catch(e){}

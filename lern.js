@@ -147,7 +147,7 @@ const Lern = (() => {
       const after = level(count(s));
       res.hidden = false; res.textContent = `${"⭐".repeat(right)}${"☆".repeat(QUIZ.length - right)}  ${t(`${right} von ${QUIZ.length} richtig.`, `${right} of ${QUIZ.length} correct.`)} ${done(load(), id) ? t("✓ Dieses Level ist in deinem Lernpfad abgehakt.", "✓ This level is ticked off in your learning path.") : t("Ab 1 richtigen Antwort ist das Level abgehakt.", "With 1 correct answer the level is ticked off.")}`;
       if (new Date().getHours() < 4){ const tt = tget(); tt.owl = 1; tset(tt); }
-      badge(); renderNext(id, root); titles(); if (first && done(load(), id) && typeof bvCount !== "undefined") bvCount.quiz(id, right, QUIZ.length);
+      badge(); renderNext(id, root); titles();
       setTimeout(() => lvDone(right, QUIZ.length, first, after.name !== before.name ? after : null, after), 700);
       if (after.name !== before.name) setTimeout(() => { const g = document.querySelector(".guide .gs"); hop(); }, 900);
     }
@@ -453,7 +453,7 @@ const Lern = (() => {
     document.body.appendChild(g);
     // Liegt unter Sepi ein Knopf, Feld oder Link, rutscht er zur Seite (antippbar bleibt er)
     const gs = g.querySelector(".gs"); let gRaf = 0;
-    const dodge = () => { gRaf = 0; if (g.classList.contains("talk") || g.classList.contains("ask")) return g.classList.remove("peek");
+    const dodge = () => { gRaf = 0; if (g.classList.contains("talk")) return g.classList.remove("peek");
       const r = gs.getBoundingClientRect(); if (!r.width) return; g.style.visibility = "hidden";
       const hit = [[.5, .5], [.2, .3], [.8, .3], [.2, .8], [.8, .8]].some(([x, y]) => { const e = document.elementFromPoint(r.left + r.width * x, r.top + r.height * y);
         return e && e.closest("button, a, input, select, textarea, label, [role=button], [role=slider], summary, .ch, .opt"); });
@@ -745,7 +745,7 @@ const Lern = (() => {
       sfx(win ? "ko" : "lose"); if (!(fin && win)){ const st = document.createElement("div"); st.className = "stamp " + (win ? "ko" : "go"); st.textContent = win ? "K.O.!" : "GAME OVER"; A.appendChild(st); }
       if (win && fin){ const s = load(), lv = level(count(s)); A.classList.add("won", "mirW"); bub.style.opacity = 0; im.classList.remove("idle"); im.innerHTML = art("mirror"); re(im, "rise");
         A.insertAdjacentHTML("beforeend", `<div class="mirr"><b>„Du hast dein altes Ich besiegt.“</b><span>${lv.name} · ${count(s)} Level · 6 Bosse</span></div>`); }
-      if (win){ if (!fin){ im.classList.remove("idle"); im.classList.add("down", "ko-" + img); A.classList.add("won"); say2(KO[img] || "Neiiin … besiegt!"); if (img === "squid") A.insertAdjacentHTML("beforeend", '<i class="ink"></i>'); if (img === "siren") im.style.setProperty("--hk", 1); } const w = bossWon(); if (!w[k] && typeof bvCount !== "undefined") bvCount.boss(k); w[k] = perf ? "perfect" : (w[k] === "perfect" ? "perfect" : true); try { localStorage.setItem(BK, JSON.stringify(w)); } catch(e){} setTimeout(confetti, 500); if (fin) toast("🪞 Dein Spiegelbild ist besiegt! Die goldene Karte gehört dir."); titles(); }
+      if (win){ if (!fin){ im.classList.remove("idle"); im.classList.add("down", "ko-" + img); A.classList.add("won"); say2(KO[img] || "Neiiin … besiegt!"); if (img === "squid") A.insertAdjacentHTML("beforeend", '<i class="ink"></i>'); if (img === "siren") im.style.setProperty("--hk", 1); } const w = bossWon(); w[k] = perf ? "perfect" : (w[k] === "perfect" ? "perfect" : true); try { localStorage.setItem(BK, JSON.stringify(w)); } catch(e){} setTimeout(confetti, 500); if (fin) toast("🪞 Dein Spiegelbild ist besiegt! Die goldene Karte gehört dir."); titles(); }
       else { re(im, "laugh"); say2(pickOne(MISS)); }
       box.innerHTML = `<div class="end"><b>${win ? (fin ? "🪞 Das bist jetzt du." : "🏆 Boss besiegt!") : fin ? "😴 Dein Spiegelbild bleibt noch" : "💀 Der Boss gewinnt diesmal"}</b>${win ? `<div class="cflip" aria-hidden="true"><div class="cfi"><span class="cback"><i>₿</i><small>Bitcoin Voyage</small></span><span class="cfront">${fin ? finalCard() : bossCard(k)}</span></div></div>` : ""}<p class="muted">${win ? fin ? (perf ? "Ohne einen Fehler! ✨ Die goldene Karte gehört dir. Jetzt wartet nur noch der Tresor, dort gibt es deine Urkunde." : "Die goldene Karte liegt jetzt in deinem Album. Jetzt wartet nur noch der Tresor, dort gibt es deine Urkunde.") : (perf ? "Ohne einen Fehler! ✨ Du bekommst die Glanz-Bosskarte." : `Die Boss-Karte liegt in deinem Album. Du hattest ${LIVES - lives} Fehler (auch „Zeit um“ zählt). Schaffst du den Kampf ganz ohne Fehler, wird sie zur ✨ Glanzkarte.`) : "Lies die Erklärungen in den Leveln nochmal und versuch es erneut."}</p>
         <div class="acts" style="justify-content:center;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${win ? `<button class="btn" type="button" data-a="share">📤 Teilen</button>${fin ? `<a class="btn ghost" href="${BASE}tresor/">🗝️ ${t("Zum Tresor", "To the vault")}</a>` : ""}` : '<button class="btn" type="button" data-a="again">↺ Nochmal</button>'}<button class="btn ghost" type="button" data-a="close">Schließen</button></div></div>`;
@@ -1099,11 +1099,11 @@ const Lern = (() => {
       <div class="acts">${st < 3 ? `<button class="btn${fail ? "" : " ghost"}" type="button" data-again>🔄 ${t("Quiz nochmal", "Quiz again")}</button>` : ""}${nx && !fail ? `<a class="btn" href="${nx.getAttribute("href")}">${t("Weiter", "Next")}: ${nb ? nb.textContent : t("nächstes Level", "next level")} →</a>` : ""}<button class="btn ghost" type="button" data-stay>${t("Hier bleiben", "Stay here")}</button></div></div>`;
     document.body.appendChild(o);
     const close = () => o.remove(), again = o.querySelector("[data-again]");
-    // Level-Bewertung: einmal je Level, wird nur mit Einwilligung (anonym) übertragen
-    o.querySelectorAll("[data-rate]").forEach(btn => btn.onclick = () => { const up = btn.dataset.rate === "1", box = btn.closest(".rate"); let r = {}, ok = false;
-      try { r = JSON.parse(localStorage.getItem("bv-bew")) || {}; r[here] = up ? 1 : 0; localStorage.setItem("bv-bew", JSON.stringify(r)); ok = localStorage.getItem("bv-zaehlen") === "ja"; } catch(e){}
+    // Level-Bewertung: einmal je Level, wird beim Antippen anonym übertragen (nur Level und 👍/👎)
+    o.querySelectorAll("[data-rate]").forEach(btn => btn.onclick = () => { const up = btn.dataset.rate === "1", box = btn.closest(".rate"); let r = {};
+      try { r = JSON.parse(localStorage.getItem("bv-bew")) || {}; r[here] = up ? 1 : 0; localStorage.setItem("bv-bew", JSON.stringify(r)); } catch(e){}
       if (typeof bvCount !== "undefined" && bvCount.rate) bvCount.rate(here, up);
-      box.innerHTML = `<small>${up ? t("Danke! 💛", "Thanks! 💛") : t("Danke! Ich mache es besser.", "Thanks! I'll make it better.")}</small>${ok ? "" : `<p class="muted">${t("Übertragen wird die Bewertung nur, wenn du das anonyme Mitzählen erlaubst (siehe Datenschutz).", "The rating is only sent if you allow anonymous counting (see privacy).")}</p>`}`; });
+      box.innerHTML = `<small>${up ? t("Danke! 💛", "Thanks! 💛") : t("Danke! Ich mache es besser.", "Thanks! I'll make it better.")}</small>`; });
     o.querySelector("[data-stay]").onclick = close; if (again) again.onclick = () => { location.hash = "quiz"; location.reload(); }; o.onclick = e => { if (e.target === o) close(); }; const esc = e => { if (e.key === "Escape"){ close(); removeEventListener("keydown", esc); } }; addEventListener("keydown", esc);
     sfx(fail ? "no" : "lvl"); for (let i = 0; i < st; i++) setTimeout(() => sfx("star"), 300 + i*280);
     if (rankUp && !fail) evo(rankUp);
@@ -1537,71 +1537,15 @@ ${HOOK}<p class="spriff">🐚 ${T(`Ab <b>5.000 sats</b> kommst du auf Wunsch mit
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run();
 })();
 
-// 12) Besucherzählung (eigener Zähler auf stats.bitcoinvoyage.de, netcup): NUR nach Einwilligung ("Ja"), kein fremdes Skript, keine Cookies, nur Tagessummen, keine IP.
-//     Pfade bekommen die Welt vorangestellt (/w3-technik/mining/), Profi-Seiten zusätzlich /profi/. Im Dashboard filtert "w3" die ganze Welt.
-//     Ereignisse: erstes geschafftes Quiz je Level (quiz/w3-technik/mining) und erster Boss-Sieg je Welt (boss/w3-technik, boss/finale). Level-Bewertung: bew/<level>/gut|schlecht.
-//     Gezählt wird nur nach "Ja" (Einwilligung, § 25 TDDDG). Vorher, bei "Nein", lokal und auf dem DEV-Gerät wird nichts gesendet. Gesendet: Pfad, Titel, Herkunfts-Domain, Einstieg von außen (Besuch) mit ?von=-Kennung, Klicks auf Herstellerlinks, Geräteart (m/t/d aus Bildschirmbreite), Sprache.
+// 12) Besucherzahlen: werden auf dem Server aus den Zugriffsprotokollen gezählt (stats.bitcoinvoyage.de, nur Tagessummen, keine IP, ohne Skript im Browser).
+//     Im Browser wird dafür nichts gespeichert oder ausgelesen, deshalb gibt es keine Einwilligungsfrage mehr.
+//     Einzige Übertragung aus dem Browser: die Level-Bewertung 👍/👎, und nur, wenn der Nutzer selbst darauf tippt (bew/<level>/gut|schlecht).
 const bvCount = (function(){
-  const W = ["w1-geld", "w2-warum", "w3-technik", "w4-sicher", "w5-bezahlen", "w6-handeln"];
-  let on = false; try { on = /(^|\.)bitcoinvoyage\.de$/.test(location.hostname) && localStorage.getItem("bv-dev") !== "1"; } catch(e){}
-  const world = id => { const L = typeof Lern !== "undefined" ? Lern : null; if (!L) return -1;
-    const c = L.CHAPTERS.findIndex(c => c[3].includes(id)); return c >= 0 ? c : L.PRO.findIndex(c => c.includes(id)); };
-  const isPro = id => typeof Lern !== "undefined" && Lern.PRO.some(c => c.includes(id));
-  const send = (p, t, ev, vis) => { if (!on) return; try { if (localStorage.getItem("bv-zaehlen") !== "ja") return; } catch(e){ return; }
-    try {
-    const q = {p, t}; if (ev) q.e = "true"; else { let r = "", ext = true; try { const u = new URL(document.referrer); ext = u.hostname !== location.hostname; if (ext) r = u.hostname; } catch(e){} q.r = r; if (ext || vis) { q.v = 1; // Einstieg von außen (oder gerade zugestimmt) = Besuch
-        const c = (new URLSearchParams(location.search).get("von") || "").toLowerCase(); if (/^[a-z0-9-]{1,30}$/.test(c)) q.c = c; } // Kampagne: ?von=insta
-      const w = Math.min(screen.width || innerWidth, screen.height || innerHeight); q.d = matchMedia("(pointer:fine)").matches ? "d" : w < 600 ? "m" : "t";
-      q.l = typeof Lern !== "undefined" && Lern.EN ? "en" : "de"; }
-    // Per sendBeacon (Fallback Bild), damit der Aufruf auch beim sofortigen Weiterklicken ankommt
-    q.rnd = Math.random().toString(36).slice(2); const url = "https://stats.bitcoinvoyage.de/count.php?" + new URLSearchParams(q);
-    if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; } catch(e){} };
-  const id = location.pathname.split("/").filter(Boolean)[0] || "", w = world(id);
-  // Neu laden und Vor/Zurück zählen nicht (weder Aufruf noch Besuch). Nach "Ja" wird die aktuelle Seite als Besuch nachgezählt.
-  let nav = "", sent = false; try { nav = (performance.getEntriesByType("navigation")[0] || {}).type || ""; } catch(e){}
-  const page = vis => { let ok = false; try { ok = localStorage.getItem("bv-zaehlen") === "ja"; } catch(e){} if (sent || !ok) return; sent = true; send(w >= 0 ? "/" + W[w] + (isPro(id) ? "/profi" : "") + location.pathname : location.pathname, document.title, false, vis); };
-  if (nav !== "reload" && nav !== "back_forward") page();
-  // Klicks auf Hersteller-/Partnerlinks (data-hw), per sendBeacon, damit sie auch beim Seitenwechsel ankommen
-  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[data-hw]"); if (a) send("klick/" + a.dataset.hw, (a.textContent || "").trim().slice(0, 60), true); }, true);
-  // Verschiedene Nutzer: nur mit Einwilligung (§ 25 Abs. 1 TDDDG). Einmalige Frage; bei "Ja" je Browser höchstens einmal
-  // pro Tag/Woche/Monat ein Signal mit festem Namen (nutzer/aktiv-tag …). Das Dashboard zeigt so aktive Nutzer als Verlauf.
-  // Dazu einmalig nutzer/neu und pro Tag nutzer/wiederkehrend (wer schon an einem früheren Tag da war). Keine ID.
-  const ZK = "bv-zaehlen", get = k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} };
-  const EN = typeof Lern !== "undefined" && Lern.EN, T = (de, en) => EN ? en : de;
-  const week = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
-    return t.getUTCFullYear() + "-W" + Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); };
-  const users = () => { if (get(ZK) !== "ja") return; const n = new Date(), pad = x => String(x).padStart(2, "0");
-    const day = n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate()), mon = day.slice(0, 7), wk = week(n);
-    const neu = !get(ZK + "-neu");
-    if (neu){ put(ZK + "-neu", day); send("nutzer/neu", "Neue Nutzer", true); }
-    if (get(ZK + "-tag") !== day){ if (!neu && get(ZK + "-neu") !== day) send("nutzer/wiederkehrend", "Wiederkehrende Nutzer", true); put(ZK + "-tag", day); send("nutzer/aktiv-tag", "Aktive Nutzer pro Tag", true); }
-    if (get(ZK + "-woche") !== wk){ put(ZK + "-woche", wk); send("nutzer/aktiv-woche", "Aktive Nutzer pro Woche", true); }
-    if (get(ZK + "-monat") !== mon){ put(ZK + "-monat", mon); send("nutzer/aktiv-monat", "Aktive Nutzer pro Monat", true); } };
-  const choose = v => { put(ZK, v); if (v === "ja") page(true); if (v === "nein") ["-neu", "-tag", "-woche", "-monat"].forEach(k => put(ZK + k, null)); users(); };
-  users();
-  const ask = () => { if (!on || get(ZK) || /^\/(datenschutz|impressum)\//.test(location.pathname)) return;
-    if ([...document.querySelectorAll('[role="dialog"], [aria-modal="true"]')].some(x => x.getClientRects().length)) return setTimeout(ask, 3000); // erst nach Film, Boss-Kampf o. Ä.
-    const root = location.pathname.split("/").filter(Boolean).length ? "../" : "";
-    // Wenn Sepi zu sehen ist, fragt er selbst (Sprechblase neben ihm), sonst ein normaler Hinweis unten
-    const pk = document.querySelector(".guide .gs"), g = pk && pk.parentElement;
-    const d = document.createElement("div"); d.className = g ? "zq zqp" : "zq"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", T("Anonym mitzählen?", "Count you anonymously?"));
-    const txt = g ? T("Psst! Darf ich dich <b>anonym mitzählen</b>? Dann weiß ich, wie viele hier mit mir lernen. Keine Cookies, keine ID, keine Werbung.", "Psst! May I <b>count you anonymously</b>? Then I know how many people learn here with me. No cookies, no ID, no ads.")
-                  : T("Darf ich dich <b>anonym mitzählen</b>? Dann sehe ich, wie viele Menschen hier lernen. Keine Cookies, keine ID, keine Werbung.", "May I <b>count you anonymously</b>? Then I can see how many people learn here. No cookies, no ID, no ads.");
-    d.innerHTML = `<p><span class="zqi">📊</span> ${txt} <a href="${root}datenschutz/">${T("Details", "Details")}</a></p><div><button type="button" data-v="ja">${T("Ja, gern", "Yes, sure")}</button><button type="button" data-v="nein">${T("Nein", "No")}</button></div>`;
-    d.querySelectorAll("button").forEach(b => b.onclick = () => { choose(b.dataset.v); d.remove();
-      if (g){ g.classList.remove("ask"); Lern.say(b.dataset.v === "ja" ? T("Danke dir! 🎉", "Thank you! 🎉") : T("Alles klar, ich zähle dich nicht mit.", "Okay, I won't count you."), 3500); } });
-    if (g){ g.classList.remove("talk"); g.classList.add("ask"); g.insertBefore(d, pk); } else document.body.appendChild(d); };
-  setTimeout(ask, 5000);
-  // Auf der Datenschutz-Seite: Entscheidung jederzeit ändern
-  const opt = () => { const box = document.getElementById("zaehlOpt"); if (!box) return;
-    const draw = () => { const ja = get(ZK) === "ja"; box.innerHTML = `<b>${T("Deine Einstellung:", "Your setting:")}</b> ${ja ? T("Du wirst anonym mitgezählt.", "You are counted anonymously.") : T("Du wirst nicht mitgezählt, es wird nichts gesendet.", "You are not counted; nothing is sent.")} <button type="button" class="zt">${ja ? T("Nicht mehr mitzählen", "Stop counting me") : T("Mitzählen erlauben", "Allow counting")}</button>`;
-      box.querySelector("button").onclick = () => { choose(ja ? "nein" : "ja"); draw(); }; };
-    draw(); };
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", opt) : opt();
+  let on = false; try { on = /(^|\.)bitcoinvoyage\.de$/.test(location.hostname) && localStorage.getItem("bv-dev") !== "1";
+    ["", "-neu", "-tag", "-woche", "-monat"].forEach(k => localStorage.removeItem("bv-zaehlen" + k)); } catch(e){}   // Reste der früheren Einwilligung aufräumen
   return {
-    quiz(lid, right, total){ const k = world(lid); send("quiz/" + (k >= 0 ? W[k] + "/" : "") + (isPro(lid) ? "profi/" : "") + lid, `Quiz geschafft: ${lid} (${right}/${total})`, true); },
-    boss(k){ send("boss/" + (k === "f" ? "finale" : W[k] || k), k === "f" ? "Endboss besiegt" : `Boss besiegt: Welt ${+k + 1}`, true); },
-    rate(lid, up){ send("bew/" + lid + "/" + (up ? "gut" : "schlecht"), (document.title || "").split(" · ")[0], true); }
+    rate(lid, up){ if (!on) return; const url = "https://stats.bitcoinvoyage.de/count.php?" + new URLSearchParams({p: "bew/" + lid + "/" + (up ? "gut" : "schlecht"), t: (document.title || "").split(" · ")[0], e: "true", rnd: Math.random().toString(36).slice(2)});
+      try { if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; } catch(e){} }
   };
 })();
 

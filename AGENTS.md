@@ -17,8 +17,10 @@ für Schritt verstehen und dranbleiben.
 
 ## 2. Technik in einem Satz
 
-Reine **statische Website** (HTML, CSS, Vanilla-JS) auf **GitHub Pages**, ohne Build-Schritt,
-ohne Framework, ohne Server-Code, ohne Cookies. Fortschritt liegt nur im `localStorage`.
+Reine **statische Website** (HTML, CSS, Vanilla-JS), ohne Build-Schritt, ohne Framework, ohne Cookies.
+Fortschritt liegt nur im `localStorage`. Der Code liegt bei **GitHub** (`orange-trail/bitcoinvoyage`);
+ausgeliefert wird die Seite vom **netcup-Webspace** (Plesk holt jede Änderung per Git-Webhook automatisch,
+`main` → `httpdocs`). Server-Regeln (404-Seite, Sicherheits-Header, Caching) stehen in `.htaccess`.
 
 ## 3. Dateien
 
@@ -36,8 +38,9 @@ ohne Framework, ohne Server-Code, ohne Cookies. Fortschritt liegt nur im `localS
 | `og/` | Vorschaubilder für geteilte Links (automatisch erzeugt) |
 | `impressum/`, `datenschutz/`, `ueber/`, `faq/` | Rechtliches und Infos |
 | `ausruestung/`, `kaufen/`, `tresor/`, `kurzweg/`, `lexikon/` | Seiten ohne Level-Quiz bzw. Sonderseiten |
-| `riff/` | Unterstützer-Riff: Perlen mit Spitznamen der Unterstützer. Namen in `window.BV_RIFF` (ganz oben in lern.js), nur mit Zustimmung; ab 3 Einträgen automatisch verlinkt |
+| `riff/` | Unterstützer-Riff: Perlen mit Spitznamen der Unterstützer. Namen in `window.BV_RIFF` (ganz oben in lern.js), nur mit Zustimmung; ab dem ersten Eintrag automatisch verlinkt (Menü und Unterstützungs-Box) |
 | `dev/` | Interne Vorschau-Dateien (nur über das DEV-Menü verlinkt; nach dem Start per `robots.txt` gesperrt) |
+| `.htaccess` | Server-Regeln für netcup (Apache): 404-Seite, Sicherheits-Header, Caching, interne Dateien sperren |
 | `robots.txt` | Bis zum Start: ganze Seite für Suchmaschinen gesperrt (zusätzlich `noindex` in jeder Seite) |
 | `.well-known/security.txt` | Kontakt für Sicherheitsmeldungen |
 
@@ -76,8 +79,8 @@ automatisch aus `CARD`, `CHAPTERS` und `MIN`.
 | `bvCount` | Besucherzählung (siehe Abschnitt 8) |
 | `DSTAND`, `SNAP` | Feste Monatswerte (Kurs, Netzwerkdaten) statt Live-Abfragen |
 
-Wichtige `localStorage`-Schlüssel: `bv-lang` (de/en), `bv-zaehlen` (Einwilligung ja/nein),
-`bv-dev` (Entwicklergerät, wird nie gezählt), `satsland-*` (Fortschritt, Bosse, Tresor, Ansicht).
+Wichtige `localStorage`-Schlüssel: `bv-lang` (de/en), `bv-bew` (eigene Level-Bewertungen),
+`bv-dev` (Entwicklergerät, sendet keine Bewertungen), `satsland-*` (Fortschritt, Bosse, Tresor, Ansicht).
 
 ## 6. Zweisprachigkeit (DE/EN)
 
@@ -99,12 +102,13 @@ Wichtige `localStorage`-Schlüssel: `bv-lang` (de/en), `bv-zaehlen` (Einwilligun
 
 ## 8. Besucherzählung (Datenschutz)
 
-- Eigener Zähler auf `stats.bitcoinvoyage.de` (Code im privaten Repository).
-- **Gezählt wird nur nach Einwilligung** („Ja“ bei Sepis Frage, `bv-zaehlen = ja`).
-  Vorher und bei „Nein“ wird nichts gesendet.
-- Gesendet werden nur: Seitenpfad, Titel, Herkunfts-Domain, Einstieg von außen, Geräteart,
-  Sprache, optional `?von=`-Kennung und Klicks auf Herstellerlinks. Gespeichert werden nur
-  Tagessummen, keine IP-Adressen. Neu laden und Vor/Zurück zählen nicht.
+- Gezählt wird **auf dem Server** aus den Plesk-Zugriffsprotokollen (`logs.php` im privaten Repository,
+  stündlich und beim Öffnen des Dashboards auf `stats.bitcoinvoyage.de`). Im Browser läuft dafür **kein Skript**,
+  es gibt deshalb **keine Einwilligungsfrage** (Rechtsgrundlage: berechtigtes Interesse).
+- Gespeichert werden nur Tagessummen (Seiten, Besuche = Einstieg von außen, Herkunfts-Domain, `?von=`-Kennung,
+  Geräteart aus dem User-Agent, Uhrzeit, 404-Adressen). Keine IP-Adressen, keine Profile. Bots werden ausgefiltert.
+- Der Service Worker lädt Seiten vorab mit `?sw=1`; diese Abrufe zählt die Auswertung nicht.
+- Einzige Übertragung aus dem Browser: Level-Bewertung 👍/👎 (`bvCount.rate`), nur beim Antippen.
 - Jede Änderung hier muss in der **Datenschutzerklärung (DE und EN)** nachgezogen werden.
 
 ## 9. Feste Regeln (nicht verhandelbar)
