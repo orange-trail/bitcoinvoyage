@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  Bitcoin Voyage – Seite: Das Unterstützer-Riff (/riff/)
+  Ehrenwand für Unterstützer: jede Perle ein Spitzname. Daten: const RIFF in lern.js (Abschnitt Spenden), nur mit Zustimmung der Unterstützer.
+  Wird erst ab 3 Einträgen auf der Seite verlinkt (RIFF_ON in lern.js). Keine Beträge, keine erfundenen Namen.
+  Aufbau: eigener <style> im <head>; Inhalt in <div class="wrap"> als section.card; englische Texte im JSON-Block id="i18n" (Schlüssel = data-i im HTML); gemeinsame Logik aus ../lern.js.
+  Regeln und Aufbau der ganzen Website: siehe AGENTS.md im Hauptordner.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Das Unterstützer-Riff · Bitcoin Voyage</title>
+<meta name="description" content="Alle, die Bitcoin Voyage unterstützen und es kostenlos für alle halten. Jede Perle ist ein Unterstützer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Das Unterstützer-Riff · Bitcoin Voyage">
+<meta property="og:description" content="Alle, die Bitcoin Voyage unterstützen und es kostenlos für alle halten.">
+<meta property="og:image" content="https://bitcoinvoyage.de/og/ueber.jpg?v=2">
+<meta property="og:url" content="https://bitcoinvoyage.de/riff/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=151">
+<style>
+/* Das Riff: Tiefsee-Bühne mit Korallen, Leuchtpunkten und Perlen (je Unterstützer eine) */
+.reef{position:relative;overflow:hidden;border-radius:22px;border:3px solid #0d1230;box-shadow:4px 4px 0 #0d1230;min-height:420px;padding:22px 14px 120px;
+  background:radial-gradient(260px 160px at 50% 0%,rgba(127,246,255,.18),transparent 70%),linear-gradient(#0f3f63 0%,#0b2a52 45%,#081a3a 100%)}
+.reef .ray{position:absolute;top:-20px;width:70px;height:340px;background:linear-gradient(rgba(190,240,255,.16),transparent);transform:rotate(14deg);pointer-events:none}
+.reef .bed{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none}
+.reef .bb{position:absolute;bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(190,225,255,.35);animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-480px);opacity:0}}
+.pearls{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 10px}
+.pl{position:relative;width:92px;border:0;background:none;padding:0;cursor:pointer;color:inherit;text-align:center;font:inherit;animation:bob 4s ease-in-out infinite}
+.pl:nth-child(3n){animation-delay:-1.3s}.pl:nth-child(3n+1){animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.pl .sh{display:block;width:76px;height:62px;margin:0 auto}
+.pl b{display:block;margin-top:4px;font:800 13px/1.2 var(--f-body);color:#eaf6ff;word-break:break-word;text-shadow:0 1px 3px #000}
+.pl small{display:block;font-size:11px;color:#9fd8e8}
+.pl.free{cursor:default;opacity:.5;animation:none}
+.pl:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+.pl.on .sh{filter:drop-shadow(0 0 14px rgba(255,236,170,.9))}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.cnt{font:900 15px var(--f-body);text-align:center;margin:0 0 14px;color:#bff3ff;position:relative;z-index:2}
+.sepi{position:absolute;right:8px;bottom:14px;width:96px;height:96px;z-index:3}
+.say{position:absolute;right:96px;bottom:70px;z-index:3;max-width:min(230px,calc(100% - 120px));background:#fff;color:#0d1230;border:3px solid #0d1230;border-radius:14px;box-shadow:3px 3px 0 #0d1230;padding:7px 10px;font:800 13px/1.3 var(--f-body)}
+@media (prefers-reduced-motion:reduce){.pl,.reef .bb{animation:none}}
+.txt p{color:var(--muted);line-height:1.6} .txt b{color:var(--ink)} .txt a{color:var(--gold);font-weight:800}
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{var bl=localStorage.getItem("bv-lang");if(!bl){bl=/^de/i.test(navigator.language||"")?"de":"en";localStorage.setItem("bv-lang",bl)}if(bl==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=25"><\/script>')}}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a data-i="k1" class="back" href="../">← Voyage</a><a data-i="k2" class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <h1 data-i="k3">Das Unterstützer-<span class="btc">Riff</span></h1>
+  <p data-i="k4" class="lead">Bitcoin Voyage ist kostenlos, ohne Werbebanner und ohne Konto. Das geht nur dank der Menschen hier: <b>Jede Perle ist ein Unterstützer.</b> Danke, dass ihr das Riff zum Leuchten bringt!</p>
+
+  <section class="reef" id="reef" aria-label="Unterstützer-Riff">
+    <p class="cnt" id="cnt"></p>
+    <div class="pearls" id="pearls"></div>
+    <div class="legend" id="legend"></div>
+    <div class="say" id="say" aria-live="polite"></div><span class="sepi" id="sepi" aria-hidden="true"></span>
+  </section>
+
+  <section class="card txt"><h2 data-i="k5">Wie komme ich ins Riff?</h2>
+    <p data-i="k6">Unterstütze Bitcoin Voyage mit ein paar Sats und schreib deinen <b>Spitznamen</b> in den Kommentar der Zahlung oder an <a href="mailto:kontakt@bitcoinvoyage.de">kontakt@bitcoinvoyage.de</a>. Ich trage dich von Hand ein, darum kann es ein paar Tage dauern.</p>
+    <p data-i="k7">Es zählt jede Unterstützung, Beträge werden <b>nie angezeigt</b>. Bitte keine echten Namen anderer Personen. Du willst wieder raus? Eine kurze E-Mail genügt.</p></section>
+
+  <section id="spenden" data-spende="kurz"></section>
+</div>
+<script type="application/json" id="i18n">{"_title": "The supporter reef · Bitcoin Voyage", "_desc": "Everyone who supports Bitcoin Voyage and keeps it free for all. Every pearl is a supporter.", "k1": "← Voyage", "k2": "📖 Glossary", "k3": "The supporter <span class=\"btc\">reef<\/span>", "k4": "Bitcoin Voyage is free, without ad banners and without an account. That's only possible thanks to the people here: <b>every pearl is a supporter.<\/b> Thank you for making the reef glow!", "k5": "How do I get into the reef?", "k6": "Support Bitcoin Voyage with a few sats and write your <b>nickname<\/b> in the payment comment or to <a href=\"mailto:kontakt@bitcoinvoyage.de\">kontakt@bitcoinvoyage.de<\/a>. I add you by hand, so it can take a few days.", "k7": "Every bit of support counts, amounts are <b>never shown<\/b>. Please no real names of other people. Want to be removed? A short email is enough."}</script>
+<script src="../lern.js?v=254"></script>
+<script>
+// Riff zeichnen: Perlen aus window.BV_RIFF (lern.js), Korallen-Boden, Blasen, Lichtstrahlen. Namen werden als Text gesetzt (kein HTML).
+(() => {
+  const t = Lern.t, R = window.BV_RIFF || [], $ = id => document.getElementById(id), reef = $("reef");
+  const TIER = {muschel: ["#ff9fc2", t("Muschel", "Shell")], perle: ["#fff6e0", t("Perle", "Pearl")], tiefsee: ["#7ff6ff", t("Perle der Tiefsee", "Pearl of the deep")]};
+  const shell = (c, glow) => `<svg class="sh" viewBox="0 0 100 80"><path d="M50 64 L12 38 Q14 8 50 6 Q86 8 88 38 Z" fill="#3b2a6b" stroke="#0d1230" stroke-width="4" stroke-linejoin="round"/>${[[18, 30], [26, 17], [38, 9], [50, 7], [62, 9], [74, 17], [82, 30]].map(([x, y]) => `<path d="M50 62 L${x} ${y}" stroke="#5c46a0" stroke-width="3" stroke-linecap="round"/>`).join("")}<path d="M14 58 Q50 84 86 58 Q50 70 14 58z" fill="#2a1d52" stroke="#0d1230" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="56" r="14" fill="${c}" stroke="#0d1230" stroke-width="3.5"${glow ? ` style="filter:drop-shadow(0 0 8px ${c})"` : ""}/><circle cx="45" cy="51" r="4.2" fill="#fff" opacity=".85"/></svg>`;
+  // Hintergrund: Lichtstrahlen, Korallen, Blasen
+  [12, 46, 78].forEach((x, i) => reef.insertAdjacentHTML("afterbegin", `<i class="ray" style="left:${x}%;opacity:${.5 + i * .2}"></i>`));
+  reef.insertAdjacentHTML("beforeend", `<svg class="bed" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 V112 Q40 92 80 108 T160 104 T240 110 T320 100 T400 108 V150z" fill="#0b1d3d" stroke="#0d1230" stroke-width="3"/>
+    <path d="M40 112 Q36 80 46 64 M46 64 Q58 52 54 40 M46 80 Q30 70 28 58" stroke="#ff7aa8" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M300 106 Q298 70 310 56 M306 76 Q322 66 326 52 M304 90 Q290 80 286 66" stroke="#ffb35c" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M170 108 q-6 -28 4 -44 q10 16 4 44z M186 108 q4 -36 16 -50 q6 26 -4 50z" fill="#3fbf8f" stroke="#0d1230" stroke-width="3"/>
+    <path d="M360 104 q-4 -22 6 -34 q8 14 2 34z" fill="#3fbf8f" stroke="#0d1230" stroke-width="3"/><circle cx="120" cy="112" r="9" fill="#ffc94d" stroke="#0d1230" stroke-width="3"/><circle cx="240" cy="114" r="7" fill="#b26bff" stroke="#0d1230" stroke-width="3"/></svg>`);
+  for (let i = 0; i < 10; i++) reef.insertAdjacentHTML("beforeend", `<i class="bb" style="left:${(i * 37 + 5) % 100}%;--s:${5 + i % 4 * 3}px;animation-duration:${7 + i % 5 * 2}s;animation-delay:-${i * 1.3}s"></i>`);
+  $("sepi").innerHTML = Lern.art("pk_sepi_hodl");
+  $("legend").innerHTML = Object.values(TIER).map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
+  const box = $("pearls"), say = $("say");
+  if (R.length){
+    $("cnt").textContent = t(`${R.length} ${R.length === 1 ? "Perle leuchtet" : "Perlen leuchten"} im Riff`, `${R.length} ${R.length === 1 ? "pearl glows" : "pearls glow"} in the reef`);
+    R.forEach(([name, tier]) => { const [c, n] = TIER[tier] || TIER.perle, b = document.createElement("button"); b.type = "button"; b.className = "pl";
+      b.innerHTML = shell(c, tier === "tiefsee") + "<b></b><small></small>"; b.querySelector("b").textContent = name; b.querySelector("small").textContent = n;
+      b.onclick = () => { box.querySelectorAll(".pl.on").forEach(x => x.classList.remove("on")); b.classList.add("on"); say.textContent = t(`Danke, ${name}! Deine Perle hält das Riff am Leuchten.`, `Thank you, ${name}! Your pearl keeps the reef glowing.`); Lern.sfx && Lern.sfx("star"); };
+      box.appendChild(b); });
+    say.textContent = t("Tipp eine Perle an!", "Tap a pearl!");
+  } else {
+    $("cnt").textContent = t("Noch ist das Riff ganz neu.", "The reef is still brand new.");
+    for (let i = 0; i < 3; i++) box.insertAdjacentHTML("beforeend", `<span class="pl free">${shell("#2c3470")}<b>${t("frei", "free")}</b></span>`);
+    say.textContent = t("Hier ist noch Platz. Wirst du die erste Perle?", "There's still room here. Will you be the first pearl?");
+  }
+})();
+</script>
+</body>
+</html>
