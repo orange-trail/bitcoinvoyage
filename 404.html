@@ -19,11 +19,20 @@
 </head>
 <body>
 <div class="wrap nf">
-  <svg viewBox="0 0 100 100" aria-hidden="true">`<path d="M22 96c0-26 12-40 28-40s28 14 28 40z" fill="#3a3f5c" stroke="#0d1230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 50c0-22 10-36 22-36s22 14 22 36c0 8-10 12-22 12s-22-4-22-12z" fill="#4b5072" stroke="#0d1230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="50" cy="46" rx="14" ry="13" fill="#141833"/><circle cx="44" cy="45" r="2.6" fill="#ffc94d"/><circle cx="56" cy="45" r="2.6" fill="#ffc94d"/><text x="50" y="88" font-size="18" font-weight="900" text-anchor="middle" fill="#f7931a" font-family="Arial">₿</text></svg>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 96c0-26 12-40 28-40s28 14 28 40z" fill="#3a3f5c" stroke="#0d1230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 50c0-22 10-36 22-36s22 14 22 36c0 8-10 12-22 12s-22-4-22-12z" fill="#4b5072" stroke="#0d1230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="50" cy="46" rx="14" ry="13" fill="#141833"/><circle cx="44" cy="45" r="2.6" fill="#ffc94d"/><circle cx="56" cy="45" r="2.6" fill="#ffc94d"/><text x="50" y="88" font-size="18" font-weight="900" text-anchor="middle" fill="#f7931a" font-family="Arial">₿</text></svg>
   <div class="code">404</div>
   <h1>Hier gibt's keine Bitcoin</h1>
   <p>Diese Seite existiert nicht, oder sie ist umgezogen. Selbst Satoshi findet hier nichts.</p>
   <div class="acts"><a class="btn" href="/">🗺️ Zum Lernpfad</a><a class="btn ghost" href="/lexikon/">📖 Lexikon</a></div>
 </div>
+<script>
+// Englisch, wenn gewählt (oder beim ersten Besuch ein nicht-deutscher Browser)
+(function(){ var l = ""; try { l = localStorage.getItem("bv-lang") || ""; } catch(e){}
+  if (l ? l !== "en" : /^de/i.test(navigator.language || "de")) return;
+  document.documentElement.lang = "en"; document.title = "Page not found · Bitcoin Voyage";
+  document.querySelector("h1").textContent = "No bitcoin here";
+  document.querySelector(".nf p").textContent = "This page doesn't exist, or it has moved. Even Satoshi can't find anything here.";
+  var a = document.querySelectorAll(".acts a"); a[0].textContent = "🗺️ To the learning path"; a[1].textContent = "📖 Glossary"; })();
+</script>
 </body>
 </html>

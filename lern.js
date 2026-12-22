@@ -544,7 +544,7 @@ const Lern = (() => {
   };
   function intro(){
     const I = INTRO[here], h = document.querySelector("h1"); if (!I || !h) return;
-    const st = document.createElement("div"); st.className = `scn intro ${I[0]}`; st.setAttribute("aria-hidden", "true"); st.title = "Nochmal abspielen";
+    const st = document.createElement("div"); st.className = `scn intro ${I[0]}`; st.setAttribute("aria-hidden", "true"); st.title = t("Nochmal abspielen", "Play again");
     const play = () => { st.innerHTML = `<span class="say">${I[1]}</span>` + I[2]; };
     play(); st.onclick = play; h.parentElement.after(st);
   }
@@ -658,7 +658,7 @@ const Lern = (() => {
     const bg = document.createElement("div"); bg.className = "bossbg";
     let i = 0, hp = HP, lives = LIVES, tl = 0, timer = 0, lock = false, combo = 0, miss = 0, gone = false;
     const mixQ = a => [...a].sort(() => Math.random() - .5), order = fin ? [...mixQ(MYTHS.flatMap(w => mixQ(w).slice(0, 2))), FINALM] : mixQ(Q).slice(0, 5);
-    bg.innerHTML = `<div class="boss" role="dialog" aria-label="Boss-Kampf gegen ${name}" style="--c1:${c1};--c2:${c2}">
+    bg.innerHTML = `<div class="boss" role="dialog" aria-label="${t("Boss-Kampf gegen", "Boss fight against")} ${name}" style="--c1:${c1};--c2:${c2}">
       <div class="bt"><span class="bnum">${fin ? "ENDBOSS" : "BOSS " + (k + 1)}</span><b class="bname">${first ? "???" : name}</b><button class="bx" type="button" aria-label="${t("Schließen", "Close")}">×</button></div>
       <div class="arena"><div class="rays"></div>
         <div class="bhp">${fin ? '<b class="zw">ZWEIFEL</b>' : ""}<div class="hp"><i class="gh"></i><i class="cur"></i></div><small>${"<s></s>".repeat(HP)}</small></div>
