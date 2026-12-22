@@ -94,12 +94,12 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .mapw .wave{animation:wave 3s ease-in-out infinite}
 .mapw .school{animation:school linear infinite} @keyframes school{from{transform:translateX(-90px)}to{transform:translateX(calc(var(--mw) + 40px))}} @keyframes wave{50%{transform:translateX(-10px)}}
 @media (prefers-reduced-motion:reduce){ .mapw .school{display:none} .mapw .bub,.mapw .kelp,.mapw .ray,.mapw .flow,.mapw .wave,.mapw .mboss{animation:none} .mapw .bub{display:none} }
-.mapw .fogd{animation:fogd 14s ease-in-out infinite alternate} @keyframes fogd{to{transform:translateX(18px)}}
+/* Beim Scrollen der Karte stehen alle Animationen kurz still: sonst muss das Handy die riesige Karte ständig neu malen (Flackern, fehlende Teile) */
+.mapw.scr *,.mapw.off *{animation-play-state:paused!important}
 .mapw .fog.lift{animation:fogup 2.4s ease-in 1.1s forwards} @keyframes fogup{to{opacity:0;transform:translateY(-30px)}}
 .mapw .cseg{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:cseg 2.4s cubic-bezier(.5,0,.3,1) .4s forwards} @keyframes cseg{to{stroke-dashoffset:0}}
 .mapw .cwait .cseg,.mapw .cwait .cpk,.mapw .cwait .cmsg,.mapw .cwait .fog.lift{animation-play-state:paused}
 .mapw .cmsg{opacity:0;animation:cpk .5s 2.8s forwards} .mapw .cpk{opacity:0;animation:cpk .3s .4s forwards} @keyframes cpk{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){ .mapw .fogd{animation:none} }
 .mapw .bob{animation:mbob 1.4s ease-in-out infinite} @keyframes mbob{50%{transform:translateY(-5px)}}
 .mapw .flag{transform-box:fill-box;transform-origin:0 50%;animation:mflag 1.8s ease-in-out infinite} @keyframes mflag{50%{transform:scaleX(.82) skewY(4deg)}}
 .mapw{margin-top:10px;height:72vh;max-height:72vh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;border:3px solid #0d1230;box-shadow:4px 4px 0 #0d1230;background:#0b0f2a;scroll-behavior:smooth}
@@ -523,6 +523,10 @@ html.noscroll{overflow:hidden}
 
   // ---------- Pfad-Ansicht: Lernpfad als Berg mit Profi-Abzweigungen ----------
   const sec = document.querySelector(".card.path"), mapw = document.getElementById("mapw");
+  // Karte: Animationen pausieren beim Scrollen (Karte und Seite) und wenn die Karte nicht zu sehen ist
+  { let tm = 0; const still = () => { mapw.classList.add("scr"); clearTimeout(tm); tm = setTimeout(() => mapw.classList.remove("scr"), 220); };
+    mapw.addEventListener("scroll", still, {passive: true}); addEventListener("scroll", () => { if (!mapw.hidden) still(); }, {passive: true});
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => mapw.classList.toggle("off", !e.isIntersecting))).observe(mapw); }
   let view = "map"; try { view = localStorage.getItem("satsland-view") || "map"; } catch(e){}
   let celDone = false;
   function drawMap(first){
@@ -625,9 +629,9 @@ html.noscroll{overflow:hidden}
     const trLab = () => { let o = false; try { o = !!(JSON.parse(localStorage.getItem("satsland-tresor")) || {}).open; } catch(e){} return o ? Lern.t("🏆 Tresor geknackt", "🏆 Vault cracked") : Lern.bossWon().f ? Lern.t("🗝️ Jetzt: Tresor knacken", "🗝️ Now: crack the vault") : Lern.t("🔒 Danach: der Tresor", "🔒 Then: the vault"); };
     // Nebel über Welten, deren Weg noch nicht frei ist (Boss davor nicht besiegt). Nur Stimmung: alles bleibt antippbar.
     const fogBand = (k, cls) => { const a0 = L.CHAPTERS.slice(0, k).reduce((n, c) => n + c[3].length + 1, 0), a1 = a0 + L.CHAPTERS[k][3].length, top = y(a1) - R - 70, bot = y(a0 - 1) - R - 24;
-      let f = ""; for (let m = 0; m < 7; m++){ const fx = W * ((m * .37 + .1) % 1), fy = top + (bot - top) * ((m * .29 + .15) % 1); f += `<ellipse cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" rx="${(W * .38).toFixed(0)}" ry="${(52 + m % 3 * 18)}" fill="#dfe8ff" opacity="${.1 + (m % 3) * .035}"/>`; }
-      return `<g class="fog ${cls || ""}" aria-hidden="true" pointer-events="none"><rect x="0" y="${top}" width="${W}" height="${bot - top}" fill="url(#mfog)"/><g class="fogd" filter="url(#fogb)">${f}</g></g>`; };
-    g += `<defs><linearGradient id="mfog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdcff" stop-opacity="0"/><stop offset=".25" stop-color="#cfdcff" stop-opacity=".16"/><stop offset=".75" stop-color="#cfdcff" stop-opacity=".16"/><stop offset="1" stop-color="#cfdcff" stop-opacity="0"/></linearGradient><filter id="fogb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>`;
+      let f = ""; for (let m = 0; m < 7; m++){ const fx = W * ((m * .37 + .1) % 1), fy = top + (bot - top) * ((m * .29 + .15) % 1); f += `<ellipse cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" rx="${(W * .46).toFixed(0)}" ry="${(70 + m % 3 * 22)}" fill="url(#mfogE)" opacity="${.55 + (m % 3) * .2}"/>`; }
+      return `<g class="fog ${cls || ""}" aria-hidden="true" pointer-events="none"><rect x="0" y="${top}" width="${W}" height="${bot - top}" fill="url(#mfog)"/><g>${f}</g></g>`; };
+    g += `<defs><linearGradient id="mfog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdcff" stop-opacity="0"/><stop offset=".25" stop-color="#cfdcff" stop-opacity=".16"/><stop offset=".75" stop-color="#cfdcff" stop-opacity=".16"/><stop offset="1" stop-color="#cfdcff" stop-opacity="0"/></linearGradient><radialGradient id="mfogE"><stop offset="0" stop-color="#dfe8ff" stop-opacity=".22"/><stop offset=".6" stop-color="#dfe8ff" stop-opacity=".1"/><stop offset="1" stop-color="#dfe8ff" stop-opacity="0"/></radialGradient></defs>`;
     for (let k = 1; k < 6; k++) if (!won[k - 1]) g += fogBand(k);
     // Gerade einen Welt-Boss besiegt? Dann leuchtet die Strömung zur nächsten Welt auf, Sepi gleitet mit, der Nebel hebt sich (einmal pro Boss)
     let cel = null, celG = ""; try { const seenW = JSON.parse(localStorage.getItem("satsland-flow") || "null"), nowW = [0, 1, 2, 3, 4, 5].filter(k => won[k]);
