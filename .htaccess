@@ -1,0 +1,54 @@
+# Bitcoin Voyage – Server-Regeln für netcup (Apache). Auf GitHub Pages wird diese Datei ignoriert.
+# Ziel: verhält sich wie GitHub Pages (eigene 404-Seite, Ordner mit /), plus Sicherheits-Header und sinnvolles Caching.
+
+ErrorDocument 404 /404.html
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # www → ohne www, http → https (nur wenn ein Zertifikat da ist, Plesk leitet zusätzlich um)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP_HOST} ^bitcoinvoyage\.de$ [NC]
+  RewriteRule ^ https://bitcoinvoyage.de%{REQUEST_URI} [R=301,L]
+  # Interne Dateien nicht ausliefern
+  RewriteRule ^(\.git|AGENTS\.md|README\.md|CNAME)(/|$) - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
+# Caching: Seiten und Service-Worker immer frisch, Bilder/Schriften lange (CSS/JS haben ?v=-Versionen)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/manifest+json "access plus 1 day"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType audio/mpeg "access plus 30 days"
+</IfModule>
+<FilesMatch "^(sw\.js|.*\.html)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
