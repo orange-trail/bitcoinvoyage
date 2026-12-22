@@ -105,7 +105,7 @@ Wichtige `localStorage`-Schlüssel: `bv-lang` (de/en), `bv-bew` (eigene Level-Be
 - Gezählt wird **auf dem Server** aus den Plesk-Zugriffsprotokollen (`logs.php` im privaten Repository,
   stündlich und beim Öffnen des Dashboards auf `stats.bitcoinvoyage.de`). Im Browser läuft dafür **kein Skript**,
   es gibt deshalb **keine Einwilligungsfrage** (Rechtsgrundlage: berechtigtes Interesse).
-- Gespeichert werden nur Tagessummen (Seiten, Besuche = Einstieg von außen, Herkunfts-Domain, `?von=`-Kennung,
+- Gespeichert werden nur Tagessummen (Seiten, Besuche = Aufrufe eines Geräts ohne 30 Min. Pause, Neuladen zählt nicht, Herkunfts-Domain, `?von=`-Kennung,
   Geräteart aus dem User-Agent, Uhrzeit, 404-Adressen). Keine IP-Adressen, keine Profile. Bots werden ausgefiltert.
 - Der Service Worker lädt Seiten vorab mit `?sw=1`; diese Abrufe zählt die Auswertung nicht.
 - Einzige Übertragung aus dem Browser: Level-Bewertung 👍/👎 (`bvCount.rate`), nur beim Antippen.
