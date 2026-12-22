@@ -1553,8 +1553,9 @@ const bvCount = (function(){
         const c = (new URLSearchParams(location.search).get("von") || "").toLowerCase(); if (/^[a-z0-9-]{1,30}$/.test(c)) q.c = c; } // Kampagne: ?von=insta
       const w = Math.min(screen.width || innerWidth, screen.height || innerHeight); q.d = matchMedia("(pointer:fine)").matches ? "d" : w < 600 ? "m" : "t";
       q.l = typeof Lern !== "undefined" && Lern.EN ? "en" : "de"; }
+    // Per sendBeacon (Fallback Bild), damit der Aufruf auch beim sofortigen Weiterklicken ankommt
     q.rnd = Math.random().toString(36).slice(2); const url = "https://stats.bitcoinvoyage.de/count.php?" + new URLSearchParams(q);
-    if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; // Beacon kommt auch an, wenn sofort weitergeklickt wird } catch(e){} };
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; } catch(e){} };
   const id = location.pathname.split("/").filter(Boolean)[0] || "", w = world(id);
   // Neu laden und Vor/Zurück zählen nicht (weder Aufruf noch Besuch). Nach "Ja" wird die aktuelle Seite als Besuch nachgezählt.
   let nav = "", sent = false; try { nav = (performance.getEntriesByType("navigation")[0] || {}).type || ""; } catch(e){}
