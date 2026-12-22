@@ -38,7 +38,7 @@
 .pl .sh{display:block;width:76px;height:62px;margin:0 auto}
 .pl b{display:block;margin-top:4px;font:800 13px/1.2 var(--f-body);color:#eaf6ff;word-break:break-word;text-shadow:0 1px 3px #000}
 .pl small{display:block;font-size:11px;color:#9fd8e8}
-.pl.free{cursor:default;opacity:.5;animation:none}
+.pl.free{cursor:default;animation:none} .pl.free .sh{opacity:.85} .pl.free b{color:#bff3ff;font-weight:700;opacity:.9}
 .pl:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
 .pl.on .sh{filter:drop-shadow(0 0 14px rgba(255,236,170,.9))}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:12px 0 0;font-size:13px;color:var(--muted)}
@@ -98,7 +98,7 @@
     say.textContent = t("Tipp eine Perle an!", "Tap a pearl!");
   } else {
     $("cnt").textContent = t("Noch ist das Riff ganz neu.", "The reef is still brand new.");
-    for (let i = 0; i < 3; i++) box.insertAdjacentHTML("beforeend", `<span class="pl free">${shell("#2c3470")}<b>${t("frei", "free")}</b></span>`);
+    for (let i = 0; i < 3; i++) box.insertAdjacentHTML("beforeend", `<span class="pl free">${shell("#8fa3d6")}<b>${t("noch frei", "still free")}</b></span>`);
     say.textContent = t("Hier ist noch Platz. Wirst du die erste Perle?", "There's still room here. Will you be the first pearl?");
   }
 })();
