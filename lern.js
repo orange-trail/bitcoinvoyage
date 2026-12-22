@@ -989,9 +989,10 @@ const Lern = (() => {
   const FILM = [
     () => { noise(2.4, .07, 0, 300, 900, "lowpass", .5, 1.1); whale(.4); [1568, 2093, 2637].forEach((f, i) => tone(f, .5, "sine", .035, 1.2 + i * .09)); },
     () => { noise(.45, .09, 0, 400, 3500, "bandpass", 1.2, .15); bubbles(10, .2); [784, 880, 1047, 1175, 1319, 1568].forEach((f, i) => tone(f, .35, "sine", .045, .9 + i * .14)); },
-    () => { tone(95, 1.1, "sine", .2, 0, 32); noise(1.2, .12, 0, 1800, 120, "lowpass", .9, .01); [110, 116.5, 164.8].forEach(f => tone(f, 1.8, "sawtooth", .03, .35, f * .97)); tone(1760, .12, "square", .025, 1.05); tone(1760, .12, "square", .025, 1.25); },
     () => { [523, 659, 784, 988].forEach((f, i) => { tone(f, .14, "triangle", .07, .3 + i * .45, f * 1.5); bubbles(2, .32 + i * .45, .03); }); whale(2.15, .1); noise(.6, .08, 2.6, 2500, 600, "bandpass", .8, .02); },
-    () => { noise(1.4, .06, 0, 200, 2400, "lowpass", .6, 1); [523, 659, 784, 1047].forEach((f, i) => tone(f, .32, "triangle", .1, .5 + i * .12)); [523, 659, 784, 1047].forEach(f => tone(f, 1.6, "triangle", .05, 1.05)); [2093, 2637, 3136].forEach((f, i) => tone(f, .25, "sine", .03, 1.2 + i * .07)); }];
+    () => { tone(95, 1.1, "sine", .2, 0, 32); noise(1.2, .12, 0, 1800, 120, "lowpass", .9, .01); [110, 116.5, 164.8].forEach(f => tone(f, 1.8, "sawtooth", .03, .35, f * .97)); tone(1760, .12, "square", .025, 1.05); tone(1760, .12, "square", .025, 1.25); },
+    () => { noise(1.4, .06, 0, 200, 2400, "lowpass", .6, 1); [523, 659, 784, 1047].forEach((f, i) => tone(f, .32, "triangle", .1, .5 + i * .12)); [523, 659, 784, 1047].forEach(f => tone(f, 1.6, "triangle", .05, 1.05)); [2093, 2637, 3136].forEach((f, i) => tone(f, .25, "sine", .03, 1.2 + i * .07)); }
+  ];
   // Outro-Film (Tresor): Index 10–15
   Object.assign(FILM, {
     10: () => { noise(6, .06, 0, 250, 700, "lowpass", .5, 1.4); [523, 587, 659, 784, 880, 1047].forEach((f, i) => { tone(f, .9, "sine", .06, .7 + i * .62); tone(f * 2, .4, "sine", .02, .72 + i * .62); bubbles(2, .75 + i * .62, .025); }); whale(4.6, .08); },
