@@ -36,6 +36,7 @@ ohne Framework, ohne Server-Code, ohne Cookies. Fortschritt liegt nur im `localS
 | `og/` | Vorschaubilder für geteilte Links (automatisch erzeugt) |
 | `impressum/`, `datenschutz/`, `ueber/`, `faq/` | Rechtliches und Infos |
 | `ausruestung/`, `kaufen/`, `tresor/`, `kurzweg/`, `lexikon/` | Seiten ohne Level-Quiz bzw. Sonderseiten |
+| `riff/` | Unterstützer-Riff: Perlen mit Spitznamen der Unterstützer. Namen in `const RIFF` (lern.js, Abschnitt 10), nur mit Zustimmung; ab 3 Einträgen automatisch verlinkt |
 | `dev/` | Interne Vorschau-Dateien (nur über das DEV-Menü verlinkt; nach dem Start per `robots.txt` gesperrt) |
 | `robots.txt` | Bis zum Start: ganze Seite für Suchmaschinen gesperrt (zusätzlich `noindex` in jeder Seite) |
 | `.well-known/security.txt` | Kontakt für Sicherheitsmeldungen |
