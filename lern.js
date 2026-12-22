@@ -139,6 +139,7 @@ const Lern = (() => {
     function finish(){
       const right = Object.values(answered).filter(Boolean).length, s = load(), before = level(count(s)), first = !done(s, id);
       s[id] = Object.assign({}, s[id], {quiz: Math.max(right, (s[id] && s[id].quiz) || 0), total: QUIZ.length}); save(s);
+      try { localStorage.setItem(DK, JSON.stringify(active())); } catch(e){}   // ein geschafftes Level zählt für die Serie
       const after = level(count(s));
       res.hidden = false; res.textContent = `${"⭐".repeat(right)}${"☆".repeat(QUIZ.length - right)}  ${t(`${right} von ${QUIZ.length} richtig.`, `${right} of ${QUIZ.length} correct.`)} ${done(load(), id) ? t("✓ Dieses Level ist in deinem Lernpfad abgehakt.", "✓ This level is ticked off in your learning path.") : t("Ab 1 richtigen Antwort ist das Level abgehakt.", "With 1 correct answer the level is ticked off.")}`;
       if (new Date().getHours() < 4){ const tt = tget(); tt.owl = 1; tset(tt); }
@@ -345,18 +346,20 @@ const Lern = (() => {
   if (X.daily) X.daily.forEach((d, i) => { DAILY[i][0] = d[0]; DAILY[i][1] = d[1]; DAILY[i][3] = d[2]; });
   const DK = "satsland-daily", ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), today = () => ymd(new Date());
   const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); };
+  // Serie: zählt jeden Tag, an dem du ein Level schaffst ODER die Tagesfrage beantwortest. last = letzter aktiver Tag, q = Tag der Tagesfrage
   function streak(){ let d = {}; try { d = JSON.parse(localStorage.getItem(DK)) || {}; } catch(e){}
+    if (d.q == null && d.ok != null) d.q = d.last;   // alte Daten: last war der Tag der Tagesfrage
     if (d.last !== today() && d.last !== yesterday()) d.streak = 0; return d; }
+  function active(s = streak()){ if (s.last !== today()){ s.streak = (s.last === yesterday() ? s.streak || 0 : 0) + 1; s.best = Math.max(s.best || 0, s.streak); s.last = today(); } return s; }
   function daily(box){
-    const day = Math.floor(new Date(today()).getTime()/864e5), [q, opts, ok, why] = DAILY[day % DAILY.length], d = streak(), doneToday = d.last === today();
+    const day = Math.floor(new Date(today()).getTime()/864e5), [q, opts, ok, why] = DAILY[day % DAILY.length], d = streak(), doneToday = d.q === today();
     const order = opts.map((o, i) => [((day*7 + i*13) % 11), i, o]).sort((a, b) => a[0] - b[0]);
     box.innerHTML = `<div class="dh"><span class="fl ${d.streak ? "on" : ""}">🔥 <b>${d.streak || 0}</b></span><span>${EN ? (d.streak === 1 ? "day" : "days") + " in a row" + (d.best ? " · best " + d.best : "") : `Tag${d.streak === 1 ? "" : "e"} in Folge${d.best ? ` · Rekord ${d.best}` : ""}`}</span></div>
       <p class="dq">${q}</p><div class="opts">${order.map(([, i, o]) => `<button type="button" data-i="${i}" ${doneToday ? "disabled" : ""} class="${doneToday && i === ok ? "ok" : ""}">${o}</button>`).join("")}</div>
       <p class="why" ${doneToday ? "" : "hidden"}>${doneToday ? (d.ok ? t("✓ Heute geschafft! ", "✓ Done for today! ") : t("Heute war's knapp. ", "Close one today. ")) + why + t(" Morgen gibt's eine neue Frage.", " A new question tomorrow.") : ""}</p>`;
     if (doneToday) return;
     box.querySelector(".opts").onclick = e => { const b = e.target.closest("button"); if (!b) return;
-      const right = +b.dataset.i === ok, s = streak();
-      s.streak = (s.last === yesterday() ? s.streak || 0 : 0) + 1; s.best = Math.max(s.best || 0, s.streak); s.last = today(); s.ok = right;
+      const right = +b.dataset.i === ok, s = active(); s.q = today(); s.ok = right;
       try { localStorage.setItem(DK, JSON.stringify(s)); } catch(e){}
       daily(box); if (!right) box.querySelector(`[data-i="${b.dataset.i}"]`).classList.add("no");
       if ([3, 7, 14, 30, 100].includes(s.streak)){ confetti(); toast(`🔥 ${s.streak} Tage in Folge! Weiter so.`); }
@@ -461,7 +464,8 @@ const Lern = (() => {
     g.querySelector(".gb span").onclick = () => g.classList.remove("talk");   // Antippen schließt die Blase
     // Jeder Tipp kommt nur beim ersten Besuch der Seite von selbst, danach nur auf Antippen
     let seen = []; try { seen = JSON.parse(localStorage.getItem("satsland-tipseen")) || []; } catch(e){}
-    if ((here || home) && !seen.includes(here)) setTimeout(() => { if (document.querySelector(".intro")) return; say(tip(), 5500); try { localStorage.setItem("satsland-tipseen", JSON.stringify(seen.concat(here))); } catch(e){} }, 900);
+    if ((here || home) && !seen.includes(here)) setTimeout(() => { if (document.querySelector(".intro")) return; say(tip(), 5500); { const y0 = scrollY, off = () => { if (Math.abs(scrollY - y0) > 40){ g.classList.remove("talk"); removeEventListener("scroll", off); } }; addEventListener("scroll", off, {passive: true}); setTimeout(() => removeEventListener("scroll", off), 6000); }   // Wer weiterliest, dem steht die Blase nicht im Weg
+      try { localStorage.setItem("satsland-tipseen", JSON.stringify(seen.concat(here))); } catch(e){} }, 900);
   }
   // Sepi hüpft vor Freude: Rangaufstieg, Boss besiegt
   function hop(){ const g = document.querySelector(".guide .gs"); if (!g || window.__sweep) return; g.classList.remove("grow2"); void g.offsetWidth; g.classList.add("grow2"); }
@@ -854,8 +858,8 @@ const Lern = (() => {
     ["🎯", "Fehlerlos", "Ein Welt-Quiz ohne Fehler geschafft", (s) => PATH.some(([id]) => s[id] && s[id].quiz && s[id].quiz === s[id].total)],
     ["💎", "Perfektionist", "Alle Welt-Quizze ohne Fehler", (s) => PATH.every(([id]) => s[id] && s[id].quiz && s[id].quiz === s[id].total)],
     ["🍕", "Pizza-Kenner", "Die Zeitreise geschafft", (s) => done(s, "geschichte")],
-    ["🔥", "Funkenschlag", "3 Tage Tages-Challenge in Folge", (s, d) => (d.best || 0) >= 3],
-    ["☄️", "Dauerbrenner", "7 Tage Tages-Challenge in Folge", (s, d) => (d.best || 0) >= 7],
+    ["🔥", "Funkenschlag", "3 Tage in Folge dabei", (s, d) => (d.best || 0) >= 3],
+    ["☄️", "Dauerbrenner", "7 Tage in Folge dabei", (s, d) => (d.best || 0) >= 7],
     ["⚔️", "Bossjäger", "Den ersten Boss besiegt", (s, d, b) => BOSSES.some((x, k) => b[k])],
     ["✨", "Glanzsammler", "3 Glanz-Bosskarten", (s, d, b) => BOSSES.filter((x, k) => b[k] === "perfect").length >= 3],
     ["🏆", "Bezwinger", "Alle Welt-Bosse besiegt", (s, d, b) => BOSSES.every((x, k) => b[k])],
@@ -1212,8 +1216,10 @@ const Lern = (() => {
     if (!here && PAGE[pgId]){ const h = document.querySelector("h1"); if (h && !(h.previousElementSibling && h.previousElementSibling.matches(".wico"))){ const i = document.createElement("span"); i.className = "wico"; i.setAttribute("aria-hidden", "true"); i.innerHTML = art(PAGE[pgId]); h.before(i); } }
     if (here && CARD[here]){ const h = document.querySelector("h1"); if (h && !h.previousElementSibling){ const i = document.createElement("span"); i.className = "wico"; i.setAttribute("aria-hidden", "true"); i.innerHTML = art(CARD[here]); h.before(i);
       const pk = proOf(here), k = pk >= 0 ? pk : chapterOf(here), c = CHAPTERS[k], p = document.createElement("p"); p.className = "chap"; const mn = MIN[here] ? ` · ⏱ ${t(`ca. ${MIN[here]} Min.`, `approx. ${MIN[here]} min`)}` : "";
+      // Name wie auf der Karte, falls die Überschrift anders lautet (z. B. Karte „Tausch-Insel“, Überschrift „Was ist Geld?“)
+      const tn = TITLES[here] && TITLES[here][0], nm = tn && !h.textContent.toLowerCase().replace(/[^a-z0-9äöüß]/g, "").includes(tn.toLowerCase().replace(/[^a-z0-9äöüß]/g, "")) ? ` · <b>${tn}</b>` : "";
       p.innerHTML = pk >= 0 ? `<span class="cw">🔬 ${t("Profi-Pfad", "Pro path")} · ${t("Welt", "World")} ${k + 1}</span><span class="cm">${t("Vertiefung", "Deep dive")} ${PRO[k].indexOf(here) + 1}/${PRO[k].length}</span>`
-        : `<span class="cw">${c[0]} ${t("Welt", "World")} ${k + 1} · ${c[1]}</span><span class="cm">Level ${c[3].indexOf(here) + 1}/${c[3].length}${mn}</span>`; i.after(p); } }
+        : `<span class="cw">${c[0]} ${t("Welt", "World")} ${k + 1} · ${c[1]}</span><span class="cm">Level ${c[3].indexOf(here) + 1}/${c[3].length}${nm}${mn}</span>`; i.after(p); } }
   }
 
   // SHA-256, synchron (für Blockchain und Mining: schnell genug für viele Versuche pro Bild)

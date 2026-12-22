@@ -184,7 +184,7 @@ window.BV_EN = {
   ],
   titleList: [
     ["Explorer", "Visited every world at least once"], ["Flawless", "Finished a world quiz without mistakes"], ["Perfectionist", "All world quizzes without mistakes"],
-    ["Pizza connoisseur", "Finished the time travel"], ["Spark", "Daily challenge 3 days in a row"], ["Evergreen", "Daily challenge 7 days in a row"],
+    ["Pizza connoisseur", "Finished the time travel"], ["Spark", "3 days in a row"], ["Evergreen", "7 days in a row"],
     ["Boss hunter", "Defeated the first boss"], ["Shine collector", "3 shiny boss cards"], ["Conqueror", "Defeated all world bosses"],
     ["Satoshi's heir", "Defeated the final boss"], ["Globetrotter", "Finished all worlds"], ["Vocabulary", "Looked up 10 terms in the glossary"],
     ["Tinkerer", "Finished the first pro deep dive"], ["Cypherpunk", "Finished all pro deep dives"], ["Whitepaper reader", "Read all 13 sections of the whitepaper"],

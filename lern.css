@@ -563,7 +563,7 @@ html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 @keyframes seab{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-110vh) translateX(18px);opacity:0}}
 .deepsea .lum{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#7ff6ff;box-shadow:0 0 8px 2px rgba(127,246,255,.7);opacity:.15;animation:seal ease-in-out infinite}
 .deepsea .lum:nth-child(3n){background:#9dffb8;box-shadow:0 0 8px 2px rgba(157,255,184,.7)}
-@keyframes seal{0%,100%{opacity:.08;transform:translate(0,0)}50%{opacity:.75;transform:translate(10px,-14px)}}
+@keyframes seal{0%,100%{opacity:.06;transform:translate(0,0)}50%{opacity:.4;transform:translate(10px,-14px)}}
 .calm .deepsea{display:none}
 @media (prefers-reduced-motion:reduce){.deepsea i{animation:none;opacity:.25}}
 /* ---------- Rang-Aufstieg ---------- */
@@ -791,3 +791,6 @@ html.calm .jwh,html.calm .jws{animation:none} @media (prefers-reduced-motion:red
 html.calm .road .st.on,html.calm .road .wk{animation:none;transition:none}
 .wico + h1{margin-top:8px}
 .wrap > .wico{margin-bottom:0} .wrap > .wico + h1{margin-top:-6px}
+
+/* Leuchtpunkte im Hintergrund nicht durch Überschrift und Einleitung schimmern lassen */
+.wrap > h1,.wrap > .lead,.wrap > p.lead,.chap{text-shadow:0 0 8px var(--night),0 0 3px var(--night)}
