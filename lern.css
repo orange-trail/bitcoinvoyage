@@ -461,7 +461,7 @@ img.em{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em;margi
 .top .don{height:34px;padding:0 9px;border-color:#f7931a66;color:#ffcf7a}
 .top .don:hover{border-color:#f7931a;background:#f7931a22}
 @media (min-width:700px){.top .don .tlb{display:inline}}
-@media (max-width:460px){.top .lvl > span:not(.li){display:none}}
+@media (max-width:460px){.top .lvl > span:not(.li){display:none} .top .lvl{padding:0 6px}}
 /* Sprach-Schalter DE/EN: orange Kugel gleitet zur gewählten Sprache */
 .top .lng{position:relative;display:inline-flex;align-items:center;flex:none;height:34px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font:900 13px var(--f-num,inherit);letter-spacing:.05em;color:var(--muted);-webkit-tap-highlight-color:transparent}
 .top .lng b{position:relative;z-index:1;width:28px;line-height:26px;text-align:center;transition:color .25s}
