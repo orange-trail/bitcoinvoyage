@@ -1,4 +1,4 @@
-# Bitcoin Voyage – Server-Regeln für netcup (Apache). Auf GitHub Pages wird diese Datei ignoriert.
+# Bitcoin Voyage – Server-Regeln für netcup (Apache).
 # Ziel: verhält sich wie GitHub Pages (eigene 404-Seite, Ordner mit /), plus Sicherheits-Header und sinnvolles Caching.
 
 ErrorDocument 404 /404.html
@@ -14,7 +14,7 @@ DirectoryIndex index.html
   RewriteCond %{HTTP_HOST} ^bitcoinvoyage\.de$ [NC]
   RewriteRule ^ https://bitcoinvoyage.de%{REQUEST_URI} [R=301,L]
   # Interne Dateien nicht ausliefern
-  RewriteRule ^(\.git|AGENTS\.md|README\.md|CNAME)(/|$) - [R=404,L]
+  RewriteRule ^(\.git|AGENTS\.md|README\.md)(/|$) - [R=404,L]
 </IfModule>
 
 <IfModule mod_headers.c>
