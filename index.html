@@ -672,6 +672,7 @@ html.noscroll{overflow:hidden}
       const go = 1100;
       setTimeout(() => { sv.classList.remove("cwait"); const m = document.getElementById("cmo"); m && m.beginElement && setTimeout(() => m.beginElement(), 400); Lern.sfx("star"); setTimeout(() => Lern.sfx("star"), 500); setTimeout(() => Lern.sfx("star"), 1000); }, go);
       setTimeout(() => Lern.sfx("lvl"), go + 2800);
+      setTimeout(() => { sv.classList.remove("cwait"); sv.querySelectorAll(".fog.lift").forEach(f => f.remove()); }, go + 4200);   // Sicherheitsnetz: Nebel ist danach immer weg, auch wenn der Browser die Animation nicht abspielt
       setTimeout(() => { const f = document.getElementById("cflow"); if (f) f.style.opacity = 0; }, go + 6200); }
     const gp = document.getElementById("mgold"); if (gp && first){ gp.style.setProperty("--len", gp.getTotalLength()); gp.style.strokeDasharray = gp.getTotalLength(); }
     const ty = (cur >= N ? peakY : P[cur][1]) * (mapw.clientWidth / W);
