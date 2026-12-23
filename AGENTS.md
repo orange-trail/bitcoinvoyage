@@ -108,7 +108,7 @@ Wichtige `localStorage`-Schlüssel: `bv-lang` (de/en), `bv-bew` (eigene Level-Be
 - Gespeichert werden nur Tagessummen (Seiten, Besuche = Aufrufe eines Geräts ohne 30 Min. Pause, Neuladen zählt nicht, Herkunfts-Domain, `?von=`-Kennung,
   Geräteart aus dem User-Agent, Uhrzeit, 404-Adressen). Keine IP-Adressen, keine Profile. Bots werden ausgefiltert.
 - Der Service Worker lädt Seiten vorab mit `?sw=1`; diese Abrufe zählt die Auswertung nicht.
-- Einzige Übertragung aus dem Browser: Level-Bewertung 👍/👎 (`bvCount.rate`), nur beim Antippen.
+- Übertragungen aus dem Browser: Level-Bewertung 👍/👎 (`bvCount.rate`), nur beim Antippen. Nur auf dem Gerät des Betreibers (Schlüssel `bv-ich` aus dem Dashboard-Link `?ich=`): Abmelde-Signal `count.php?own=` bei jedem Seitenaufruf, damit er nicht mitgezählt wird.
 - Jede Änderung hier muss in der **Datenschutzerklärung (DE und EN)** nachgezogen werden.
 
 ## 9. Feste Regeln (nicht verhandelbar)

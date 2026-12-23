@@ -1544,6 +1544,13 @@ ${HOOK}<p class="spriff">🐚 ${T(`Ab <b>5.000 sats</b> kommst du auf Wunsch mit
 const bvCount = (function(){
   let on = false; try { on = /(^|\.)bitcoinvoyage\.de$/.test(location.hostname) && localStorage.getItem("bv-dev") !== "1";
     ["", "-neu", "-tag", "-woche", "-monat"].forEach(k => localStorage.removeItem("bv-zaehlen" + k)); } catch(e){}   // Reste der früheren Einwilligung aufräumen
+  // Betreiber-Gerät: Der „Zur Website“-Link im Statistik-Dashboard bringt ?ich=<Schlüssel> mit. Der Schlüssel bleibt nur auf diesem Gerät
+  // und meldet es bei jedem Seitenaufruf beim eigenen Zähler ab (auch nach Netzwechsel). Normale Besucher haben keinen Schlüssel: bei ihnen passiert nichts.
+  try { const q = new URLSearchParams(location.search), ich = q.get("ich");
+    if (ich && /^[a-f0-9]{24}$/.test(ich)) { localStorage.setItem("bv-ich", ich); q.delete("ich"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); }
+    const k = localStorage.getItem("bv-ich");
+    if (k && /(^|\.)bitcoinvoyage\.de$/.test(location.hostname)) new Image().src = "https://stats.bitcoinvoyage.de/count.php?own=" + k + "&rnd=" + Math.random().toString(36).slice(2);
+  } catch(e){}
   return {
     rate(lid, up){ if (!on) return; const url = "https://stats.bitcoinvoyage.de/count.php?" + new URLSearchParams({p: "bew/" + lid + "/" + (up ? "gut" : "schlecht"), t: (document.title || "").split(" · ")[0], e: "true", rnd: Math.random().toString(36).slice(2)});
       try { if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; } catch(e){} }
