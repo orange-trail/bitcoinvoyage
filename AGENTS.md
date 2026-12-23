@@ -41,7 +41,7 @@ ausgeliefert wird die Seite vom **netcup-Webspace** (Plesk holt jede Änderung p
 | `riff/` | Unterstützer-Riff: Perlen mit Spitznamen der Unterstützer. Namen in `window.BV_RIFF` (ganz oben in lern.js), nur mit Zustimmung; ab dem ersten Eintrag automatisch verlinkt (Menü und Unterstützungs-Box) |
 | `dev/` | Interne Vorschau-Dateien (nur über das DEV-Menü verlinkt; nach dem Start per `robots.txt` gesperrt) |
 | `.htaccess` | Server-Regeln für netcup (Apache): 404-Seite, Sicherheits-Header, Caching, interne Dateien sperren |
-| `robots.txt` | Bis zum Start: ganze Seite für Suchmaschinen gesperrt (zusätzlich `noindex` in jeder Seite) |
+| `robots.txt` / `sitemap.xml` | Seit dem Start (23.12.2026) für Suchmaschinen freigegeben, nur `/dev/` gesperrt. Neue Seite → in `sitemap.xml` eintragen. `noindex` nur noch auf 404, DEV und Weiterleitungsseiten |
 | `.well-known/security.txt` | Kontakt für Sicherheitsmeldungen |
 
 Werkzeuge (Testskripte, Generatoren für `sw.js`, `suche.js`, `og/`, der eigene Besucherzähler)
@@ -119,7 +119,7 @@ Wichtige `localStorage`-Schlüssel: `bv-lang` (de/en), `bv-bew` (eigene Level-Be
 2. **Keine Anlage- und keine Steuerberatung**, keine Kursprognosen.
 3. **Keine fremden Inhalte übernehmen**; Quellen korrekt angeben.
 4. **Nichts Wichtiges wegkürzen**, wenn vereinfacht wird.
-5. Die Seite bleibt auf **noindex**, bis der Betreiber den Start freigibt.
+5. Die Seite ist seit dem 23.12.2026 öffentlich (für Suchmaschinen freigegeben). Neue echte Seiten ohne `noindex`, Weiterleitungen und DEV mit `noindex`.
 
 ## 10. Änderungen machen – Checkliste
 
