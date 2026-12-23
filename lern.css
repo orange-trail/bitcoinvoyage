@@ -789,3 +789,5 @@ html.calm .road .st.on,html.calm .road .wk{animation:none;transition:none}
 
 /* Hinweis aufs Unterstützer-Riff in der Unterstützen-Box */
 .spende .spriff{font-size:14px;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:rgba(95,211,200,.08);border:1px dashed rgba(95,211,200,.35)}
+/* „Auf einen Blick“-Kasten (Ausrüstung, Erster Kauf) */
+.must{margin:12px 0}.must h2{margin:0 0 8px;font-size:17px}.must ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}.must li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}.must .nr{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:rgba(247,147,26,.18);color:var(--btc)}.must li.opt .nr{background:rgba(143,163,214,.15);color:var(--muted)}.must p{margin:10px 0 0;font-size:14px;color:var(--muted)} .lead b{color:var(--ink)}
