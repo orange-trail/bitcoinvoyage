@@ -94,7 +94,16 @@ const Lern = (() => {
   const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} };
   const done = (s, id) => !!(s[id] && s[id].quiz);
   // Seite als besucht merken
-  function visit(id){ const s = load(); s[id] = Object.assign({}, s[id], {seen: Date.now()}); save(s); proGate(id); }
+  function visit(id){ const s = load(); const fresh = !Object.keys(s).length; s[id] = Object.assign({}, s[id], {seen: Date.now()}); save(s); proGate(id); if (fresh) newbie(id); }
+  // Erster Besuch überhaupt, direkt in einem späteren Level (z. B. über Google): freundlicher Hinweis auf den Anfang – lesen darf man trotzdem
+  function newbie(id){
+    const i = PATH.findIndex(p => p[0] === id), lead = document.querySelector(".lead");
+    if (i < 1 || !lead) return;
+    const d = document.createElement("div"); d.className = "newbie";
+    d.innerHTML = `<span>👋 ${t("Neu hier? Dieses Level baut auf früheren auf. Du kannst hier einfach lesen oder", "New here? This level builds on earlier ones. Feel free to read on, or")} <a href="../${PATH[0][0]}/">${t("ganz vorne starten", "start at the beginning")}</a>.</span><button type="button" aria-label="${t("Schließen", "Close")}">×</button>`;
+    d.querySelector("button").onclick = () => d.remove();
+    lead.after(d);
+  }
   // Profi-Pfad ist erst nach dem Boss der Welt frei: Seite sperren, Querverweise auf gesperrte Vertiefungen entschärfen
   const proOpen = k => !!bossWon()[k] || window.__devAll;
   // Strömungs-Animation auf der Karte: Stand der Boss-Siege früh merken (auf jeder Seite), damit ein späterer Sieg immer erkannt wird
