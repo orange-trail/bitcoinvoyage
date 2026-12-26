@@ -1,8 +1,8 @@
 // Bitcoin Voyage: Offline-Betrieb und Installierbarkeit.
 // Seiten: zuerst das Netz (frisch), bei langsamem oder fehlendem Netz die zuletzt gespeicherte Version.
-const CACHE = "satsland-v537";
+const CACHE = "satsland-v538";
 const PAGES = ["./ableitung/", "./adressen/", "./ausruestung/", "./bahnhof/", "./besitzer/", "./betrug/", "./blockbau/", "./blockchain/", "./cantillon/", "./datenschutz/", "./doppelt/", "./eigenschaften/", "./einrichten/", "./entropie/", "./extraschutz/", "./faq/", "./fomo/", "./geld/", "./geldgeschichte/", "./geldschoepfung/", "./geschichte/", "./goldstandard/", "./halving/", "./hashing/", "./hebel/", "./hyperinflation/", "./impressum/", "./inflation/", "./kaufen/", "./knappheit/", "./konsens/", "./krimis/", "./kritik/", "./krypto/", "./kurven/", "./kurzweg/", "./lexikon/", "./lightning/", "./lnnetz/", "./merkle/", "./mining/", "./mythen/", "./nodes/", "./notfall/", "./offline/", "./privatsphaere/", "./psycho/", "./quanten/", "./reise/", "./riff/", "./risiken/", "./satoshi/", "./schluessel/", "./script/", "./seed/", "./senden/", "./sha256/", "./signaturen/", "./sparplan/", "./start/", "./tresor/", "./ueber/", "./utxo/", "./verbot/", "./verkaufen/", "./vorlaeufer/", "./wallets/", "./wert/", "./whitepaper/", "./zyklen/"];   // alle Level-Seiten: nach dem ersten Besuch im Hintergrund gespeichert
-const CORE = ["./", "./index.html", "./404.html", "./lern.js?v=265", "./lern.css?v=154", "./i18n-en.js?v=25", "./suche.js?v=3", "./bitlib.js?v=24", "./icon-192.png", "./icon-512.png", "./icon.svg", "./manifest.webmanifest"];
+const CORE = ["./", "./index.html", "./404.html", "./lern.js?v=266", "./lern.css?v=154", "./i18n-en.js?v=25", "./suche.js?v=3", "./bitlib.js?v=24", "./icon-192.png", "./icon-512.png", "./icon.svg", "./manifest.webmanifest"];
 // Vorab-Laden mit ?sw=1 markieren, damit die Server-Zählung diese Abrufe nicht als Besuche zählt (gespeichert wird unter der normalen Adresse)
 const pre = (c, u) => fetch(u + (u.includes("?") ? "&" : "?") + "sw=1").then(r => r.ok && c.put(u, r)).catch(() => {});
 self.addEventListener("install", e => {
@@ -21,7 +21,8 @@ const OFF = `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="vi
 <p><a href="/" style="display:inline-block;margin-top:8px;padding:12px 20px;border-radius:14px;background:#f7931a;color:#0d1230;font-weight:800;text-decoration:none">Zur Startseite · Home</a></p></div></body></html>`;
 self.addEventListener("fetch", e => {
   const req = e.request, nav = req.mode === "navigate";
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  const u = new URL(req.url);
+  if (req.method !== "GET" || u.origin !== location.origin || u.pathname === "/hi.txt") return;   // Besucher-Signal nie zwischenspeichern
   const net = (nav ? fetch(req.url, {cache: "no-cache", credentials: "same-origin"}) : fetch(req, {cache: "no-cache"}))
     .then(r => { if (r.ok){ const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return r; });
   const cached = () => caches.match(req).then(r => r || (nav ? new Response(OFF, {headers: {"Content-Type": "text/html; charset=utf-8"}}) : undefined));

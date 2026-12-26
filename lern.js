@@ -1575,3 +1575,9 @@ const bvCount = (function(){
     (document.querySelector("main, .wrap") || document.body).appendChild(p); };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", add) : add();
 })();
+
+// Besucher-Signal für die Statistik: erst nach echtem Tippen/Scrollen (Crawler zählen so nicht mit). Keine Daten, kein Cookie.
+(() => { const t0 = Date.now(), ev = ["pointerdown", "touchstart", "scroll", "keydown"]; let sent = 0;
+  const go = () => { if (sent || Date.now() - t0 < 1500) return; sent = 1; ev.forEach(e => removeEventListener(e, go, true));
+    try { fetch("/hi.txt?" + t0, {cache: "no-store", keepalive: true}).catch(() => {}); } catch (e) {} };
+  ev.forEach(e => addEventListener(e, go, {capture: true, passive: true})); })();
