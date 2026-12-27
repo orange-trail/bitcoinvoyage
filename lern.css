@@ -539,7 +539,7 @@ details.more>.mi{padding:0 14px 14px} details.more>.mi>:first-child{margin-top:0
 
 /* ---------- Tiefe je Welt: je weiter, desto tiefer im Meer ---------- */
 html[data-w] body{background:transparent}
-html[data-w]{background:linear-gradient(180deg,var(--s1) 0,var(--s2) 55%,var(--s3) 100%) fixed #0b0f2a}
+html[data-w]{background:#0b0f2a}html[data-w]::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--s1) 0,var(--s2) 55%,var(--s3) 100%)}/* eigene Ebene statt background-attachment:fixed: Scrollen ohne Neuzeichnen */
 html[data-w="5"]{--s1:#163a66;--s2:#102a55;--s3:#0b1d42}
 html[data-w="4"]{--s1:#14345f;--s2:#0f244d;--s3:#0a183a}
 html[data-w="3"]{--s1:#122d57;--s2:#0d1f45;--s3:#081432}
