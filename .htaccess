@@ -47,6 +47,14 @@ DirectoryIndex index.html
   </IfModule>
 </FilesMatch>
 
+# Nostr-Verifizierung (NIP-05: bitcoinvoyage@bitcoinvoyage.de), Web-Apps brauchen CORS
+<Files "nostr.json">
+  <IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Content-Type "application/json"
+  </IfModule>
+</Files>
+
 AddType application/manifest+json .webmanifest
 AddType font/woff2 .woff2
 <IfModule mod_deflate.c>
