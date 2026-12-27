@@ -157,6 +157,7 @@ const Lern = (() => {
       res.hidden = false; res.textContent = `${"⭐".repeat(right)}${"☆".repeat(QUIZ.length - right)}  ${t(`${right} von ${QUIZ.length} richtig.`, `${right} of ${QUIZ.length} correct.`)} ${done(load(), id) ? t("✓ Dieses Level ist in deinem Lernpfad abgehakt.", "✓ This level is ticked off in your learning path.") : t("Ab 1 richtigen Antwort ist das Level abgehakt.", "With 1 correct answer the level is ticked off.")}`;
       if (new Date().getHours() < 4){ const tt = tget(); tt.owl = 1; tset(tt); }
       badge(); renderNext(id, root); titles();
+      if (first && done(load(), id)){ const c = instCard(count(load())); if (c) (res.closest("details") || res).after(c); }
       setTimeout(() => lvDone(right, QUIZ.length, first, after.name !== before.name ? after : null, after), 700);
       if (after.name !== before.name) setTimeout(() => { const g = document.querySelector(".guide .gs"); hop(); }, 900);
     }
@@ -975,6 +976,23 @@ const Lern = (() => {
       P.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += .15; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c;
         if (p.b){ x.font = `bold ${p.r*3}px sans-serif`; x.fillText("₿", 0, 0); } else x.fillRect(-p.r/2, -p.r/3, p.r, p.r*.6); x.restore(); });
       if (++t < 160) requestAnimationFrame(f); else c.remove(); })();
+  }
+  // App-Hinweis nach dem 1., 3. und 6. geschafften Level: Android/Chrome mit Installieren-Knopf, iPhone/iPad mit Anleitung. „Nein danke“ = nie wieder.
+  let instEv = null; addEventListener("beforeinstallprompt", e => { e.preventDefault(); instEv = e; });
+  function instCard(n){
+    let st = ""; try { st = localStorage.getItem("bv-inst") || ""; } catch(e){}
+    const ua = navigator.userAgent, app = matchMedia("(display-mode: standalone)").matches || navigator.standalone,
+      ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (![1, 3, 6].includes(n) || app || st || (!instEv && !ios)) return null;
+    const d = document.createElement("div"); d.className = "instc";
+    d.innerHTML = `<b>📱 ${t("Sepi als App?", "Sepi as an app?")}</b><p>${ios
+      ? t("Tippe auf <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>. So bist du mit einem Tipp wieder da, und dein Fortschritt bleibt sicher gespeichert.", "Tap <b>Share</b> and then <b>“Add to Home Screen”</b>. You’re back with one tap, and your progress stays safe.")
+      : t("Mit einem Symbol auf dem Startbildschirm bist du mit einem Tipp wieder da. Kostenlos, ohne App-Store, nichts wird hochgeladen.", "With an icon on your home screen you’re back with one tap. Free, no app store, nothing is uploaded.")}</p><div class="acts">${ios ? "" : `<button class="btn" type="button" data-a="i">📲 ${t("Installieren", "Install")}</button>`}<button class="btn ghost" type="button" data-a="n">${ios ? t("Okay", "Okay") : t("Nein danke", "No thanks")}</button></div>`;
+    d.onclick = async e => { const a = e.target.closest("[data-a]"); if (!a) return; const set = v => { try { localStorage.setItem("bv-inst", v); } catch(err){} };
+      if (a.dataset.a === "n"){ set(ios ? "seen" : "no"); d.remove(); return; }
+      if (!instEv) return; instEv.prompt(); const r = await instEv.userChoice; instEv = null;
+      if (r.outcome === "accepted"){ set("ok"); toast(t("📱 Bitcoin Voyage ist jetzt auf deinem Startbildschirm!", "📱 Bitcoin Voyage is now on your home screen!")); } d.remove(); };
+    return d;
   }
   function toast(html){ if (window.__sweep) return; const t = document.createElement("div"); t.className = "toast"; t.innerHTML = html; document.body.appendChild(t); setTimeout(() => t.classList.add("out"), 3400); setTimeout(() => t.remove(), 3900); }
   // ---------- Ton & Vibration (ohne Audio-Dateien, per Web Audio erzeugt; abschaltbar) ----------
