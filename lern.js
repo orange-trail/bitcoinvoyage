@@ -1378,7 +1378,7 @@ document.addEventListener("DOMContentLoaded", () => { try { if (HTMLScriptElemen
     hs.forEach((h, i) => h.style.minHeight = mh[i] + "px"); vs.forEach((v, i) => { v.style.minWidth = Math.ceil(mw[i]) + "px"; v.dataset.tick = 1; });
   }
   addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || (f => f()))(hold, {timeout: 1500}), 60));
-  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(hold, 250); });
+  let t, lw = innerWidth; addEventListener("resize", () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(t); t = setTimeout(hold, 250); });   // Adressleiste beim Scrollen ändert nur die Höhe: dann nichts tun
 })();
 
 // Lebendige Zahlen: Ändert sich ein Wert durch dich (Tippen, Regler), leuchtet er kurz auf
