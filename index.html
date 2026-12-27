@@ -504,11 +504,11 @@ html.noscroll{overflow:hidden}
   });
   document.getElementById("dlyS").textContent = dly.streak ? `🔥 ${dly.streak}` + (dly.q === new Date().toLocaleDateString("sv-SE") ? Lern.t(" · erledigt", " · done") : "") : Lern.t("✨ Neue Frage", "✨ New question");
   document.getElementById("pathCount").innerHTML = ["6 Welten", `${Lern.PATH.length} Level`, "6 Bosse", "👑 Endboss", `🔬 ${Lern.PRO.flat().length} Profi`].map(t => `<span style="white-space:nowrap">${t}</span>`).join(" · ");
-  // Status-Kacheln: Rang, aktuelle Welt, Serie
+  // Status-Kacheln: Rang, aktuelle Welt, Serie (Emoji in eigenem span, damit das Hochzählen nur die Zahl ändert)
   const L = Lern.level(n), nx = Lern.LEVELS.find(l => l[0] > n), lv = Lern.LEVELS.find(l => l[2] === L.name), lo = lv ? lv[0] : 0, pct = nx ? (n - lo) / (nx[0] - lo) * 100 : 100;
   document.getElementById("stats").innerHTML = `<div title="${nx ? Lern.t(`Noch ${nx[0] - n} bis ${nx[2]}`, `${nx[0] - n} more to ${nx[2]}`) : Lern.t("Höchster Rang", "Highest rank")}"><small>Rang</small><span class="lvb"><i>${Lern.art(lv ? lv[3] : "r_sand")}</i><b>${L.name}</b></span><span class="bar"><u style="width:${pct}%"></u></span></div>
     <div title="Geschaffte Level in deiner aktuellen Welt"><small>Welt ${nxCh}</small><b>${Lern.CHAPTERS[nxCh - 1][3].filter(id => Lern.done(s, id)).length}/${Lern.CHAPTERS[nxCh - 1][3].length} <span style="font-size:13px;color:var(--muted)">Level</span></b></div>
-    <button type="button" id="stDl"><small>Serie</small><b>${dly.streak ? "🔥 " + dly.streak : `<span class="s0">🔥 ${Lern.t("Los!", "Go!")}</span>`}</b></button>`;
+    <button type="button" id="stDl"><small>Serie</small><b>${dly.streak ? "<span>🔥</span> " + dly.streak : `<span class="s0">🔥 ${Lern.t("Los!", "Go!")}</span>`}</b></button>`;
   // Zahlen in den Status-Kacheln zählen kurz hoch (nicht bei „Weniger Bewegung“)
   if (n && !document.documentElement.classList.contains("calm") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
     document.querySelectorAll("#stats > :not(:first-child) b").forEach(b => { let t = [...b.childNodes].find(x => x.nodeType === 3 && /\d/.test(x.nodeValue)); if (!t) return;
