@@ -1,4 +1,7 @@
 User-agent: *
 Disallow: /dev/
+# Platzhalter aus Skripten wie ${link} sind keine echten Seiten
+Disallow: /*{
+Disallow: /*%7B
 
 Sitemap: https://bitcoinvoyage.de/sitemap.xml

@@ -111,7 +111,8 @@ function draw(){
   $("track").innerHTML = all.map((_, k) => `<i class="${k < i ? "d" : k === i ? "c" : ""}"></i>`).join("");
   $("st").innerHTML = Lern.t(`<div class="st"><div class="scn ${sky}" aria-hidden="true">${sc}</div><span class="k">Station ${i + 1} von ${all.length}</span><h3>${t}</h3><p>${txt}</p>${lv ? `<div class="live">${lv}</div>` : ""}`, `<div class="st"><div class="scn ${sky}" aria-hidden="true">${sc}</div><span class="k">Stop ${i + 1} of ${all.length}</span><h3>${t}</h3><p>${txt}</p>${lv ? `<div class="live">${lv}</div>` : ""}`)
     + (i === all.length - 1 ? `<div class="conf" id="conf">${[0, 1, 2, 3, 4, 5, 6].map(c => `<span>${c}</span>`).join("")}</div>` : "")
-    + Lern.t(`<a class="lk" href="../${link}">Mehr dazu: ${wn} →</a></div>`, `<a class="lk" href="../${link}">More: ${wn} →</a></div>`);
+    + Lern.t(`<a class="lk" data-lk="${link}">Mehr dazu: ${wn} →</a></div>`, `<a class="lk" data-lk="${link}">More: ${wn} →</a></div>`);
+  const lk = $("st").querySelector(".lk"); if (lk) lk.href = "../" + link;   // Link erst im Skript setzen, damit Google keinen Platzhalter als Adresse liest
   if (i === all.length - 1){ [...$("conf").children].forEach((s, c) => setTimeout(() => s.classList.add("on"), 300 + c*350)); }
   $("prev").disabled = i === 0; $("nextS").textContent = i === all.length - 1 ? Lern.t("Von vorn ↺", "Start over ↺") : Lern.t("Weiter →", "Next →");
 }
