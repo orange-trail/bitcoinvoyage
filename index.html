@@ -106,8 +106,8 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .mapw .cmsg{opacity:0;animation:cpk .5s 2.8s forwards} .mapw .cpk{opacity:0;animation:cpk .3s .4s forwards} @keyframes cpk{to{opacity:1}}
 .mapw .bob{animation:mbob 1.4s ease-in-out infinite} @keyframes mbob{50%{transform:translateY(-5px)}}
 .mapw .flag{transform-box:fill-box;transform-origin:0 50%;animation:mflag 1.8s ease-in-out infinite} @keyframes mflag{50%{transform:scaleX(.82) skewY(4deg)}}
-/* Karte: am Rand scrollt die Seite weiter (kein „Festhängen“), etwas Platz ober-/unterhalb zum Greifen der Seite */
-.mapw{margin-top:10px;height:66vh;max-height:66vh;overflow-y:auto;overscroll-behavior-y:auto;border-radius:18px;border:3px solid #0d1230;box-shadow:4px 4px 0 #0d1230;background:#0b0f2a;scroll-behavior:smooth}
+/* Karte: kein eigener Scrollbereich mehr. Sie bleibt beim Scrollen der Seite stehen (sticky) und fährt dabei von Welt 1 nach oben zur Schatzinsel: nichts kann „festhängen“ */
+.mapw{margin-top:10px;height:66vh;max-height:66vh;overflow:hidden;position:sticky;top:14vh;border-radius:18px;border:3px solid #0d1230;box-shadow:4px 4px 0 #0d1230;background:#0b0f2a} .mtrack{position:relative}
 .mapw svg{display:block;width:100%;height:auto} .mapw svg.min{animation:mapin .35s ease both} @keyframes mapin{from{opacity:0}} .mapw a,.mapw [data-b]{cursor:pointer}
 .mapw a:hover .nb,.mapw [data-b]:hover .nb{stroke:#ffc94d}
 .mapw .curr{animation:mpulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center} @keyframes mpulse{50%{transform:scale(1.12)}}
@@ -244,7 +244,7 @@ html.noscroll{overflow:hidden}
   <section class="card path" aria-labelledby="pth"><div class="ph"><h2 data-i="k6" id="pth">🗺️ Lernpfad</h2><div data-i="k158" class="vsw" id="vsw" role="group" aria-label="Ansicht wählen"><button data-i="k7" type="button" data-v="map">🗺️ Pfad</button><button data-i="k8" type="button" data-v="list">📋 Liste</button><button data-i="k168" type="button" data-v="big">🧭 Überblick</button></div></div>
     <p class="muted pinfo" id="pathCount"></p>
     <div class="next" id="next" hidden></div>
-    <div class="mapw" id="mapw" hidden><div id="map"></div></div>
+    <div class="mtrack" id="mtrack"><div class="mapw" id="mapw" hidden><div id="map"></div></div></div>
     <div id="bigview" hidden></div>
     <details class="kap fold" data-k="1"><summary><span class="cn">1</span><span class="ct"><b data-i="k9">🏦 Geld verstehen</b><small data-i="k10">Was Geld ist, woher es kommt und warum es an Wert verliert.</small></span><span class="cp" data-cnt="1"><i><u></u></i><em></em></span></summary>
       <div class="grid big">
@@ -527,7 +527,14 @@ html.noscroll{overflow:hidden}
   Lern.renderNext("", "");
 
   // ---------- Pfad-Ansicht: Lernpfad als Berg mit Profi-Abzweigungen ----------
-  const sec = document.querySelector(".card.path"), mapw = document.getElementById("mapw");
+  const sec = document.querySelector(".card.path"), mapw = document.getElementById("mapw"), mtrack = document.getElementById("mtrack");
+  // Seite steuert die Karte: Die Spur ist so hoch wie die Karte, die Karte klebt im Bild und wird passend zur Scrollposition verschoben (unten = Welt 1)
+  let mMax = 0, mq = 0;
+  const mTop = () => parseFloat(getComputedStyle(mapw).top) || 0;
+  function mLink(){ if (mapw.hidden || !mMax) return; const p = Math.min(1, Math.max(0, (mTop() - mtrack.getBoundingClientRect().top) / mMax)); mapw.scrollTop = Math.round(mMax * (1 - p)); }
+  function mSize(){ if (mapw.hidden){ mtrack.style.height = ""; return; } mMax = Math.max(0, mapw.scrollHeight - mapw.clientHeight); mtrack.style.height = (mapw.offsetHeight + 10 + mMax) + "px"; mLink(); }
+  const mGo = (t, smooth) => { const p = mMax ? 1 - Math.min(mMax, Math.max(0, t)) / mMax : 0; scrollTo({top: Math.max(0, mtrack.getBoundingClientRect().top + scrollY - mTop() + p * mMax), behavior: smooth ? "smooth" : "auto"}); };
+  addEventListener("scroll", () => { if (!mq) mq = requestAnimationFrame(() => { mq = 0; mLink(); }); }, {passive: true});
   // Karte: Animationen pausieren beim Scrollen (Karte und Seite) und wenn die Karte nicht zu sehen ist
   { let tm = 0; const tog = on => mapw.querySelectorAll(".ml").forEach(e => e.classList.toggle("scr", on)), still = () => { tog(true); clearTimeout(tm); tm = setTimeout(() => tog(false), 220); };
     mapw.addEventListener("scroll", still, {passive: true}); addEventListener("scroll", () => { if (!mapw.hidden) still(); }, {passive: true});
@@ -674,16 +681,14 @@ html.noscroll{overflow:hidden}
       // Erst Seite und Karte zum Boss fahren, dann die Strömung starten (vorher pausiert), damit man sie sicher sieht
       sv.classList.add("cwait"); history.scrollRestoration = "manual";
       const bi2 = nodes.findIndex(n => n.t === "b" && n.k === cel), ny = P[bi2 + 1] ? P[bi2 + 1][1] : peakY;
-      setTimeout(() => { scrollTo({top: Math.max(0, mapw.getBoundingClientRect().top + scrollY - 64), behavior: "smooth"});
-        mapw.scrollTo({top: Math.max(0, ((P[bi2][1] + ny - R - 80) / 2) * (mapw.clientWidth / W) - mapw.clientHeight * .5), behavior: "smooth"}); }, 120);
+      setTimeout(() => mGo(((P[bi2][1] + ny - R - 80) / 2) * (mapw.clientWidth / W) - mapw.clientHeight * .5, true), 120);
       const go = 1100;
       setTimeout(() => { sv.classList.remove("cwait"); const m = document.getElementById("cmo"); m && m.beginElement && setTimeout(() => m.beginElement(), 400); Lern.sfx("star"); setTimeout(() => Lern.sfx("star"), 500); setTimeout(() => Lern.sfx("star"), 1000); }, go);
       setTimeout(() => Lern.sfx("lvl"), go + 2800);
       setTimeout(() => { sv.classList.remove("cwait"); sv.querySelectorAll(".fog.lift").forEach(f => f.remove()); }, go + 4200);   // Sicherheitsnetz: Nebel ist danach immer weg, auch wenn der Browser die Animation nicht abspielt
       setTimeout(() => { const f = document.getElementById("cflow"); if (f) f.style.opacity = 0; }, go + 6200); }
     const gp = document.getElementById("mgold"); if (gp && first){ gp.style.setProperty("--len", gp.getTotalLength()); gp.style.strokeDasharray = gp.getTotalLength(); }
-    const ty = (cur >= N ? peakY : P[cur][1]) * (mapw.clientWidth / W);
-    mapw.style.scrollBehavior = "auto"; mapw.scrollTop = Math.max(0, ty - mapw.clientHeight * .55); mapw.style.scrollBehavior = "";
+    mSize();   // Spurhöhe setzen; Position kommt aus der Seite (Start unten bei Welt 1)
   }
   // Profi-Portal: Vertiefungen als Karte direkt über dem Pfad (statt zur Liste zu springen)
   document.body.insertAdjacentHTML("beforeend", `<div class="mback" id="mback" hidden></div><div class="mpop" id="mpop" role="dialog" aria-modal="true" aria-labelledby="mpT" hidden></div>`);
@@ -703,7 +708,7 @@ html.noscroll{overflow:hidden}
   function setView(v, first){ view = v; try { localStorage.setItem("satsland-view", v); } catch(e){}
     sec.classList.toggle("asmap", v === "map"); mapw.hidden = v !== "map"; sec.classList.toggle("asbig", v === "big"); document.getElementById("bigview").hidden = v !== "big";
     document.querySelectorAll("#vsw [data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
-    if (v === "map") setTimeout(() => requestAnimationFrame(() => drawMap(first)), first ? 260 : 0); }
+    if (v === "map") setTimeout(() => requestAnimationFrame(() => drawMap(first)), first ? 260 : 0); else mSize(); }
   document.getElementById("vsw").onclick = e => { const b = e.target.closest("[data-v]"); if (b) setView(b.dataset.v, true); };
   // Nur bei geänderter Breite neu zeichnen: Auf Handys löst das Ein-/Ausblenden der Adressleiste beim Scrollen ständig „resize“ aus
   let rz, rw = innerWidth; addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (view === "map") drawMap(false); }, 250); });
