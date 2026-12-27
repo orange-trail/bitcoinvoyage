@@ -98,7 +98,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){ .mapw .school{display:none} .mapw .bub,.mapw .kelp,.mapw .ray,.mapw .flow,.mapw .wave,.mapw .mboss{animation:none} .mapw .bub{display:none} }
 /* Beim Scrollen der Karte stehen alle Animationen kurz still: sonst muss das Handy die riesige Karte ständig neu malen (Flackern, fehlende Teile) */
 #map{position:relative} #map .ml{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none} #mbg{z-index:0} #mfx{z-index:2} #mfg{position:relative;z-index:1} #mbg,#mfx,#mfg{will-change:transform}
-#mfg .curr,#mfg .flow,#mfg .flag,#mfg .mboss,#mfg .mboss *,#mfg [class*="ba-"]{animation:none!important} /* Vordergrund bleibt ruhig, Bewegung nur in Hintergrund- und Effekt-Ebene */
+#mfg .curr,#mfg .flag,#mfg .mboss,#mfg .mboss *,#mfg [class*="ba-"]{animation:none!important} /* Vordergrund bleibt ruhig, Bewegung nur in Hintergrund- und Effekt-Ebene */
 .ml.scr *,.mapw.off .ml *{animation-play-state:paused!important}
 .mapw .fog.lift{animation:fogup 2.4s ease-in 1.1s forwards} @keyframes fogup{to{opacity:0;transform:translateY(-30px)}}
 .mapw .cseg{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:cseg 2.4s cubic-bezier(.5,0,.3,1) .4s forwards} @keyframes cseg{to{stroke-dashoffset:0}}
@@ -592,10 +592,10 @@ html.noscroll{overflow:hidden}
       g += `<g class="school" style="--mw:${W}px;animation-duration:${26 + k * 7}s;animation-delay:-${k * 9}s;animation-direction:${k % 2 ? "normal" : "reverse"};opacity:${.55 - k * .08}"><g transform="translate(0 ${y.toFixed(0)}) scale(${k % 2 ? -1 : 1} 1)">${f}</g></g>`; }
     // Ab hier: Vordergrund-Ebene (Weg, Stationen). Hintergrund mit den Deko-Animationen liegt in einer eigenen Ebene,
     // damit der große Vordergrund nicht bei jedem Animationsschritt neu gezeichnet wird (ruckelfreies Scrollen auf Handys)
-    const bgG = g; g = ""; let fx = "";
     // Weg: dunkle Spur, goldener erledigter Teil mit Glühen
     const all = [[P[0][0], P[0][1] + R + 16], ...P, [W / 2, peakY]], done = all.slice(0, Math.min(all.length, cur + 2));
     g += `<path d="${curve(all)}" fill="none" stroke="#06143a" stroke-width="${nar ? 30 : 34}" stroke-linecap="round" opacity=".85"/><path d="${curve(all)}" fill="none" stroke="#1d4f8f" stroke-width="${nar ? 20 : 24}" stroke-linecap="round"/><path class="flow" d="${curve(all)}" fill="none" stroke="#9fd8ff" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round" opacity=".7"/>`;
+    const bgG = g; g = ""; let fx = "";   // Weg samt Strömung noch im Hintergrund (bewegt sich), Gold-Spur und Stationen im ruhigen Vordergrund
     if (done.length > 1) g += `<path d="${curve(done)}" fill="none" stroke="#ffc94d" stroke-width="${nar ? 20 : 24}" stroke-linecap="round" filter="url(#gl)" opacity=".55"/><path class="${first ? "gold" : ""}" id="mgold" d="${curve(done)}" fill="none" stroke="#ffc94d" stroke-width="${nar ? 16 : 19}" stroke-linecap="round"/>`;
     // Kapitel-Karten über die ganze Breite
     let st = 0; L.CHAPTERS.forEach((c, k) => { const i = st; st += c[3].length + 1; const cy = i ? (y(i - 1) - R - 59 + y(i) + R + 8) / 2 : y(0) + R + 50, dn = c[3].filter(id => Lern.done(s, id)).length, all3 = dn === c[3].length, w = W - 28, h = 50;
