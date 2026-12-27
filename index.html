@@ -106,7 +106,8 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .mapw .cmsg{opacity:0;animation:cpk .5s 2.8s forwards} .mapw .cpk{opacity:0;animation:cpk .3s .4s forwards} @keyframes cpk{to{opacity:1}}
 .mapw .bob{animation:mbob 1.4s ease-in-out infinite} @keyframes mbob{50%{transform:translateY(-5px)}}
 .mapw .flag{transform-box:fill-box;transform-origin:0 50%;animation:mflag 1.8s ease-in-out infinite} @keyframes mflag{50%{transform:scaleX(.82) skewY(4deg)}}
-.mapw{margin-top:10px;height:72vh;max-height:72vh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;border:3px solid #0d1230;box-shadow:4px 4px 0 #0d1230;background:#0b0f2a;scroll-behavior:smooth}
+/* Karte: am Rand scrollt die Seite weiter (kein „Festhängen“), etwas Platz ober-/unterhalb zum Greifen der Seite */
+.mapw{margin-top:10px;height:66vh;max-height:66vh;overflow-y:auto;overscroll-behavior-y:auto;border-radius:18px;border:3px solid #0d1230;box-shadow:4px 4px 0 #0d1230;background:#0b0f2a;scroll-behavior:smooth}
 .mapw svg{display:block;width:100%;height:auto} .mapw svg.min{animation:mapin .35s ease both} @keyframes mapin{from{opacity:0}} .mapw a,.mapw [data-b]{cursor:pointer}
 .mapw a:hover .nb,.mapw [data-b]:hover .nb{stroke:#ffc94d}
 .mapw .curr{animation:mpulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center} @keyframes mpulse{50%{transform:scale(1.12)}}
