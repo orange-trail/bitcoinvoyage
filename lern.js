@@ -157,7 +157,6 @@ const Lern = (() => {
       res.hidden = false; res.textContent = `${"⭐".repeat(right)}${"☆".repeat(QUIZ.length - right)}  ${t(`${right} von ${QUIZ.length} richtig.`, `${right} of ${QUIZ.length} correct.`)} ${done(load(), id) ? t("✓ Dieses Level ist in deinem Lernpfad abgehakt.", "✓ This level is ticked off in your learning path.") : t("Ab 1 richtigen Antwort ist das Level abgehakt.", "With 1 correct answer the level is ticked off.")}`;
       if (new Date().getHours() < 4){ const tt = tget(); tt.owl = 1; tset(tt); }
       badge(); renderNext(id, root); titles();
-      if (first && done(load(), id)){ const c = instCard(count(load())); if (c) (res.closest("details") || res).after(c); }
       setTimeout(() => lvDone(right, QUIZ.length, first, after.name !== before.name ? after : null, after), 700);
       if (after.name !== before.name) setTimeout(() => { const g = document.querySelector(".guide .gs"); hop(); }, 900);
     }
@@ -1127,6 +1126,7 @@ const Lern = (() => {
         return `<div class="pk${rankUp ? " up" : ""}"><span class="pka">${art(L.art)}</span><p>${tx}<small>${t(`${L.n} von ${PATH.length} Level geschafft`, `${L.n} of ${PATH.length} levels done`)}</small></p></div>`; })()}${(() => { let r = {}; try { r = JSON.parse(localStorage.getItem("bv-bew")) || {}; } catch(e){} return fail || r[here] != null ? "" :
         `<div class="rate"><small>${t("Wie fandest du dieses Level?", "How did you like this level?")}</small><div><button type="button" data-rate="1" aria-label="${t("Gut", "Good")}">👍</button><button type="button" data-rate="0" aria-label="${t("Nicht so gut", "Not so good")}">👎</button></div></div>`; })()}
       <div class="acts">${st < 3 ? `<button class="btn${fail ? "" : " ghost"}" type="button" data-again>🔄 ${t("Quiz nochmal", "Quiz again")}</button>` : ""}${nx && !fail ? `<a class="btn" href="${nx.getAttribute("href")}">${t("Weiter", "Next")}: ${nb ? nb.textContent : t("nächstes Level", "next level")} →</a>` : ""}<button class="btn ghost" type="button" data-stay>${t("Hier bleiben", "Stay here")}</button></div></div>`;
+    if (first && !fail){ const c = instCard(L.n); if (c){ c.classList.add("inld"); o.querySelector(".acts").before(c); } }   // App-Hinweis direkt im Geschafft-Fenster
     document.body.appendChild(o);
     const close = () => o.remove(), again = o.querySelector("[data-again]");
     // Level-Bewertung: einmal je Level, wird beim Antippen anonym übertragen (nur Level und 👍/👎)
