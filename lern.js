@@ -982,14 +982,17 @@ const Lern = (() => {
   function instCard(n){
     let st = ""; try { st = localStorage.getItem("bv-inst") || ""; } catch(e){}
     const ua = navigator.userAgent, app = matchMedia("(display-mode: standalone)").matches || navigator.standalone,
-      ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    if (![1, 3, 6].includes(n) || app || st || (!instEv && !ios)) return null;
+      ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1),
+      man = !instEv && (ios || /android/i.test(ua));   // kein Installieren-Knopf möglich (iPhone, oder Browser meldet ihn nicht): Anleitung zeigen
+    if (![1, 3, 6].includes(n) || app || st || (!instEv && !man)) return null;
     const d = document.createElement("div"); d.className = "instc";
-    d.innerHTML = `<b>📱 ${t("Sepi als App?", "Sepi as an app?")}</b><p>${ios
+    d.innerHTML = `<b>📱 ${t("Sepi als App?", "Sepi as an app?")}</b><p>${man && !ios
+      ? t("Tippe im Browser-Menü (<b>⋮</b> oder <b>≡</b>) auf <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>. So bist du mit einem Tipp wieder da.", "In your browser menu (<b>⋮</b> or <b>≡</b>) tap <b>“Install app”</b> or <b>“Add to Home screen”</b>. You’re back with one tap.")
+      : ios
       ? t("Tippe auf <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>. So bist du mit einem Tipp wieder da, und dein Fortschritt bleibt sicher gespeichert.", "Tap <b>Share</b> and then <b>“Add to Home Screen”</b>. You’re back with one tap, and your progress stays safe.")
-      : t("Mit einem Symbol auf dem Startbildschirm bist du mit einem Tipp wieder da. Kostenlos, ohne App-Store, nichts wird hochgeladen.", "With an icon on your home screen you’re back with one tap. Free, no app store, nothing is uploaded.")}</p><div class="acts">${ios ? "" : `<button class="btn" type="button" data-a="i">📲 ${t("Installieren", "Install")}</button>`}<button class="btn ghost" type="button" data-a="n">${ios ? t("Okay", "Okay") : t("Nein danke", "No thanks")}</button></div>`;
+      : t("Mit einem Symbol auf dem Startbildschirm bist du mit einem Tipp wieder da. Kostenlos, ohne App-Store, nichts wird hochgeladen.", "With an icon on your home screen you’re back with one tap. Free, no app store, nothing is uploaded.")}</p><div class="acts">${man ? "" : `<button class="btn" type="button" data-a="i">📲 ${t("Installieren", "Install")}</button>`}<button class="btn ghost" type="button" data-a="n">${man ? t("Okay", "Okay") : t("Nein danke", "No thanks")}</button></div>`;
     d.onclick = async e => { const a = e.target.closest("[data-a]"); if (!a) return; const set = v => { try { localStorage.setItem("bv-inst", v); } catch(err){} };
-      if (a.dataset.a === "n"){ set(ios ? "seen" : "no"); d.remove(); return; }
+      if (a.dataset.a === "n"){ set(man ? "seen" : "no"); d.remove(); return; }
       if (!instEv) return; instEv.prompt(); const r = await instEv.userChoice; instEv = null;
       if (r.outcome === "accepted"){ set("ok"); toast(t("📱 Bitcoin Voyage ist jetzt auf deinem Startbildschirm!", "📱 Bitcoin Voyage is now on your home screen!")); } d.remove(); };
     return d;
