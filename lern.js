@@ -463,7 +463,7 @@ const Lern = (() => {
     // Liegt unter Sepi ein Knopf, Feld oder Link, rutscht er zur Seite (antippbar bleibt er)
     const gs = g.querySelector(".gs"); let gRaf = 0;
     const dodge = () => { gRaf = 0; if (g.classList.contains("talk")) return g.classList.remove("peek");
-      const r = gs.getBoundingClientRect(); if (!r.width) return; g.style.visibility = "hidden";
+      const gr = g.getBoundingClientRect(), w = gs.offsetWidth, h = gs.offsetHeight; if (!w) return; const r = {left: gr.left + gs.offsetLeft, top: gr.top + gs.offsetTop, width: w, height: h}; g.style.visibility = "hidden";
       const hit = [[.5, .5], [.2, .3], [.8, .3], [.2, .8], [.8, .8]].some(([x, y]) => { const e = document.elementFromPoint(r.left + r.width * x, r.top + r.height * y);
         return e && e.closest("button, a, input, select, textarea, label, [role=button], [role=slider], summary, .ch, .opt"); });
       g.style.visibility = ""; g.classList.toggle("peek", hit); };
