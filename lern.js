@@ -54,10 +54,10 @@ const Lern = (() => {
   // Ohne eigene Quelle (DATA leer): feste Werte mit Stand-Datum, kein einziger fremder Dienst wird abgefragt.
   // Netzwerk-Werte (Blöcke, Gebühren …) laufen dann als Schätzung bzw. Simulation der jeweiligen Seite.
   // Monatlich aktualisieren: DSTAND und SNAP anpassen.
-  const DATA = "", DSTAND = "06.12.2026";
+  const DATA = "", DSTAND = "01.01.2027";
   const dEN = s => s.replace(/^(\d+)\.(\d+)\.(\d+)$/, (_, d, m, y) => `${+d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]} ${y}`);   // 06.12.2026 → 6 Dec 2026
-  const SNAP = {"price/BTC-USD": {data: {amount: "46500", currency: "USD"}}, "price/BTC-EUR": {data: {amount: "43100", currency: "EUR"}},
-    "v1/prices": {time: 1796515200, USD: 46500, EUR: 43100}, "global": {data: {active_cryptocurrencies: 15000, market_cap_percentage: {btc: 58.8}}}};
+  const SNAP = {"price/BTC-USD": {data: {amount: "49400", currency: "USD"}}, "price/BTC-EUR": {data: {amount: "46800", currency: "EUR"}},
+    "v1/prices": {time: 1798761600, USD: 49400, EUR: 46800}, "global": {data: {active_cryptocurrencies: 20000, market_cap_percentage: {btc: 53.0}}}};
   // Blockhöhe ohne Live-Daten: hochgerechnet ab einem echten Ankerblock (976.097 am 16.11.2026, 08:16 UTC), im Schnitt 597 s pro Block (Mittel seit dem Halving 2024)
   const heightF = () => 976097 + (Date.now()/1000 - 1794816960)/597, height = () => Math.floor(heightF());   // heightF: mit Nachkommastellen (Fortschritt zum nächsten Block)
   // Kurs bleibt fester Monatswert, auch mit eigener Node (Live-Kurs nur mit Lizenz, dann LIVE_KURS = true)
@@ -1339,7 +1339,7 @@ const Lern = (() => {
     box.innerHTML = rows.join("") + tip;
   }
 
-  return {MIN, LANG, EN, t, suche, wissen, KURZ, kurzOn, kurzActive, cur, setLang, DATA, DSTAND, DSTAND_L: EN ? dEN(DSTAND) : DSTAND, dEN, height, heightF, PRICE: {USD: 46500, EUR: 43100}, api, sfx, film, sndOn, setSnd, review, repDue, shareCard, calm, calmToggle, PRO, proOf, TITLES, syncExport, syncImport, TITLES_LIST, titles, finalCard, GLOSSAR, nextStep, PATH, CHAPTERS, ART, art, BOSSES, boss, bossWon, bossCard, seen, bossName, bossArt, CARD, daily, streak, say, GK, chapterOf, LEVELS, level, count, load, done, visit, quiz, renderNext, nextAfter, sha256, confetti, toast};
+  return {MIN, LANG, EN, t, suche, wissen, KURZ, kurzOn, kurzActive, cur, setLang, DATA, DSTAND, DSTAND_L: EN ? dEN(DSTAND) : DSTAND, dEN, height, heightF, PRICE: {USD: 49400, EUR: 46800}, api, sfx, film, sndOn, setSnd, review, repDue, shareCard, calm, calmToggle, PRO, proOf, TITLES, syncExport, syncImport, TITLES_LIST, titles, finalCard, GLOSSAR, nextStep, PATH, CHAPTERS, ART, art, BOSSES, boss, bossWon, bossCard, seen, bossName, bossArt, CARD, daily, streak, say, GK, chapterOf, LEVELS, level, count, load, done, visit, quiz, renderNext, nextAfter, sha256, confetti, toast};
 })();
 // Offline-Betrieb und „Zum Startbildschirm hinzufügen“: Service Worker der ganzen Seite anmelden
 try { const me = document.currentScript && document.currentScript.src; if (me && "serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href))
